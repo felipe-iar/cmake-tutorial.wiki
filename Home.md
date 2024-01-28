@@ -1,6 +1,24 @@
 # Welcome to the cmake-tutorial wiki!
 
-The cmake-tutorial wiki covers advanced use cases not found in the [tutorial](https://github.com/iarsystems/cmake-tutorial) in the following topics.
+The cmake-tutorial wiki covers additional topics not available in the [README](https://github.com/IARSystems/cmake-tutorial/blob/master/README.md)
 
-## Toolchain file
-* [Displaying the IAR Linker summary](Displaying-linker-summary)
+## Interactive examples
+* [Mixing C and Assembly source code](Mixing-C-and-Assembly-source-code)
+* [Creating and using static libraries](Creating-and-using-static-libraries)
+* [Adding a version number from a configured header file](Adding-a-Version-Number-from-a-Configured-Header-File)
+
+## Cookbook
+
+### Building
+* [Setting language-specific target options](Setting-language%E2%80%90specific-target-options)
+* [Selecting build types](Selecting-build-types)
+* [Using Ninja Multi-Config](Using-Ninja-Multi‐Config)
+
+### Functions
+* [Convert the ELF output to `.srec`](Convert-the-ELF-output-to-srec)
+* [Convert the ELF output to `.hex`](Convert-the-ELF-output-to-hex)
+* [Convert the ELF output to `.bin`](Convert-the-ELF-output-to-bin)
+
+### Toolchain file
+* [Displaying the IAR Linker summary](Displaying-the-IAR-Linker-summary)
+* [Working with multiple toolchain versions](Working-with-multiple-toolchain-versions)
