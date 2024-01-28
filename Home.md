@@ -19,6 +19,11 @@ The cmake-tutorial wiki covers additional topics not available in the [README](h
 * [Convert the ELF output to `.hex`](Convert-the-ELF-output-to-hex)
 * [Convert the ELF output to `.bin`](Convert-the-ELF-output-to-bin)
 
+### Helpful Resources
+* [Official CMake tutorial](https://cmake.org/cmake/help/latest/guide/tutorial/index.html)
+* [Book "Mastering CMake"](https://cmake.org/cmake/help/book/mastering-cmake/)
+* [CMake documentation](https://cmake.org/cmake/help/latest/index.html)
+
 ### Toolchain file
 * [Displaying the IAR Linker summary](Displaying-the-IAR-Linker-summary)
 * [Working with multiple toolchain versions](Working-with-multiple-toolchain-versions)
