@@ -3,6 +3,7 @@ By default, CMake will suppress the output provided by the underlying build tool
 
 ## Helpful Resources
 * [`option()`](https://cmake.org/cmake/help/latest/command/option.html)
+* [`string()`](https://cmake.org/cmake/help/latest/command/string.html#regex-replace)
 * [`CMAKE_EXE_LINKER_FLAGS`](https://cmake.org/cmake/help/latest/variable/CMAKE_EXE_LINKER_FLAGS.html)
 * [`cmake -D`](https://cmake.org/cmake/help/latest/manual/cmake.1.html#cmdoption-cmake-P-D)
 
