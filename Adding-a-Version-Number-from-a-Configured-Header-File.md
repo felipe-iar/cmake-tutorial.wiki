@@ -1,7 +1,7 @@
 ## Introduction
 This interactive example describes how to consume the `project()`'s version in your source code. This example will print out the project version.
 
-## Useful Resources
+## Helpful Resources
 * [`<PROJECT_NAME>_VERSION`](https://cmake.org/cmake/help/latest/variable/PROJECT-NAME_VERSION.html#variable:%3CPROJECT-NAME%3E_VERSION)
 * [`configure_file()`](https://cmake.org/cmake/help/latest/command/configure_file.html#configure-file)
 * [`target_include_directories()`](https://cmake.org/cmake/help/latest/command/target_include_directories.html#target-include-directories)
