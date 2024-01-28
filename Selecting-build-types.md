@@ -21,7 +21,7 @@ As per CMake 3.28.1, the default build configuration types and their differences
 ```
 mkdir build-MinSizeRel
 cd build-MinSizeRel
-cmake .. -G Ninja --toolchain /path/to/iar-toolchain-file.cmake -DCMAKE_BUILD_TYPE=MinSizeRel
+cmake .. -G Ninja --toolchain /path/to/your-iar-toolchain-file.cmake -DCMAKE_BUILD_TYPE=MinSizeRel
 ```
 When the project is built, the compiler will initially get the selected optimization flags (`-Ohz -DNDEBUG`).
 

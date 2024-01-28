@@ -8,7 +8,7 @@ CMake offers a special build system generator for ninja named `Ninja Multi-Confi
 ## Description
 * When configuring a CMake project, use the `Ninja Multi-Config` generator:
 ```
-cmake -Bbuild -G "Ninja Multi-Config" --toolchain /path/to/iar-toolchain-file.cmake
+cmake -Bbuild -G "Ninja Multi-Config" --toolchain /path/to/your-iar-toolchain-file.cmake
 ```
 * Build each build configuration
 ```
@@ -28,7 +28,7 @@ list(APPEND CMAKE_CONFIGURATION_TYPES MinSizeRel)
 
 * Configure the build system as described earlier
 ```
-cmake -Bbuild -G "Ninja Multi-Config" --toolchain /path/to/iar-toolchain-file.cmake
+cmake -Bbuild -G "Ninja Multi-Config" --toolchain /path/to/your-iar-toolchain-file.cmake
 ```
 
 * Build for minimal binary size

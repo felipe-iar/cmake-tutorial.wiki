@@ -5,7 +5,7 @@ When multiple toolchain versions are used with the same CMake project, the follo
 * CMake projects using multiple versions of the IAR C/C++ Compilers.
 
 ### Tasks
-* Create one `iar-toolchain-file.cmake` per toolchain, each one with its appropriate settings. Example:
+* Create one `<your-iar-toolchain-file>.cmake` per toolchain, each one with its appropriate settings. Example:
 ```
 bxarm-9.50.1.cmake
 bxarm-8.50.6.cmake
