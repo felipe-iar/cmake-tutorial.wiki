@@ -66,17 +66,11 @@ CMake will regenerate the build system and, by default, give an output similar t
 ### Hiding the linker summary
 To temporarily disable the `-DISPLAY_LINKER_SUMMARY` option, use:
 ```
-cmake .. -DISPLAY_LINKER_SUMMARY=OFF --toolchain ../bxarm.cmake
+cmake .. -DISPLAY_LINKER_SUMMARY=OFF
 ```
 >```
 >-- Configuring done (0.0s)
 >-- Generating done (0.0s)
->CMake Warning:
->  Manually-specified variables were not used by the project:
->
->    CMAKE_TOOLCHAIN_FILE
->
->
 >-- Build files have been written to: /path/to/cmake-tutorial/tutorial/build
 
 And rebuild the project:
