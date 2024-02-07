@@ -10,6 +10,9 @@
 * [Selecting build types](Selecting-build-types)
 * [Using Ninja Multi-Config](Using-Ninja-Multi‐Config)
 
+### IDE
+* [Building and Debugging from the Embedded Workbench IDE](Building-and-Debuging-from-the-Embedded-Workbench)
+
 ### Functions
 * [Convert the ELF output to `.srec`](Convert-the-ELF-output-to-srec)
 * [Convert the ELF output to `.hex`](Convert-the-ELF-output-to-hex)
