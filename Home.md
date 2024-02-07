@@ -16,6 +16,7 @@ The cmake-tutorial wiki covers additional topics not available in the [README](h
 
 ### IDE
 * [Building and Debugging from the Embedded Workbench IDE](Building-and-Debugging-from-the-Embedded-Workbench)
+* [Building and Debugging from Visual Studio Code](Building-and-Debugging-from-Visual-Studio-Code)
 
 ### Functions
 * [Convert the ELF output to `.srec`](Convert-the-ELF-output-to-srec)
