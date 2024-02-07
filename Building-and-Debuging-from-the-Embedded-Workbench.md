@@ -26,7 +26,7 @@ Notice that the CMake template project comes with a `main.c` source and a `CMake
 
 ![image](https://github.com/IARSystems/cmake-tutorial/assets/54443595/09a6478b-2f0e-471c-8601-465ec0e97467)
 
-* Build and Debug the project with the IAR C-SPY Simulator (__Project__ __Download and Debug__ (`CTRL` + `D`)).
+* Build and Debug the project with the IAR C-SPY Simulator (__Project__ → __Download and Debug__ (`CTRL` + `D`)).
 
 ![image](https://github.com/IARSystems/cmake-tutorial/assets/54443595/3bcd111c-aaea-4878-a27a-62041a684788)
 
@@ -48,7 +48,7 @@ The `Tutorial` project from the cmake-tutorial repository will be used:
 
 ![image](https://github.com/IARSystems/cmake-tutorial/assets/54443595/f6a3bb20-4222-448b-9047-cb309e4cc2ae)
 
-* Build and Debug the project with the IAR C-SPY Simulator (__Project__ __Download and Debug__ (`CTRL` + `D`)).
+* Build and Debug the project with the IAR C-SPY Simulator (__Project__ → __Download and Debug__ (`CTRL` + `D`)).
 * Save the workspace as `tutorial.eww`.
 
 ![image](https://github.com/IARSystems/cmake-tutorial/assets/54443595/211f1b38-3af5-4f10-9f12-2eeec27bc347)
