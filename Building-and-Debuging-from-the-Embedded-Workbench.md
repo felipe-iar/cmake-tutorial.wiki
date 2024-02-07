@@ -1,9 +1,11 @@
 ## Introduction
 CMake projects can be built and debugged directly from the IAR Embedded Workbench IDE version 9.3 or later, shipped with IAR products starting from the IAR Embedded Workbench for Arm 9.50.1, released on December 7, 2023.
 
+## Helpful Resources
+* [Cross Compiling](https://cmake.org/cmake/help/latest/manual/cmake-toolchains.7.html#cross-compiling)
+
 ## Description
-For using CMake projects with the IDE, the minimum CMake version required is 3.20.
-The IDE does not require a toolchain file. This is automatically handled by the IDE.
+For using CMake projects with the IDE you will need CMake version 3.20 or later. It has to be installed separatedly, before launching the IDE. The IDE does not require a toolchain file. This is automatically handled by the IDE.
 
 ## Procedure
 ### Creating a new CMake project from the IDE
