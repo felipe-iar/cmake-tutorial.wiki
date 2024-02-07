@@ -32,7 +32,7 @@ Notice that the CMake template project comes with a `main.c` source and a `CMake
 
 ### Opening an existing CMake project from the IDE
 The `Tutorial` project from the cmake-tutorial repository will be used:
-* Choose __Project__ __Create New Project__ in the main menu.
+* Choose __Project__ → __Create New Project__ in the main menu.
 * Choose the __CMake for Arm__ "Tool chain".
 * Choose __Import CMakeLists.txt__.
 
@@ -55,7 +55,7 @@ The `Tutorial` project from the cmake-tutorial repository will be used:
 
 ### Analyzing the project with the IAR C-STAT
 [IAR C-STAT](https://iar.com/cstat) is a code quality analysis add-on that can be enabled for the __IAR Embedded Workbench__ or for the __IAR Build Tools__.
-* Terminate the debugging session (__Debug__ → __Stop Debugging__ (`CTRL` + `SHIFT` + `D`).
+* Terminate the debugging session (__Debug__ → __Stop Debugging__ (`CTRL` + `SHIFT` + `D`)).
 * Right-click on the project name and choose __Options...__.
 * In the project options, under __Static Analysis__, choose __Select C-STAT Checks__.
 
@@ -70,7 +70,7 @@ The `Tutorial` project from the cmake-tutorial repository will be used:
 
 ![image](https://github.com/IARSystems/cmake-tutorial/assets/54443595/f2d90e48-2f0c-4e8d-be85-bd11c8eefd77)
 
-The __C-STAT Messages__ window will show up with a list of detected MISRA C violations this project contains. Double clicking on each meassage will take the code editor to the offending line:
+The __C-STAT Messages__ window will show up with a list of detected MISRA C violations this project contains. Double clicking on each message will take the code editor to the offending line:
 
 ![image](https://github.com/IARSystems/cmake-tutorial/assets/54443595/e90d2996-2b0e-4b17-856b-0d5564987aeb)
 
@@ -86,4 +86,4 @@ You can find a new options page dedicated to the CMake configuration details, un
 
 
 ## Summary
-Starting from IAR Embedded Workbench for Arm version 9.50.1, it is possible to Build, Analyze and Debug CMake projects directly from the IDE.
+Starting from IAR Embedded Workbench for Arm version 9.50.1, it is possible to build, analyze and debug CMake projects directly from the IDE.

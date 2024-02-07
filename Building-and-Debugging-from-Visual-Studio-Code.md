@@ -1,5 +1,5 @@
 ## Introduction
-This article will demonstrate the steps required for setting up a CMake project for an Arm Cortex-M4 device, built with the IAR Build Tools, in Visual Studio Code.
+This article will demonstrate the steps required for setting up a CMake project for an Arm Cortex-M4 device, built with the IAR C/C++ Compiler, from Visual Studio Code.
 
 ## Required software
 Below you will find the software and their versions used in this guide. Newer versions might work with little or no modification(s).
@@ -14,7 +14,7 @@ Below you will find the software and their versions used in this guide. Newer ve
 | CMake | 3.27.4 | [link](https://github.com/Kitware/CMake/releases/download/v3.27.4/cmake-3.27.4-windows-x86_64.msi)
 
 ## Procedure
-This guide assumes all the required software installed with their defaults and ready to use.
+This demonstration assumes all the required software installed with their defaults and ready to use.
 
 - In Visual Studio Code, select: `File` → `Open Folder...` (<kbd>Ctrl</kbd>+<kbd>K</kbd>, <kbd>Ctrl</kbd>+<kbd>O</kbd>).
 > __Note__
@@ -58,7 +58,6 @@ target_sources(hello PRIVATE main.c)
 # Set the compiler options for "hello"
 target_compile_options(hello PRIVATE
   --cpu Cortex-M4
-  --dlib_config normal
   --debug
   -On
   -e
@@ -71,9 +70,6 @@ target_link_options(hello PRIVATE
   --config "${TOOLKIT_DIR}/config/linker/ST/stm32f407xG.icf"
 )
 ```
-
-> __Note__
-> For more information on using CMake with the IAR compiler, refer to the [cmake-tutorial](https://github.com/iarsystems/cmake-tutorial).
 
 ### Configuring the CMake Tools extension
 * Create a `<proj-dir>/.vscode/cmake-kits.json` file with the following content (adjusting the paths as needed):
@@ -114,7 +110,7 @@ For consistency, we will create two header files containing such information.
 This header file can be generated with the following command:
 ```
 mkdir %APPDATA%/Code/IAR
-"C:/Program Files/IAR Systems/Embedded Workbench 9.2/arm/bin/iccarm.exe" --NCG . --c++ --predef_macros  %APPDATA%/Code/IAR/iccarm_predef.h
+"C:/Program Files/IAR Systems/Embedded Workbench 9.3/arm/bin/iccarm.exe" --NCG . --c++ --predef_macros  %APPDATA%/Code/IAR/iccarm_predef.h
 ```
 
 ### `%APPDATA%/Code/IAR/iccarm_keywords.h`
@@ -198,9 +194,7 @@ Now we need to setup the launch configuration for the IAR C-SPY Debugger at `<pr
         "target": "arm",
         "driver": "Simulator",
         "driverOptions": [
-          "--endian=little",
           "--cpu=Cortex-M4",
-          "--fpu=None",
           "--semihosting"
         ]
       }
