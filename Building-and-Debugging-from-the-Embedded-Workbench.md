@@ -78,5 +78,12 @@ The __C-STAT Messages__ window will show up with a list of detected MISRA C viol
 
 ![image](https://github.com/IARSystems/cmake-tutorial/assets/54443595/101e66ac-1a58-4e69-b6cc-d02cca6a5170)
 
+
+## Tweaking CMake tool configurations
+You can find a new options page dedicated to the CMake configuration details, under __Project__ → __Options__ → __CMake/CMSIS-Toolbox__ → __CMake__:
+
+![image](https://github.com/IARSystems/cmake-tutorial/assets/54443595/dcb61591-9364-45e5-bee3-1acbc791638e)
+
+
 ## Summary
 Starting from IAR Embedded Workbench for Arm version 9.50.1, it is possible to Build, Analyze and Debug CMake projects directly from the IDE.
