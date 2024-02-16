@@ -237,5 +237,7 @@ Once the `<proj-dir>/build/hello.elf` executable was built:
 - In `main.c`, click on the left curb of the line which increments the counter (`++counter;`) to set a breakpoint.
 - Go to __Run__ → __Start Debugging__ (<kbd>F5</kbd>) to start the debugging session.
 
+![VirtualBox_iar-vscode-cmake-ubuntu_16_02_2024_14_33_37](https://github.com/IARSystems/cmake-tutorial/assets/54443595/d9e8774e-cd96-4042-b056-3e4f7e853381)
+
 ## Summary
 This article described the steps to prepare a CMake project in Visual Studio Code on Linux, build it with the IAR Build Tools and debug it with the IAR C-SPY Debugger.
