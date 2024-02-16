@@ -2,10 +2,7 @@
 This article will demonstrate the steps required for setting up a CMake project for an Arm Cortex-M4 device, built with the IAR Build Tools on Linux, from Visual Studio Code on Linux.
 
 ## Required software
-Below you will find the software and their versions used in this guide. Newer versions might work with little or no modification(s).
-
-## Required software
-Below you will find the software and their versions used in this guide. Newer versions might work with little or no modification(s).
+Below you will find the software and their versions used in this article. Newer versions might work with little or no modification(s).
 
 | Software | Version | Link |
 | - | - | - |
