@@ -18,8 +18,6 @@ Below you will find the software and their versions used in this article. Newer 
 Install the required software:
 - Install the IAR Build Tools: `sudo apt install /path/to/bxarm-*.deb` (setup the [license](https://iar.com/siteassets/knowledge/support/tech-notes/ug_lms2_cli.pdf))
 - Install CMake: `sudo apt install cmake`
-- Install Ninja: `sudo apt install ninja-build`
-- Install J-Link drivers: `sudo apt install /path/to/JLink*.deb`
 - Install VSCode: `sudo apt install /path/to/vscode-*.deb` and launch it `code`
 - Install the VSCode extensions (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>X</kbd>):
    - [CMake Tools extension](https://marketplace.visualstudio.com/items?itemName=ms-vscode.cmake-tools)
