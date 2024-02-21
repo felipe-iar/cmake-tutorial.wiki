@@ -7,6 +7,7 @@ The IAR Embedded Workbench IDE provides environment variables such as for "Proje
 * [`CMAKE_<lang>_COMPILER`](https://cmake.org/cmake/help/latest/variable/CMAKE_LANG_COMPILER.html)
 * [`PROJECT_SOURCE_DIR`](https://cmake.org/cmake/help/latest/variable/PROJECT_SOURCE_DIR.html)
 * [`set()`](https://cmake.org/cmake/help/latest/command/set.html#set)
+* [`unset()`](https://cmake.org/cmake/help/latest/command/unset.html#unset)
 
 ## Description
 It is possible to use CMake Variables to mimic any desired IAR Argument Variables in a CMake Project so that its environment becomes more familiar. 
