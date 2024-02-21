@@ -1,5 +1,5 @@
 ## Introduction
-The IAR Embedded Workbench IDE provides environment variables such as for "Project directory" (`$PROJ_DIR$`) or for "Product directory" (`$TOOLKIT_DIR$`) for classic projects. These are called "Argument Variables". As per IAR Embedded Workbench for Arm 9.50.1, these Argument Variables are not propagated to CMake projects.
+The IAR Embedded Workbench IDE classic project format (`*.ewp`) provides internal environment variables such as for "Project directory" (`$PROJ_DIR$`) or for "Product directory" (`$TOOLKIT_DIR$`). These are called "Argument Variables" and are not automatically propagated to CMake projects.
 
 ## Helpful Resources
 * [IAR Argument Variables](https://netstorage.iar.com/FileStore/STANDARD/001/002/891/arm/doc/EWARM_IDEGuide.ENU.pdf#page=90)
