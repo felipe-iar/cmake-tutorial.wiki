@@ -5,7 +5,7 @@ CMake projects can be built and debugged directly from the IAR Embedded Workbenc
 * [Cross Compiling](https://cmake.org/cmake/help/latest/manual/cmake-toolchains.7.html#cross-compiling)
 
 ## Description
-For using CMake projects with the IDE you will need CMake version 3.20 or later. It has to be installed separatedly, before launching the IDE. The IDE does not require a toolchain file. This is automatically handled by the IDE.
+For using CMake projects with the IDE you will need CMake version 3.20 or later. It has to be installed separately, before launching the IDE. The IDE does not require a toolchain file. This is automatically handled by the IDE.
 
 ## Procedure
 ### Creating a new CMake project from the IDE
@@ -83,6 +83,8 @@ The __C-STAT Messages__ window will show up with a list of detected MISRA C viol
 You can find a new options page dedicated to the CMake configuration details, under __Project__ → __Options__ → __CMake/CMSIS-Toolbox__ → __CMake__:
 
 ![image](https://github.com/IARSystems/cmake-tutorial/assets/54443595/dcb61591-9364-45e5-bee3-1acbc791638e)
+
+The "Override tools in env" frame allows to set `CC`, `CXX` and `ASM` to use earlier versions of the IAR C/C++ Compiler but with the current IDE and its Debugger.
 
 
 ## Summary
