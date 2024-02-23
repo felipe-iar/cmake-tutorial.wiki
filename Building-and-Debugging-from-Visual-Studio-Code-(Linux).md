@@ -128,7 +128,7 @@ For consistency, we will create two header files containing such information.
 This header file can be generated with the following command:
 ```
 mkdir -p ~/.config/Code/IAR
-/opt/iarsystems/bxarm/arm/bin/iccarm --NCG . --c++ --predef_macros ~/.config/Code/IAR/iccarm_predef.h
+/opt/iarsystems/bxarm/arm/bin/iccarm . --c++ --predef_macros=n ~/.config/Code/IAR/iccarm_predef.h
 ```
 
 ### `~/.config/Code/IAR/iccarm_keywords.h`
@@ -197,7 +197,7 @@ The following JSON file configures Microsoft Intellisense to work with the IAR C
 ## Debugging the project
 In this final section, it is time to setup the project's launch configuration for the IAR C-SPY Simulator for Arm in Visual Studio Code. For this article, we will use a Cortex-M4 simulated target.
 
-* Go to __Run__ __Add Configuration...`
+* Go to __Run__ → __Add Configuration...__
 * From the drop-down list, select __IAR C-SPY Debug__
 * From the next drop-down list, select __Template: Debug with C-SPY Simulator (Arm template)__
 
