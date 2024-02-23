@@ -9,6 +9,7 @@
 * [Setting language-specific target options](Setting-language%E2%80%90specific-target-options)
 * [Selecting build types](Selecting-build-types)
 * [Using Ninja Multi-Config](Using-Ninja-Multi‐Config)
+* [Filing a build log](Filing-a-build-log)
 
 ### IDE
 * [Building and Debugging from the Embedded Workbench IDE](Building-and-Debugging-from-the-Embedded-Workbench)
