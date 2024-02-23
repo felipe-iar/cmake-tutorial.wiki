@@ -110,7 +110,7 @@ For consistency, we will create two header files containing such information.
 This header file can be generated with the following command:
 ```
 mkdir %APPDATA%/Code/IAR
-"C:/Program Files/IAR Systems/Embedded Workbench 9.3/arm/bin/iccarm.exe" --NCG . --c++ --predef_macros  %APPDATA%/Code/IAR/iccarm_predef.h
+"C:/Program Files/IAR Systems/Embedded Workbench 9.3/arm/bin/iccarm.exe"  . --c++ --predef_macros=n %APPDATA%/Code/IAR/iccarm_predef.h
 ```
 
 ### `%APPDATA%/Code/IAR/iccarm_keywords.h`
