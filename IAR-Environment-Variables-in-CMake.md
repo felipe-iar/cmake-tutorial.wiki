@@ -22,7 +22,7 @@ Notice that referencing IAR Argument Variables is syntactically different from r
 * In your `CMakeLists.txt` set the following snippet to extract the parent directory of the selected compiler:
 ```cmake
 # Set the TOOLKIT_DIR variable for the CMakeLists
-get_filename_component(BIN_DIR ${CMAKE_C_COMPILER} DIRECTORY)
+get_filename_component(BIN_DIR $ENV{CC} DIRECTORY)
 get_filename_component(TOOLKIT_DIR ${BIN_DIR} PATH)
 unset(BIN_DIR)
 ```
