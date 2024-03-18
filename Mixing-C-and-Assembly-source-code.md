@@ -1,6 +1,10 @@
 ## Introduction
 This interactive example describes the configuration details for when, in a CMake project, a target is comprised of C sources (`*.c`) and Assembly sources (`*.s`).
 
+## Helpful Resources
+* [`project()`](https://cmake.org/cmake/help/latest/command/project.html#command:project)
+* [`target_sources()`](https://cmake.org/cmake/help/latest/command/target_sources.html#command:target_sources)
+
 ## Tutorial
 A CMake project example is provided at:
 * [examples/mix](https://github.com/iarsystems/cmake-tutorial/tree/master/examples/mix)
