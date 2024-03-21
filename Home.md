@@ -14,6 +14,7 @@ The cmake-tutorial wiki covers additional topics not available in the [README](h
 * [Selecting build types](Selecting-build-types)
 * [Using Ninja Multi-Config](Using-Ninja-Multi‐Config)
 * [Filing a build log](Filing-a-build-log)
+* [Multi-file compilation](Multi‐file-compilation)
 
 ### IDE
 * [Building and Debugging from the Embedded Workbench IDE](Building-and-Debugging-from-the-Embedded-Workbench)
