@@ -1,5 +1,5 @@
 ## Introduction
-The IAR C/C++ Compiler offers the possibility for multi-file compiling to gather a file set into a single compilation unit. From the compiler's perspective, the file set must be passed as additional parameters from a single invocation, with the [`--mfc`](https://netstorage.iar.com/FileStore/STANDARD/001/002/979/arm/doc/EWARM_DevelopmentGuide.ENU.pdf#page=296) option:
+The IAR C/C++ Compiler offers the possibility for multi-file compiling to gather a file set into a single compilation unit. From the compiler's perspective, the file set must be passed as additional parameters from a single invocation, with the [`--mfc`](https://netstorage.iar.com/FileStore/STANDARD/001/002/979/arm/doc/EWARM_DevelopmentGuide.ENU.pdf#page=306) option:
 ```
 iccarm file1.c file2.c file3.c --mfc ...
 ```
