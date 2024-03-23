@@ -1,5 +1,7 @@
 ## Introduction
-The IAR C/C++ Compiler offers the possibility for multi-file compiling to gather a file set into a single compilation unit. From the compiler's perspective, the file set must be passed as additional parameters from a single invocation, with the [`--mfc`](https://netstorage.iar.com/FileStore/STANDARD/001/002/979/arm/doc/EWARM_DevelopmentGuide.ENU.pdf#page=306) option:
+The IAR C/C++ Compiler offers the possibility for compiling multiple files as a single compilation unit. Doing so will typically improve both size and speed performance as the compiler will oversee the application's code further down unleashing its full potential for interprocedural optimizations. Ultimately, compiling the entire application from a single compilation unit should give the compiler complete visibility.
+
+From the compiler's command line perspective, the file set must be passed as additional parameters from a single invocation, with the [`--mfc`](https://netstorage.iar.com/FileStore/STANDARD/001/002/979/arm/doc/EWARM_DevelopmentGuide.ENU.pdf#page=306) option:
 ```
 iccarm file1.c file2.c file3.c --mfc ...
 ```
@@ -12,7 +14,7 @@ As per CMake 3.28, [`target_sources()`](https://cmake.org/cmake/help/v3.28/comma
 Consider one of the following approaches for when building a target using multi-file compilation:
 
 ### Approach #1 - Include `*.c` source files into a single compilation unit
-Changing the source code to include the file set from a single compilation unit wil effectively mimic the effect provided by `--mfc`:
+Changing the source code to include the file set from a single compilation unit will effectively mimic the effect provided by `--mfc`:
 ```c
 /* File: file1.c */
 
@@ -25,7 +27,7 @@ void main() {
 ```
 
 ### Approach #2 - Trick CMake by passing the file set as `target_compile_options()`
-Sometimes changing the sources might be cumbersome depending on how large the project was partitioned. A workaround for using `--mfc` from a CMake project could be:
+Sometimes changing the sources might be cumbersome depending on how largely partitioned the project was. A workaround for using `--mfc` from a CMake project could be:
 ```cmake
 cmake_minimum_required(VERSION 3.20)
 
