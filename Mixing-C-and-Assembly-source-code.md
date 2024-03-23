@@ -6,8 +6,7 @@ This interactive example describes the configuration details for when, in a CMak
 * [`target_sources()`](https://cmake.org/cmake/help/latest/command/target_sources.html#command:target_sources)
 
 ## Tutorial
-A CMake project example is provided at:
-* [examples/mix](https://github.com/iarsystems/cmake-tutorial/tree/master/examples/mix)
+A CMake project example is provided at [examples/mix](https://github.com/iarsystems/cmake-tutorial/tree/master/examples/mix):
 
 | __Project files__
 | -
@@ -19,7 +18,7 @@ A CMake project example is provided at:
 The public function `fun()` in `fun.s` returns `42` and is consumed by the application's `main()` function. 
 
 ## Tasks
-Perform the following tasks on `CMakeLists.txt` (click to show/hide answers):
+- Perform the following tasks on `CMakeLists.txt` (click to show/hide answers):
 
 <details><summary><b>TODO 1: Enable Assembly for the project</b></summary>
 
@@ -39,4 +38,4 @@ target_sources(mix PRIVATE
 
 </details>
 
-Finally build and test the project. Refer to the [tutorial](https://github.com/IARSystems/cmake-tutorial#readme) for more information.
+- Finally build and test the project. Refer to the [tutorial](https://github.com/IARSystems/cmake-tutorial#readme) for more information.

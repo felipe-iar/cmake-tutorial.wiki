@@ -7,8 +7,7 @@ This interactive example describes how to consume the `project()`'s version in y
 * [`target_include_directories()`](https://cmake.org/cmake/help/latest/command/target_include_directories.html#target-include-directories)
 
 ## Tutorial
-A CMake project example is provided at:
-* [examples/version](https://github.com/iarsystems/cmake-tutorial/tree/master/examples/version)
+A CMake project example is provided at [examples/version](https://github.com/iarsystems/cmake-tutorial/tree/master/examples/version):
 
 | __Project files__
 | -
@@ -19,7 +18,7 @@ A CMake project example is provided at:
 The `main()` function will print out the project version taken from `version.h`, provided by CMake at _configure-time_.
 
 ## Tasks
-Perform the following tasks on `CMakeLists.txt` (click to show/hide answers):
+- Perform the following tasks on `CMakeLists.txt` (click to show/hide answers):
 
 <details><summary><b>TODO 1: Add the <code>project()</code>'s <code>VERSION</code> and set it to <code>2.7.1</code></b></summary>
 
@@ -47,7 +46,7 @@ target_include_directories(version PUBLIC "${PROJECT_BINARY_DIR}")
 
 </details>
 
-Perform the following task on <code>version.h.in</code> (click to show/hide answers):
+- Perform the following task on <code>version.h.in</code> (click to show/hide answers):
 
 <details><summary><b>TODO 4: Define the C macros with the CMake placeholders for version</b></summary>
 
@@ -59,4 +58,4 @@ Perform the following task on <code>version.h.in</code> (click to show/hide answ
 
 </details>
 
-Finally build and test the project. Refer to the [tutorial](https://github.com/IARSystems/cmake-tutorial#readme) for more information.
+- Finally build and test the project. Refer to the [tutorial](https://github.com/IARSystems/cmake-tutorial#readme) for more information.
