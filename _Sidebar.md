@@ -25,6 +25,7 @@
 
 ### Helpful Resources
 * [Official CMake tutorial](https://cmake.org/cmake/help/latest/guide/tutorial/index.html)
+* [An Introduction to Modern CMake](https://cliutils.gitlab.io/modern-cmake/)
 * [Book "Mastering CMake"](https://cmake.org/cmake/help/book/mastering-cmake/)
 * [CMake documentation](https://cmake.org/cmake/help/latest/index.html)
 
