@@ -21,7 +21,7 @@ The `main()` function will print out the project version taken from `version.h`,
 ## Tasks
 Perform the following tasks on `CMakeLists.txt` (click to show/hide answers):
 
-<details><summary><b>TODO 1: Add the `project()`'s `VERSION` and set it to `2.7.1`</b></summary>
+<details><summary><b>TODO 1: Add the <code>project()</code>'s <code>VERSION</code> and set it to <code>2.7.1</code></b></summary>
 
 ```cmake
 project(Project LANGUAGES C VERSION 2.7.1)
@@ -29,7 +29,7 @@ project(Project LANGUAGES C VERSION 2.7.1)
 
 </details>
 
-<details><summary><b>TODO 2: Configure `version.h.in` to generate `version.h`</b></summary>
+<details><summary><b>TODO 2: Configure <code>version.h.in</code> to generate <code>version.h</code></b></summary>
 
 ```cmake
 configure_file(version.h.in version.h)
@@ -47,7 +47,7 @@ target_include_directories(version PUBLIC "${PROJECT_BINARY_DIR}")
 
 </details>
 
-Perform the following task on `version.h.in` (click to show/hide answers):
+Perform the following task on <code>version.h.in</code> (click to show/hide answers):
 
 <details><summary><b>TODO 4: Define the C macros with the CMake placeholders for version</b></summary>
 

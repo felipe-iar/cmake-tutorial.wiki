@@ -29,7 +29,7 @@ project(Mix LANGUAGES C ASM)
 
 </details>
 
-<details><summary><b>TODO 2: Add `fun.s` source to the `mix` target in the `CMakeLists.txt`</b></summary>
+<details><summary><b>TODO 2: Add <code>fun.s</code> source to the <code>mix</code> target in the <code>CMakeLists.txt</code></b></summary>
 
 ```
 target_sources(mix PRIVATE 

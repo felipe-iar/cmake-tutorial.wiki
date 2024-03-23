@@ -9,8 +9,7 @@ This interactive example describes the configuration details for when, in a CMak
 
 
 ## Tutorial
-When a project complexity increases, it might make sense to break down the complexity into multiple targets such as an executable along one or more user libraries. In such cases, organizing libraries in subdirectories is a good practice. These subdirectories usually contain their own `CMakeLists.txt` which are later consumed by an executable target. A CMake project example like this is provided at:
-* [examples/libs](https://github.com/iarsystems/cmake-tutorial/tree/master/examples/libs)
+When a project complexity increases, it might make sense to break down the complexity into multiple targets such as an executable along one or more user libraries. In such cases, organizing libraries in subdirectories is a good practice. These subdirectories usually contain their own `CMakeLists.txt` which are later consumed by an executable target. A CMake project example like this is provided at [examples/libs](https://github.com/iarsystems/cmake-tutorial/tree/master/examples/libs):
 
 | __Project files__
 | -
@@ -20,12 +19,12 @@ When a project complexity increases, it might make sense to break down the compl
 | `CMakeLists.txt`
 | `main.c`
 
-* The `main()` function uses the library's `crc32()` function.
+The `main()` function uses the library's `crc32()` function.
 
 ## Tasks
-Prepare the library by filling the missing information in `lib/CMakeLists.txt` (click to show/hide answers):
+- Prepare the library by filling the missing information in `lib/CMakeLists.txt` (click to show/hide answers):
 
-<details><summary><b>TODO 1: Add the `lib` library target</b></summary>
+<details><summary><b>TODO 1: Add the <code>lib</code> library target</b></summary>
 
 ```cmake
 add_library(lib)
@@ -33,7 +32,7 @@ add_library(lib)
 
 </details>
 
-<details><summary><b>TODO 2: Configure the `lib` library sources</b></summary>
+<details><summary><b>TODO 2: Configure the <code>lib</code> library sources</b></summary>
 
 ```cmake
 target_sources(lib PRIVATE src/crc32.c)
@@ -41,7 +40,7 @@ target_sources(lib PRIVATE src/crc32.c)
 
 </details>
 
-<details><summary><b>TODO 3: Using the `PUBLIC` scope, expose the `lib` headers (inc) to other targets</b></summary>
+<details><summary><b>TODO 3: Using the <code>PUBLIC</code> scope, expose the <code>lib</code> headers (inc) to other targets</b></summary>
 
 ```cmake
 target_include_directories(lib PUBLIC inc)
@@ -49,9 +48,9 @@ target_include_directories(lib PUBLIC inc)
 
 </details>
 
-In the application's `CMakeLists.txt` perform the following tasks:
+- In the application's <code>CMakeLists.txt</code> perform the following tasks (click to show/hide answers):
 
-<details><summary><b>TODO 4: Add the `lib` subdirectory (contains the `lib` target)</b></summary>
+<details><summary><b>TODO 4: Add the <code>lib</code> subdirectory (contains the <code>lib</code> target)</b></summary>
 
 ```cmake
 add_subdirectory(lib)
@@ -59,7 +58,7 @@ add_subdirectory(lib)
 
 </details>
 
-<details><summary><b>TODO 5: Link the `lib` library target against the `libs` executable target</b></summary>
+<details><summary><b>TODO 5: Link the <code>lib</code> library target against the <code>libs</code> executable target</b></summary>
 
 ```cmake
 target_link_libraries(libs lib)
@@ -67,4 +66,4 @@ target_link_libraries(libs lib)
 
 </details>
 
-Finally, build and test the project. Refer to the [tutorial](https://github.com/IARSystems/cmake-tutorial#readme) for more information.
+- Finally, build and test the project. Refer to the [tutorial](https://github.com/IARSystems/cmake-tutorial#readme) for more information.
