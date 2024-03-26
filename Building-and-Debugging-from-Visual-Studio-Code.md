@@ -58,8 +58,6 @@ target_sources(hello PRIVATE main.c)
 # Set the compiler options for "hello"
 target_compile_options(hello PRIVATE
   --cpu Cortex-M4
-  --debug
-  -On
   -e
 )
 
