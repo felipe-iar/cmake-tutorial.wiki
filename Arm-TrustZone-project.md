@@ -10,7 +10,7 @@ The IAR Build Tools support CMSE via preprocessor symbols, extended keywords, in
 * [`add_dependencies()`](https://cmake.org/cmake/help/latest/command/add_dependencies.html)
 
 ## Tutorial
-A minimalistic project example is provided at [examples/trustzone](examples/trustzone):
+A minimalistic project example is provided at [examples/trustzone](https://github.com/IARSystems/cmake-tutorial/tree/master/examples/trustzone):
 
 | __Project files__
 | -
