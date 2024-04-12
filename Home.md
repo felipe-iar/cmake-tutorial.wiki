@@ -6,7 +6,7 @@ The cmake-tutorial wiki covers additional topics not available in the [README](h
 * [Mixing C and Assembly source code](Mixing-C-and-Assembly-source-code)
 * [Creating and using static libraries](Creating-and-using-static-libraries)
 * [Adding a version number from a configured header file](Adding-a-Version-Number-from-a-Configured-Header-File)
-* [Arm TrustZone project](Arm-TrustZone-project)
+* [Arm TrustZone](Arm-TrustZone-project)
 
 ## Cookbook
 
