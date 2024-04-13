@@ -1,8 +1,8 @@
 ## Interactive examples
-* [Mixing C and Assembly source code](Mixing-C-and-Assembly-source-code)
-* [Creating and using static libraries](Creating-and-using-static-libraries)
-* [Adding a version number from a configured header file](Adding-a-Version-Number-from-a-Configured-Header-File)
-* [Arm TrustZone](Arm-TrustZone-project)
+* [libs](Creating-and-using-static-libraries)
+* [mix](Mixing-C-and-Assembly-source-code)
+* [trustzone](Arm-TrustZone-project)
+* [version](Adding-a-Version-Number-from-a-Configured-Header-File)
 
 ## Cookbook
 
