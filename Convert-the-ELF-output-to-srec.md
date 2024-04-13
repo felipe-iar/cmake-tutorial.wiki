@@ -22,4 +22,5 @@ iar_elf_tool_srec(MyTarget)
 
 * Find `MyTarget.srec` inside the build subdirectory.
 
->__Note__: `${CMAKE_IAR_ELFTOOL}` is automatically detected by CMake
+> [!NOTE]
+> `${CMAKE_IAR_ELFTOOL}` is automatically detected by CMake
