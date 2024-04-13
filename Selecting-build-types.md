@@ -17,11 +17,13 @@ As per CMake 3.28.1, the default build configuration types and their differences
 | `RelWithDebInfo`    | `-Oh -DNDEBUG -r`
 | `MinSizeRel`        | `-Ohz -DNDEBUG`
 
+## Tasks
 * Select the desired [CMAKE_BUILD_TYPE](https://cmake.org/cmake/help/latest/variable/CMAKE_BUILD_TYPE.html#variable:CMAKE_BUILD_TYPE) at _configure-time_. For example, for building using high optimization for minimal binary size:
 ```
 mkdir build-MinSizeRel
 cd build-MinSizeRel
 cmake .. -G Ninja --toolchain /path/to/your-iar-toolchain-file.cmake -DCMAKE_BUILD_TYPE=MinSizeRel
 ```
-When the project is built, the compiler will initially get the selected optimization flags (`-Ohz -DNDEBUG`).
+>[!NOTE]
+>When the project is built, the compiler will initially get the selected optimization flags (`-Ohz -DNDEBUG`).
 
