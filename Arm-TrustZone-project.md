@@ -1,13 +1,16 @@
 ## Introduction
-The Arm TrustZone :registered: technology is a system-wide approach to security for Arm CPUs and SoCs which became available for microcontrollers using the ARMv8-M architecture which ship with similar capabilities or, namely, the Cortex-M Security Extensions (CMSE). 
+The Arm TrustZone :registered: technology is a system-wide approach to security for Arm Cortex-A CPUs. Similar capabilities or, namely, the Cortex-M Security Extensions (CMSE), also became available as an optional feature for microcontrollers based on the ARMv8-M (or later) architecture. 
 
 Such extensions add memory protection, instructions 
 for validating memory access, and controlled transition between two modes of execution: __`secure`__ and __`non-secure`__.
 
-CMSE standardizes an interface which requires tool support. The IAR Build Tools support CMSE via preprocessor symbols, extended keywords, intrinsic functions, compiler options, linker options, and the section `Veneer$$CMSE`. More information can be found within the `<arm_cmse.h>` header file installed with the product as well as in the associated IAR C/C++ Development Guide.
+CMSE standardizes an interface which requires tool support. The IAR build tools support CMSE via preprocessor symbols, extended keywords, intrinsic functions, compiler options, linker options, and the section `Veneer$$CMSE`. More information can be found within the `<arm_cmse.h>` header file installed with the product as well as in the associated IAR C/C++ Development Guide.
 
 ## Helpful Resources
 * [`add_dependencies()`](https://cmake.org/cmake/help/latest/command/add_dependencies.html)
+* [`add_subdirectory()`](https://cmake.org/cmake/help/latest/command/add_subdirectory.html#command:add_subdirectory)
+* [`set_target_properties()`](https://cmake.org/cmake/help/latest/command/set_target_properties.html)
+* [`target_include_directories()`](https://cmake.org/cmake/help/latest/command/target_include_directories.html#command:target_include_directories)
 
 ## Tutorial
 A minimalistic project example is provided at [examples/trustzone](https://github.com/IARSystems/cmake-tutorial/tree/master/examples/trustzone):
@@ -37,7 +40,7 @@ There are two functions in the __`secure`__ executable, callable from the __`non
 
 <details><summary><b>TODO 1: Add <code>secure</code> as a dependency for <code>non-secure</code></summary>
 
-```
+```cmake
 add_dependencies(non-secure secure)
 ```
 
@@ -47,7 +50,7 @@ add_dependencies(non-secure secure)
  
 <details><summary><b>TODO 2: Enable the CMSE in the compiler flags</summary>
 
-```
+```cmake
 target_compile_options(secure PRIVATE
   --cpu=$<TARGET_PROPERTY:CPU>
   --cmse
@@ -60,7 +63,7 @@ target_compile_options(secure PRIVATE
  
 <details><summary><b>TODO 3: Set the linker to produce an import library, consumed by the <code>non-secure</code> target</summary>
 
-```
+```cmake
 target_link_options(secure PRIVATE
   --semihosting
   --cpu=$<TARGET_PROPERTY:CPU>
@@ -77,7 +80,7 @@ target_link_options(secure PRIVATE
 
 <details><summary><b>TODO 4: Make use of the <code>secure</code> target include directories</summary>
 
-```
+```cmake
 target_include_directories(non-secure PRIVATE
   $<TARGET_PROPERTY:secure,INTERFACE_INCLUDE_DIRECTORIES>
 )
@@ -87,7 +90,7 @@ target_include_directories(non-secure PRIVATE
  
 <details><summary><b>TODO 5: Link against the import library generated from the <code>secure</code> target</summary>
 
-```
+```cmake
 target_link_options(non-secure PRIVATE
   --cpu=$<TARGET_PROPERTY:secure,CPU>
   --config ${CMAKE_CURRENT_SOURCE_DIR}/v2m-mps2_ns.icf
@@ -100,7 +103,7 @@ target_link_options(non-secure PRIVATE
  
 <details><summary><b>TODO 6: Specify no entry point for the <code>non-secure</code> target</summary>
 
-```
+```cmake
 target_link_options(non-secure PRIVATE
   --cpu=$<TARGET_PROPERTY:secure,CPU>
   --config ${CMAKE_CURRENT_SOURCE_DIR}/v2m-mps2_ns.icf
