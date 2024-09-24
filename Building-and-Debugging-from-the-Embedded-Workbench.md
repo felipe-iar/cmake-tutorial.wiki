@@ -1,6 +1,12 @@
 ## Introduction
-CMake projects can be built and debugged directly from the IAR Embedded Workbench IDE version 9.3 or later, shipped with IAR products starting from the IAR Embedded Workbench for Arm 9.50.1, released on December 7, 2023.
+CMake projects can be built and debugged directly from the IAR Embedded Workbench IDE according to the table below.
 
+| Product | Product Version | Shared components<br>version | Release Date | Comment |
+| - | - | - | - | -
+| IAR Embedded Workbench for Arm | [V9.60.2](https://updates.iar.com/?product=EWARM&version=9.60) | 9.3.5.864 | September 3, 2024 | CMake oficially supported for importing, building, analyzing, and debugging projects directly from within the IAR Embedded Workbench IDE.
+| IAR Embedded Workbench for Arm | [V9.50.1](https://updates.iar.com/?product=EWARM&version=9.50) | 9.3.2.391 | December 7, 2023 | Initial experimental CMake support in the IAR Embedded Workbench IDE. 
+
+ 
 ## Helpful Resources
 * [Cross Compiling](https://cmake.org/cmake/help/latest/manual/cmake-toolchains.7.html#cross-compiling)
 
