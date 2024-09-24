@@ -11,7 +11,7 @@ CMake projects can be built and debugged directly from the IAR Embedded Workbenc
 * [Cross Compiling](https://cmake.org/cmake/help/latest/manual/cmake-toolchains.7.html#cross-compiling)
 
 ## Description
-For using CMake projects with the IDE you will need CMake version 3.20 or later. It has to be installed separately, before launching the IDE.
+For using CMake projects with the IDE you will need CMake version 3.26 or later. It has to be installed separately, before launching the IDE.
 
 The IDE does not require a toolchain file. This is automatically handled by the IDE.
 
