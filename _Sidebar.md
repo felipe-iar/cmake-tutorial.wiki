@@ -13,6 +13,9 @@
 * [Filing a build log](Filing-a-build-log)
 * [Multi-file compilation](Multi‐file-compilation)
 
+### CTest
+* [CTest on Windows environments](CTest-on-Windows-environments)
+
 ### IDE
 * [Building and Debugging from the Embedded Workbench IDE](Building-and-Debugging-from-the-Embedded-Workbench)
 * [Building and Debugging from Visual Studio Code Windows](Building-and-Debugging-from-Visual-Studio-Code)
