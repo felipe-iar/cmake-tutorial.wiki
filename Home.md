@@ -19,7 +19,7 @@ The cmake-tutorial wiki covers additional topics not available in the [README](h
 * [Multi-file compilation](Multi‐file-compilation)
 
 ### CTest
-* [CTest on Windows environments](CTest-on-Windows-environments)
+* [CTest with IAR Embedded Workbench for Arm](CTest-with-IAR-Embedded-Workbench-for-Arm)
 
 ### IDE
 * [**Building and Debugging from the Embedded Workbench IDE**](Building-and-Debugging-from-the-Embedded-Workbench)
