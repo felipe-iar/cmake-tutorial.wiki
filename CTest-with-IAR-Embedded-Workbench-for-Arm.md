@@ -1,5 +1,5 @@
 ## Introduction
-Setting up `ctest` with IAR Embedded Workbench for Arm faces minor differences in the filenames for drivers and support libraries when compared to the IAR Build Tools for Arm.
+Setting up `ctest` with IAR Embedded Workbench for Arm faces minor differences in the filenames for drivers and support libraries when compared to the IAR Build Tools for Arm. These differences relate to the operating system in which the tools are used. This article illustrates these differences.
 
 This article expands the [Run](https://github.com/iarsystems/cmake-tutorial#run) section found in the tutorial.
 
@@ -24,13 +24,13 @@ The `CSpyBat` drivers and plugins have similar but different filenames on the su
 
 >[!NOTE]
 >- The aforementioned files are located under `<path/to/installation-dir>/arm/bin`.
->- Filenames are case-sensitive on Linux operating systems.
+>- Filenames are case-sensitive on Linux-based operating systems.
 
 
 ## Examples
 The examples below use the default install location for IAR Embedded Workbench for Arm V9.60.2 (`C:/iar/ewarm-9.60.2`).
 
-### Adding a simulated test with `CSpyBat` in Embedded Workbench for Arm V9.60.2
+### Adding a simulated test using the C-SPY Simulator
 For adding a test for the Tutorial example with parameters adjusted for simulating a generic Arm Cortex-M4 target environment:
 ```cmake
 add_test(NAME tutorialTest
@@ -50,7 +50,7 @@ add_test(NAME tutorialTest
 )
 ```
 
-### Adding a hardware test with `CSpyBat` using the IAR I-jet in Embedded Workbench for Arm V9.60.2
+### Adding a hardware test using the IAR I-jet
 Adding a test that will be performed directly on hardware requires additional parameters for driving the used probe correctly. The example below uses the IAR [I-jet](https://iar.com/ijet) probe for attaching to a [STM32F407VG](https://www.st.com/en/microcontrollers-microprocessors/stm32f407vg.html) target:
 ```cmake
 add_test(NAME tutorialTest
@@ -84,7 +84,7 @@ add_test(NAME tutorialTest
 )
 ```
 >[!CAUTION]
->For using real hardware, the executable must be linked with the correct memory layout. For the STM32F407VG example, rebuild after updating the linker configuration option to match the target in use:
+>To use real hardware, the executable must be linked with the appropriate memory layout. For the STM32F407VG example, rebuild the project after updating the linker configuration to match the target specifications:
 >```cmake
 >target_link_options(tutorial PRIVATE
 >  --semihosting
@@ -92,7 +92,7 @@ add_test(NAME tutorialTest
 >)
 >```
 
-### Adding a hardware test with `CSpyBat` using the SEGGER J-Link in Embedded Workbench for Arm V9.60.2
+### Adding a hardware test using the SEGGER J-Link
 Adding a test that will be performed directly on hardware requires additional parameters for driving the used probe correctly. The example below uses the SEGGER [J-Link](https://www.segger.com/downloads/jlink/) probe for attaching to a [STM32F407VG](https://www.st.com/en/microcontrollers-microprocessors/stm32f407vg.html) target:
 ```cmake
 add_test(NAME tutorialTest
@@ -124,7 +124,7 @@ add_test(NAME tutorialTest
 )
 ```
 >[!CAUTION]
->For using real hardware, the executable must be linked with the correct memory layout. For the STM32F407VG example, rebuild after updating the linker configuration option to match the target in use:
+>To use real hardware, the executable must be linked with the appropriate memory layout. For the STM32F407VG example, rebuild the project after updating the linker configuration to match the target specifications:
 >```cmake
 >target_link_options(tutorial PRIVATE
 >  --semihosting
