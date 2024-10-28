@@ -87,8 +87,9 @@ add_test(NAME tutorialTest
 >To use real hardware, the executable must be linked with the appropriate memory layout. For the STM32F407VG example, rebuild the project after updating the linker configuration to match the target specifications:
 >```cmake
 >target_link_options(tutorial PRIVATE
->  --semihosting
 >  --config C:/iar/ewarm-9.60.2/arm/config/linker/ST/stm32f407xG.icf
+>  --cpu=cortex-m4
+>  --semihosting
 >)
 >```
 
@@ -127,8 +128,9 @@ add_test(NAME tutorialTest
 >To use real hardware, the executable must be linked with the appropriate memory layout. For the STM32F407VG example, rebuild the project after updating the linker configuration to match the target specifications:
 >```cmake
 >target_link_options(tutorial PRIVATE
->  --semihosting
 >  --config C:/iar/ewarm-9.60.2/arm/config/linker/ST/stm32f407xG.icf
+>  --cpu=cortex-m4
+>  --semihosting
 >)
 >```
 
