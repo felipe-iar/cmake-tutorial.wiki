@@ -17,3 +17,8 @@ In the example below, the IAR ELF Tool is invoked to convert the ELF file built 
 add_custom_command(TARGET myTarget POST_BUILD 
                    COMMAND ${CMAKE_IAR_ELFTOOL} --silent --ihex $<TARGET_FILE:myTarget> myTarget.hex)
 ```
+
+## Related resources
+* [Convert the ELF output to `*.srec`](https://github.com/iarsystems/cmake-tutorial/wiki/Convert-the-ELF-output-to-srec)
+* [Convert the ELF output to `*.hex`](https://github.com/iarsystems/cmake-tutorial/wiki/Convert-the-ELF-output-to-hex)
+* [Convert the ELF output to `*.bin`](https://github.com/iarsystems/cmake-tutorial/wiki/Convert-the-ELF-output-to-bin)
