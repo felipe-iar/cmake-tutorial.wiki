@@ -13,5 +13,6 @@ Please notice that these references expects their respective tools being availab
 
 ## Example
 ```cmake
-add_custom_command(TARGET myTarget POST_BUILD COMMAND ${CMAKE_IAR_ELFTOOL} --silent --ihex $<TARGET_FILE:myTarget> myTarget.hex)
+add_custom_command(TARGET myTarget POST_BUILD 
+                   COMMAND ${CMAKE_IAR_ELFTOOL} --silent --ihex $<TARGET_FILE:myTarget> myTarget.hex)
 ```
