@@ -1,7 +1,4 @@
-Starting from CMake v3.31.0, it is possible to invoke the IAR binary utilities from within a CMake project.
-
-## Description
-Please notice that these references expects their respective tools being available in the installed toolchain.
+Starting from CMake v3.31.0, it is possible to invoke the following IAR binary utilities from within a CMake project.
 
 | Variable | Description
 | - | -
@@ -10,6 +7,9 @@ Please notice that these references expects their respective tools being availab
 | `CMAKE_IAR_EXE2OBJ`   | IAR ELF Exe to Object Tool 
 | `CMAKE_IAR_OBJMANIP`  | IAR Object File Manipulator
 | `CMAKE_IAR_SYMEXPORT` | IAR Absolute Symbol Exporter
+
+>[!IMPORTANT]
+>Please notice that these references expect their respective tools being available in the installed toolchain.
 
 ## Example
 ```cmake

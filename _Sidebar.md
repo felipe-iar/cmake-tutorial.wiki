@@ -12,6 +12,7 @@
 * [Using Ninja Multi-Config](Using-Ninja-Multi‐Config)
 * [Filing a build log](Filing-a-build-log)
 * [Multi-file compilation](Multi‐file-compilation)
+* [Invoking IAR binary utilities](Invoking-IAR-binary-utilities)
 
 ### CTest
 * [CTest with IAR Embedded Workbench for Arm](CTest-with-IAR-Embedded-Workbench-for-Arm)
