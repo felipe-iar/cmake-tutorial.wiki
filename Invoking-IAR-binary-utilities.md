@@ -12,7 +12,7 @@ Starting from CMake v3.31.0, it is possible to invoke the following IAR binary u
 >Please notice that these references expect their respective tools being available in the installed toolchain.
 
 ## Example
-In the example below, the IAR ELF Tool is invoked to convert the ELF file built from `myTarget` to the Intel Hex (`*.hex`) format:
+In the example below, the IAR ELF Tool is invoked to convert the ELF file built from `myTarget` to the Intel Extended (`*.hex`) format:
 ```cmake
 add_custom_command(TARGET myTarget POST_BUILD 
                    COMMAND ${CMAKE_IAR_ELFTOOL} --silent --ihex $<TARGET_FILE:myTarget> myTarget.hex)
