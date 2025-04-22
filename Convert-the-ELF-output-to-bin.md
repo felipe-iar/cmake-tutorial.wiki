@@ -8,7 +8,7 @@ A CMake function can be used to convert an executable (`*.elf` or `*.out`) to th
 * Add the following [`function()`](https://cmake.org/cmake/help/latest/command/function.html#function) to the CMake project:
 ```cmake
 # Convert the ELF output to .bin
-function(iar_elf_tool_hex TARGET)
+function(iar_elf_tool_bin TARGET)
   add_custom_command(TARGET ${TARGET} POST_BUILD COMMAND ${CMAKE_IAR_ELFTOOL} --silent --bin $<TARGET_FILE:${TARGET}> $<IF:$<BOOL:$<TARGET_PROPERTY:${TARGET},OUTPUT_NAME>>,$<TARGET_PROPERTY:${TARGET},OUTPUT_NAME>,$<TARGET_PROPERTY:${TARGET},NAME>>.bin)
 endfunction()
 ```
