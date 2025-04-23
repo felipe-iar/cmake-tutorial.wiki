@@ -22,6 +22,7 @@
 * [Building and Debugging from Visual Studio Code Windows](Building-and-Debugging-from-Visual-Studio-Code)
 * [Building and Debugging from Visual Studio Code (Linux)](Building-and-Debugging-from-Visual-Studio-Code-(Linux))
 * [IAR Environment Variables in CMake](IAR-Environment-Variables-in-CMake)
+* [Reproducible builds for CMake projects migrated from the IDE](Reproducible-builds-for-CMake-projects-migrated-from-the-IDE)
 
 ### Functions
 * [Convert the ELF output to `.srec`](Convert-the-ELF-output-to-srec)
