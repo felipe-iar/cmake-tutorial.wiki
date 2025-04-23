@@ -23,9 +23,10 @@ Let's slightly tweak the original project so that we get its binary firmware:
 
 ### Creating a CMake project
 Now that we know the assembler, compiler and linker options used for building the application, let's create a CMake project from scratch using the IDE:
-- From the IDE, create a new empty CMake project (__Project__ → __Create New Project...__ → __Toolchain:CMake for Arm__ → __Empty project__) and save it as "MixingCandAssemblyModulesinCMake.ewp".
+- From the IDE, create a new empty CMake project (__Project__ → __Create New Project...__ → __Toolchain: CMake for Arm__ → __Empty project__) and save it as "MixingCandAssemblyModulesinCMake.ewp".
 - In the project folder, create a new `CMakeLists.txt` file and populate it with the following annotated project configuration:
 ```cmake
+# The CMake version used when creating this project
 cmake_minimum_required(VERSION 4.0)
 
 # Set CMake for cross-compiling
@@ -55,7 +56,7 @@ target_compile_options(${This} PRIVATE
   # General options
   --cpu=arm7tdmi
   --fpu=none
-  # C compiler options
+  # IAR C compiler options
   $<$<COMPILE_LANGUAGE:C>:
     --cpu_mode=thumb
     --dlib_config=normal
@@ -68,7 +69,7 @@ target_compile_options(${This} PRIVATE
   >
 )
 
-# ILINK linker options
+# IAR ILINK linker options
 target_link_options(${This} PRIVATE
   --config=${TOOLKIT_DIR}/config/generic.icf
   --cpu=arm7tdmi
@@ -91,11 +92,12 @@ add_custom_command(
 - In the main menu, select __Project__ → __Add CMakeLists.txt to Project__.
 
 >[!NOTE]
-> Default options, such as the compiler's `--thumb` and the IAR Assembler's `-M<>` were omitted for brevity. If desired, any omitted option can be explicitly added. For example, the omitted Assembler option can be explicitly entered using the following snippet `$<$<COMPILE_LANGUAGE:ASM>:-M<$<ANGLE-R>>`.
+> Some default options, such as the IAR Assembler's `-M<>` were omitted for brevity. If desired, any omitted option can be explicitly added. For example, the omitted Assembler option can be explicitly entered using the following snippet `$<$<COMPILE_LANGUAGE:ASM>:-M<$<ANGLE-R>>`.
 
 
 ## Inspecting the outputs
 In the following examples, WSL/Ubuntu will be used for comparing outputs geared by simple command line tools. Feel free to make use of any other 3rd-party software of your preference that can hash and compare text files.
+
 ### Comparing binaries
 One easy way to compare the resulting binaries is to compare their hashes. Change to the project directory and perform:
 ```console
@@ -103,6 +105,7 @@ $ find -iname "m*.bin" -exec sha256sum {} +
 fa33f0347c47da2b7295b40c604768e7bd5571e46fe78f15c92b52d40f5218c7  ./.cmake_build/MixingCAndAssemblyModules.bin
 fa33f0347c47da2b7295b40c604768e7bd5571e46fe78f15c92b52d40f5218c7  ./Debug/Exe/MixingCandAssemblerModules.bin
 ```
+
 ### Comparing Compiler listings
 For deeper inspection, it is recommended to generate the compiler's listings.
 - In the IDE project: In the project options, enable __C/C++ Compiler__ → __List__ → __Output List File__ with __Assembler mnemonics__ and rebuild the project. 
