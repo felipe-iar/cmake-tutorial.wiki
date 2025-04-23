@@ -92,7 +92,10 @@ You can find a new options page dedicated to the CMake configuration details, un
 
 ![image](https://github.com/IARSystems/cmake-tutorial/assets/54443595/dcb61591-9364-45e5-bee3-1acbc791638e)
 
-The "Override tools in env" frame allows to set `CC`, `CXX` and `ASM` to use earlier versions of the IAR C/C++ Compiler but with the current IDE and its Debugger.
+The "Override tools in env" frame allows you to set `CC`, `CXX` and `ASM` to use earlier versions of the IAR C/C++ Compiler while still using the current IDE and its debugger.
+
+>[!IMPORTANT]
+>When overriding the tools using these environment variables, CMake automatically switches to the corresponding linker found in the same path as the selected compiler.
 
 
 ## Summary
