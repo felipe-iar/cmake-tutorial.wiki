@@ -3,6 +3,7 @@
 The cmake-tutorial wiki covers additional topics not available in the [README](https://github.com/IARSystems/cmake-tutorial/blob/master/README.md)
 
 ## Interactive examples
+* [cstat](IAR-C‐STAT-Static-Analysis) - IAR C-STAT Static Analysis
 * [libs](Creating-and-using-static-libraries) - Creating and using static libraries
 * [mix](Mixing-C-and-Assembly-source-code) - Mixing C and Assembly source code
 * [trustzone](Arm-TrustZone-project) - Arm TrustZone project

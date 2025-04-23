@@ -1,4 +1,5 @@
 ## Interactive examples
+* [cstat](IAR-C‐STAT-Static-Analysis)
 * [libs](Creating-and-using-static-libraries)
 * [mix](Mixing-C-and-Assembly-source-code)
 * [trustzone](Arm-TrustZone-project)
