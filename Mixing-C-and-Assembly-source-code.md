@@ -5,7 +5,7 @@ This interactive example describes the configuration details for when, in a CMak
 * [`project()`](https://cmake.org/cmake/help/latest/command/project.html#command:project)
 * [`target_sources()`](https://cmake.org/cmake/help/latest/command/target_sources.html#command:target_sources)
 
-## Tutorial
+## Interactive Example
 A CMake project example is provided at [examples/mix](https://github.com/iarsystems/cmake-tutorial/tree/master/examples/mix):
 
 | __Project files__
