@@ -6,7 +6,7 @@ This interactive example describes how to consume the `project()`'s version in y
 * [`configure_file()`](https://cmake.org/cmake/help/latest/command/configure_file.html#configure-file)
 * [`target_include_directories()`](https://cmake.org/cmake/help/latest/command/target_include_directories.html#target-include-directories)
 
-## Tutorial
+## Interactive Example
 A CMake project example is provided at [examples/version](https://github.com/iarsystems/cmake-tutorial/tree/master/examples/version):
 
 | __Project files__
