@@ -84,15 +84,13 @@ Link-time analysis is a C-STAT feature that distinguishes it from the herd. It c
 if (DEFINED CMAKE_C_ICSTAT OR DEFINED CMAKE_CXX_ICSTAT)
   get_target_property(target_type ${This} TYPE)
   if(target_type STREQUAL "EXECUTABLE")
-    get_target_property(link_flags ${This} LINK_OPTIONS)
     add_custom_command(
       TARGET ${This}
       POST_BUILD
       COMMAND ${CMAKE_C_ICSTAT}
         --db=cstat.db
         --checks=cstat_sel_checks.txt
-        link_analyze
-        -- ${CMAKE_LINKER} ${link_flags} $<TARGET_OBJECTS:${This}>
+        link_analyze -- ${CMAKE_LINKER} $<TARGET_OBJECTS:${This}>
       COMMAND_EXPAND_LISTS
     )
   endif()
