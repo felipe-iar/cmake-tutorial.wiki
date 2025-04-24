@@ -100,7 +100,8 @@ endif()
 - Save the file and rebuild the project.
 > __NOTES__
 > - A new violation was detected: `[MISRAC2012-Rule-17.2_b]:Function 'callee' calls itself indirectly.`
-> - Search for "This is a link analysis check" in the _Summary of Checks_ section from the _C-STAT Static Analysis Guide_ for detailed information.
+> - In the _C-STAT Static Analysis Guide_, you can find more information about the Rule-17.2 violation by searching for it.
+> - Additionally, searching for 'This is a link analysis check' in the guide's _Summary of Checks_ section will reveal which rules are analyzed at link-time.
 
 </details>
 
