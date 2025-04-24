@@ -8,7 +8,7 @@ This interactive example describes the configuration details for when, in a CMak
 * [`target_link_libraries()`](https://cmake.org/cmake/help/latest/command/target_link_libraries.html#command:target_link_libraries)
 
 
-## Tutorial
+## Interactive Example
 When a project complexity increases, it might make sense to break down the complexity into multiple targets such as an executable along one or more user libraries. In such cases, organizing libraries in subdirectories is a good practice. These subdirectories usually contain their own `CMakeLists.txt` which are later consumed by an executable target. A CMake project example like this is provided at [examples/libs](https://github.com/iarsystems/cmake-tutorial/tree/master/examples/libs):
 
 | __Project files__
