@@ -12,7 +12,7 @@ CMSE standardizes an interface which requires tool support. The IAR build tools 
 * [`set_target_properties()`](https://cmake.org/cmake/help/latest/command/set_target_properties.html)
 * [`target_include_directories()`](https://cmake.org/cmake/help/latest/command/target_include_directories.html#command:target_include_directories)
 
-## Tutorial
+## Interactive Example
 A minimalistic project example is provided at [examples/trustzone](https://github.com/IARSystems/cmake-tutorial/tree/master/examples/trustzone):
 
 | __Project files__
