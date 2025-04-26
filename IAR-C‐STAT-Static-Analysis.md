@@ -67,7 +67,7 @@ execute_process(COMMAND ${COMPILER_PATH}/ichecks --default misrac2012)
 </details>
 
 <details>
-<summary><b>TODO 4: Perform link-time analysis when using MISRA C:2012 ruleset</b></summary>
+<summary><b>TODO 4: Perform link-time analysis when using the MISRA C:2012 ruleset</b></summary>
 
 Link-time analysis is a C-STAT feature that distinguishes it from the herd. It can reveal inter-modular lurking violations which only become visible when linking the application's object files. As it goes beyond co-compiling a workaround is required, as per CMake 4.1.
 
