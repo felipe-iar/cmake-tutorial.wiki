@@ -3,11 +3,11 @@ Seamless integration of [IAR C-STAT](https://iar.com/cstat), our static analysis
 
 ## Helpful Resources
 * [`CMAKE_<LANG>_ICSTAT`](https://cmake.org/cmake/help/git-master/variable/CMAKE_LANG_ICSTAT.html)
-* [`cmake_path()`](https://cmake.org/cmake/help/latest/command/cmake_path.html)
+* [`SKIP_LINTING`](https://cmake.org/cmake/help/git-master/prop_sf/SKIP_LINTING.html)
+* [`add_custom_command()`](https://cmake.org/cmake/help/latest/command/add_custom_command.html)
 * [`execute_process()`](https://cmake.org/cmake/help/latest/command/execute_process.html)
 * [`get_target_property()`](https://cmake.org/cmake/help/latest/command/get_target_property.html)
 * [`if()`](https://cmake.org/cmake/help/latest/command/get_target_property.html)
-* [`SKIP_LINTING`](https://cmake.org/cmake/help/git-master/prop_sf/SKIP_LINTING.html)
 
 ## Interactive example
 A CMake project example is provided at [examples/cstat](https://github.com/iarsystems/cmake-tutorial/tree/master/examples/cstat):
@@ -100,6 +100,6 @@ endif()
 ## Summary
 This interactive example covered enabling static analysis for CMake projects, progressing from basic static analysis to full MISRA C compliance. It also demonstrated setting up key C-STAT options. For more details on its full range of features, refer to your product's documentation.
 
-## Related articles
+## Related Articles
 * [Invoking IAR binary utilities](https://github.com/iarsystems/cmake-tutorial/wiki/Invoking-IAR-binary-utilities)
 * [Customizing C-STAT rulesets](https://github.com/iarsystems/cmake-tutorial/wiki/Customizing-C%E2%80%90STAT-rulesets)

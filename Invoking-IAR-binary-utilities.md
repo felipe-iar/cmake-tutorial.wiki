@@ -1,7 +1,9 @@
 ## Introduction
-CMake automatically detects the IAR Build Tools and provides internal variables for them, making possible to invoke its binary utilities directly from a CMake project.
+CMake can automatically detect the IAR Build Tools and provide internal variables for them, allowing you to invoke their accompanying binary utilities directly from a CMake project.
 
 ## Description
+The following table describes CMake internal variables that are specific to IAR and return the full path to the executables for the toolchain in use:
+
 | [`cmake_minimum_required()`](https://cmake.org/cmake/help/latest/command/cmake_minimum_required.html) | Tool | CMake internal variable
 | - | - | -
 | 3.31 | IAR ELF Dumper                     | `CMAKE_IAR_ELFDUMP`
@@ -14,7 +16,7 @@ CMake automatically detects the IAR Build Tools and provides internal variables 
 | 4.1  | IAR C-STAT Report Generator        | `CMAKE_IAR_REPORT`
 
 >[!IMPORTANT]
->Please notice that these references expect their respective tools being available in the installed toolchain.
+>Please note that these references expect their respective tools to be available in the installed toolchain.
 
 ## Example
 In the example below, the IAR ELF Tool is used at the post-build stage for converting the executable output from `myTarget` to its binary form, in the Intel Extended format (`*.hex`):
