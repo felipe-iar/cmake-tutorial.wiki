@@ -102,3 +102,4 @@ This interactive example covered enabling static analysis for CMake projects, pr
 
 ## Related articles
 * [Invoking IAR binary utilities](https://github.com/iarsystems/cmake-tutorial/wiki/Invoking-IAR-binary-utilities)
+* [Customizing C-STAT rulesets](https://github.com/iarsystems/cmake-tutorial/wiki/Customizing-C%E2%80%90STAT-rulesets)
