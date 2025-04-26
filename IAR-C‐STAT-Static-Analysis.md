@@ -28,30 +28,22 @@ The main goal of the code used in this interactive example is to exercise static
 - Now perform the following tasks on the `CMakeLists.txt` project file (click to show/hide answers):
 
 <details>
-<summary><b>TODO 1: Get the compiler's path</b></summary>
+<summary><b>TODO 1: Enable IAR C-STAT Static Analysis</b></summary>
 
 ```cmake
-cmake_path(GET CMAKE_C_COMPILER PARENT_PATH COMPILER_PATH)
-```
-
-</details>
-
-<details>
-<summary><b>TODO 2: Enable IAR C-STAT Static Analysis</b></summary>
-
-```cmake
-set(CMAKE_C_ICSTAT "${COMPILER_PATH}/icstat")
+set(CMAKE_C_ICSTAT "${CMAKE_IAR_CSTAT}")
 ```
 - Save the file and rebuild the project.
 > __NOTES__
 > - Setting the [`CMAKE_<LANG>_ICSTAT`](https://cmake.org/cmake/help/git-master/variable/CMAKE_LANG_ICSTAT.html) variable will enable project-wide static time analysis that runs alongside the compiler for every source file when `<LANG>` is `C` or `CXX`.
+> - `${CMAKE_IAR_CSTAT}` is a CMake internal variable that returns the full path to the `icstat` executable.
 > - The default ruleset manifest file (`cstat_sel_checks.txt`) is generated automatically and includes the standard checks (`stdchecks`), which represent what we consider the bare minimum ruleset for any embedded system project.
 > - It is also possible to use the [`SKIP_LINTING`](https://cmake.org/cmake/help/git-master/prop_sf/SKIP_LINTING.html) property for selectively exclude specific source files from being analyzed by C-STAT, enhancing the efficiency and effectiveness of the analysis workflow.
 
 </details>
 
 <details>
-<summary><b>TODO 3: Select the CERT C ruleset</b></summary>
+<summary><b>TODO 2: Select the CERT C ruleset</b></summary>
 
 ```cmake
 execute_process(COMMAND ${COMPILER_PATH}/ichecks --default cert)
@@ -63,7 +55,7 @@ execute_process(COMMAND ${COMPILER_PATH}/ichecks --default cert)
 </details>
 
 <details>
-<summary><b>TODO 4: Select the MISRA C:2012 ruleset</b></summary>
+<summary><b>TODO 3: Select the MISRA C:2012 ruleset</b></summary>
 
 ```cmake
 execute_process(COMMAND ${COMPILER_PATH}/ichecks --default misrac2012)
@@ -75,7 +67,7 @@ execute_process(COMMAND ${COMPILER_PATH}/ichecks --default misrac2012)
 </details>
 
 <details>
-<summary><b>TODO 5: Perform link-time analysis when using MISRA C:2012 ruleset</b></summary>
+<summary><b>TODO 4: Perform link-time analysis when using MISRA C:2012 ruleset</b></summary>
 
 Link-time analysis is a C-STAT feature that distinguishes it from the herd. It can reveal inter-modular lurking violations which only become visible when linking the application's object files. As it goes beyond co-compiling a workaround is required, as per CMake 4.1.
 
