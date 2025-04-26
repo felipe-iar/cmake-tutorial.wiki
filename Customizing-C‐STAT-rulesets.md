@@ -13,7 +13,7 @@ For this example we will use all the rules from the CERT C ruleset and save it a
 ```
 /path/to/ichecks --package cert --output /path/to/project/my-cert.rules
 ```
-Now to get to the sub-set of relevant rules for our project, edit my-cert.rules and comment out the undesired ones using `#`. For example:
+Now to get to the subset of relevant rules for our project, edit "my-cert.rules" and comment out the undesired ones using `#`. For example:
 ```bash
 ...
 CERT-DCL40-C

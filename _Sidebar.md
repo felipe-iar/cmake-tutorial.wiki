@@ -29,12 +29,12 @@
 ### Functions
 * [Use the IAR ELF Tool to convert executable targets to their binary formats](Use-the-IAR-ELF-Tool-to-convert-executable-targets-to-their-binary-formats)
 
-### Helpful Resources
+### Toolchain file
+* [Displaying the IAR Linker summary](Displaying-the-IAR-Linker-summary)
+* [Working with multiple toolchain versions](Working-with-multiple-toolchain-versions)
+
+## External Resources
 * [Official CMake tutorial](https://cmake.org/cmake/help/latest/guide/tutorial/index.html)
 * [An Introduction to Modern CMake](https://cliutils.gitlab.io/modern-cmake/)
 * [Book "Mastering CMake"](https://cmake.org/cmake/help/book/mastering-cmake/)
 * [CMake documentation](https://cmake.org/cmake/help/latest/index.html)
-
-### Toolchain file
-* [Displaying the IAR Linker summary](Displaying-the-IAR-Linker-summary)
-* [Working with multiple toolchain versions](Working-with-multiple-toolchain-versions)
