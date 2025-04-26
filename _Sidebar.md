@@ -26,9 +26,7 @@
 * [Reproducible builds for CMake projects migrated from the IDE](Reproducible-builds-for-CMake-projects-migrated-from-the-IDE)
 
 ### Functions
-* [Convert the ELF output to `.srec`](Convert-the-ELF-output-to-srec)
-* [Convert the ELF output to `.hex`](Convert-the-ELF-output-to-hex)
-* [Convert the ELF output to `.bin`](Convert-the-ELF-output-to-bin)
+* [Use the IAR ELF Tool to convert executable targets to their binary formats](Use-the-IAR-ELF-Tool-to-convert-executable-targets-to-their-binary-formats)
 
 ### Helpful Resources
 * [Official CMake tutorial](https://cmake.org/cmake/help/latest/guide/tutorial/index.html)
