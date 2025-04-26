@@ -25,4 +25,4 @@ add_custom_command(TARGET myTarget
 ```
 
 ## Related resources
-* [Use the IAR ELF Tool to convert executable targets to their binary formats](https://github.com/iarsystems/cmake-tutorial/wiki/Home/Use-the-IAR-ELF-Tool-to-convert-executable-targets-to-their-binary-formats)
+* [Use the IAR ELF Tool to convert executable targets to their binary formats](https://github.com/iarsystems/cmake-tutorial/wiki/Use-the-IAR-ELF-Tool-to-convert-executable-targets-to-their-binary-formats)
