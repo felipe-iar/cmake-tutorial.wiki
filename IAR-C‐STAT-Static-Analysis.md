@@ -46,7 +46,7 @@ set(CMAKE_C_ICSTAT "${CMAKE_IAR_CSTAT}")
 <summary><b>TODO 2: Select the CERT C ruleset</b></summary>
 
 ```cmake
-execute_process(COMMAND ${COMPILER_PATH}/ichecks --default cert)
+execute_process(COMMAND ${CMAKE_IAR_CHECKS} --default cert)
 ```
 - Save the file and rebuild the project.
 > __NOTES__
@@ -58,7 +58,7 @@ execute_process(COMMAND ${COMPILER_PATH}/ichecks --default cert)
 <summary><b>TODO 3: Select the MISRA C:2012 ruleset</b></summary>
 
 ```cmake
-execute_process(COMMAND ${COMPILER_PATH}/ichecks --default misrac2012)
+execute_process(COMMAND ${CMAKE_IAR_CHECKS} --default misrac2012)
 ```
 - Save the file and rebuild the project.
 > __NOTES__
