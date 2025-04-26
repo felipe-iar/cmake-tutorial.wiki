@@ -33,5 +33,5 @@ iar_elftool(MyTarget)
 
 * Find `MyTarget.hex`, `MyTarget.srec` and `MyTarget.bin` inside the build sub-directory.
 
-> [!NOTE]
-> `${CMAKE_IAR_ELFTOOL}` is automatically detected by CMake. See [Invoking IAR binary utilities](https://github.com/iarsystems/cmake-tutorial/wiki/Invoking-IAR-binary-utilities) for details.
+## Related resources
+* [Invoking IAR binary utilities](https://github.com/iarsystems/cmake-tutorial/wiki/Invoking-IAR-binary-utilities)
