@@ -11,7 +11,8 @@ The cmake-tutorial wiki covers additional topics not available in the [README](h
 
 
 ## Cookbook
-
+### Analyzing
+* [Customizing C-STAT rulesets](https://github.com/iarsystems/cmake-tutorial/wiki/Customizing-C%E2%80%90STAT-rulesets)
 ### Building
 * [Setting language-specific target options](Setting-language%E2%80%90specific-target-options)
 * [Selecting build types](Selecting-build-types)
