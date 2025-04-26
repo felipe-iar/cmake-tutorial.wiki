@@ -1,24 +1,28 @@
-Starting from CMake v3.31.0, it is possible to invoke the following IAR binary utilities from within a CMake project.
+## Introduction
+CMake automatically detects the IAR Build Tools and provides internal variables for them, making possible to invoke its binary utilities directly from a CMake project.
 
-| Tool | Variable
-| - | -
-| IAR ELF Dumper               | `CMAKE_IAR_ELFDUMP`   
-| IAR ELF Tool                 | `CMAKE_IAR_ELFTOOL`   
-| IAR ELF Exe to Object Tool   | `CMAKE_IAR_EXE2OBJ`   
-| IAR Object File Manipulator  | `CMAKE_IAR_OBJMANIP`  
-| IAR Absolute Symbol Exporter | `CMAKE_IAR_SYMEXPORT` 
+## Description
+| [`cmake_minimum_required()`](https://cmake.org/cmake/help/latest/command/cmake_minimum_required.html) | Tool | CMake internal variable
+| - | - | -
+| 3.31 | IAR ELF Dumper                     | `CMAKE_IAR_ELFDUMP`
+| 3.31 | IAR ELF Tool                       | `CMAKE_IAR_ELFTOOL`
+| 3.31 | IAR ELF Exe to Object Tool         | `CMAKE_IAR_EXE2OBJ`
+| 3.31 | IAR Object File Manipulator        | `CMAKE_IAR_OBJMANIP`
+| 3.31 | IAR Absolute Symbol Exporter       | `CMAKE_IAR_SYMEXPORT`
+| 4.1  | IAR C-STAT Command Line Interface  | `CMAKE_IAR_CSTAT`
+| 4.1  | IAR C-STAT Checks Manifest Handler | `CMAKE_IAR_CHECKS`
+| 4.1  | IAR C-STAT Report Generator        | `CMAKE_IAR_REPORT`
 
 >[!IMPORTANT]
 >Please notice that these references expect their respective tools being available in the installed toolchain.
 
 ## Example
-In the example below, the IAR ELF Tool is invoked at the post build stage for converting the ELF file, built from `myTarget`, to the Intel Extended format (`*.hex`):
+In the example below, the IAR ELF Tool is used at the post-build stage for converting the executable output from `myTarget` to its binary form, in the Intel Extended format (`*.hex`):
 ```cmake
-add_custom_command(TARGET myTarget POST_BUILD 
-                   COMMAND ${CMAKE_IAR_ELFTOOL} --silent --ihex $<TARGET_FILE:myTarget> myTarget.hex)
+add_custom_command(TARGET myTarget
+  POST_BUILD 
+  COMMAND ${CMAKE_IAR_ELFTOOL} --silent --ihex $<TARGET_FILE:myTarget> myTarget.hex)
 ```
 
 ## Related resources
-* [Convert the ELF output to `*.srec`](https://github.com/iarsystems/cmake-tutorial/wiki/Convert-the-ELF-output-to-srec)
-* [Convert the ELF output to `*.hex`](https://github.com/iarsystems/cmake-tutorial/wiki/Convert-the-ELF-output-to-hex)
-* [Convert the ELF output to `*.bin`](https://github.com/iarsystems/cmake-tutorial/wiki/Convert-the-ELF-output-to-bin)
+* [Use the IAR ELF Tool to convert executable targets to their binary formats](https://github.com/iarsystems/cmake-tutorial/wiki/Home/Use-the-IAR-ELF-Tool-to-convert-executable-targets-to-their-binary-formats)
