@@ -15,19 +15,17 @@
 * [Filing a build log](Filing-a-build-log)
 * [Multi-file compilation](Multi‐file-compilation)
 * [Invoking IAR binary utilities](Invoking-IAR-binary-utilities)
+* [Use the IAR ELF Tool to convert executable targets to their binary formats](Use-the-IAR-ELF-Tool-to-convert-executable-targets-to-their-binary-formats)
 
 ### CTest
 * [CTest with IAR Embedded Workbench for Arm](CTest-with-IAR-Embedded-Workbench-for-Arm)
 
 ### IDE
 * [Building and Debugging from the Embedded Workbench IDE](Building-and-Debugging-from-the-Embedded-Workbench)
-* [Building and Debugging from Visual Studio Code Windows](Building-and-Debugging-from-Visual-Studio-Code)
+* [Building and Debugging from Visual Studio Code (Windows)](Building-and-Debugging-from-Visual-Studio-Code)
 * [Building and Debugging from Visual Studio Code (Linux)](Building-and-Debugging-from-Visual-Studio-Code-(Linux))
 * [IAR Environment Variables in CMake](IAR-Environment-Variables-in-CMake)
 * [Reproducible builds for CMake projects migrated from the IDE](Reproducible-builds-for-CMake-projects-migrated-from-the-IDE)
-
-### Functions
-* [Use the IAR ELF Tool to convert executable targets to their binary formats](Use-the-IAR-ELF-Tool-to-convert-executable-targets-to-their-binary-formats)
 
 ### Toolchain file
 * [Displaying the IAR Linker summary](Displaying-the-IAR-Linker-summary)
