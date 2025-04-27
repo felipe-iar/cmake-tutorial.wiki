@@ -29,7 +29,6 @@ The main goal of the code used in this interactive example is to exercise static
 
 <details>
 <summary><b>TODO 1: Enable IAR C-STAT Static Analysis</b></summary>
-<br>
 
 ```cmake
 set(CMAKE_C_ICSTAT "${CMAKE_IAR_CSTAT}")
@@ -45,7 +44,6 @@ set(CMAKE_C_ICSTAT "${CMAKE_IAR_CSTAT}")
 
 <details>
 <summary><b>TODO 2: Select the CERT C ruleset</b></summary>
-<br>
 
 ```cmake
 execute_process(COMMAND ${CMAKE_IAR_CHECKS} --default cert)
@@ -58,7 +56,6 @@ execute_process(COMMAND ${CMAKE_IAR_CHECKS} --default cert)
 
 <details>
 <summary><b>TODO 3: Select the MISRA C:2012 ruleset</b></summary>
-<br>
 
 ```cmake
 execute_process(COMMAND ${CMAKE_IAR_CHECKS} --default misrac2012)
@@ -71,7 +68,7 @@ execute_process(COMMAND ${CMAKE_IAR_CHECKS} --default misrac2012)
 
 <details>
 <summary><b>TODO 4: Perform link-time analysis when using the MISRA C:2012 ruleset</b></summary>
-<br>
+
 Link-time analysis is a C-STAT feature that distinguishes it from the herd. It can reveal inter-modular lurking violations that only become visible when linking the application's object files. Since it goes beyond co-compiling the modules individually, a workaround for performing link-time analysis is required, as per CMake 4.1.
 
 ```cmake
