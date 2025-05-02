@@ -37,7 +37,7 @@ project(MyProject C ASM)
 # ...
 target_link_options(MyTarget1 PRIVATE --semihosting --config ${TOOLKIT_DIR}/config/generic.icf)
 # ...
-target_link_options(MyTarget2 PRIVATE --semihosting --config ${PROJ_DIR}/${PROJ_FNAME}.icf)
+target_link_options(MyTarget2 PRIVATE --vfe --map=. --config ${PROJ_DIR}/${PROJ_FNAME}.icf)
 ```
 
 ## Summary
