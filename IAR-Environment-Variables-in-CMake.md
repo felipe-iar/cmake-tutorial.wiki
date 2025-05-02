@@ -29,7 +29,7 @@ set(PROJ_FNAME ${PROJECT_NAME})
 
 ### Example
 
-* Now you can use these variables to reference those paths and resources in your CMake project. For example:
+Now you can use these variables to reference those paths and resources in your CMake project. For example:
 ```cmake
 project(MyProject C ASM)
 # ...
