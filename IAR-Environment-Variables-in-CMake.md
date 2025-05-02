@@ -1,43 +1,44 @@
 ## Introduction
-The IAR Embedded Workbench IDE classic project format (`*.ewp`) provides internal environment variables such as for "Project directory" (`$PROJ_DIR$`) or for "Product directory" (`$TOOLKIT_DIR$`). These are called "Argument Variables" and are not automatically propagated to CMake projects.
+The IAR Embedded Workbench IDE classic project format (`*.ewp`) provides internal environment variables such as for "Project directory" (`$PROJ_DIR$`) or for "Product directory" (`$TOOLKIT_DIR$`). These are called "Argument Variables" and they are not automatically propagated to CMake projects.
 
 ## Helpful Resources
 * [IAR Argument Variables](https://netstorage.iar.com/FileStore/STANDARD/001/002/891/arm/doc/EWARM_IDEGuide.ENU.pdf#page=90)
-* [`get_filename_component()`](https://cmake.org/cmake/help/latest/command/get_filename_component.html)
 * [`CMAKE_<lang>_COMPILER`](https://cmake.org/cmake/help/latest/variable/CMAKE_LANG_COMPILER.html)
+* [`PROJECT_NAME`](https://cmake.org/cmake/help/latest/variable/PROJECT_NAME.html)
 * [`PROJECT_SOURCE_DIR`](https://cmake.org/cmake/help/latest/variable/PROJECT_SOURCE_DIR.html)
+* [`cmake_path()`](https://cmake.org/cmake/help/latest/command/cmake_path.html)
 * [`set()`](https://cmake.org/cmake/help/latest/command/set.html#set)
-* [`unset()`](https://cmake.org/cmake/help/latest/command/unset.html#unset)
+
 
 ## Description
-It is possible to use CMake Variables to mimic any desired IAR Argument Variables in a CMake Project so that its environment becomes more familiar. 
-
-Notice that referencing IAR Argument Variables is syntactically different from referencing CMake Variables:
-| __IAR Argument Variable__ | __CMake Variable__ |
-| ------------------------- | ------------------ |
-| `$VARIABLE_NAME$`         | `${VARIABLE_NAME}` |
-
-
-### Example 1 - `TOOLKIT_DIR`
-* In your `CMakeLists.txt` set the following snippet to extract the parent directory of the selected compiler:
+In your `CMakeLists.txt` use the following CMake commands after `project()` to get the corresponding IAR IDE Argument Variables counterparts, assuming that the project is using the `C` language:
 ```cmake
-# Set the TOOLKIT_DIR variable for the CMakeLists
-get_filename_component(BIN_DIR $ENV{CC} DIRECTORY)
-get_filename_component(TOOLKIT_DIR ${BIN_DIR} PATH)
-unset(BIN_DIR)
-```
-* Then you can use the `${TOOLKIT_DIR}` variable to reference that directory in your CMake project. For example:
-```cmake
-target_link_options(MyTarget PRIVATE --semihosting --config ${TOOLKIT_DIR}/config/generic.icf)
+# Get the IAR IDE Argument Variables in CMake
+cmake_path(GET CMAKE_C_COMPILER PARENT_PATH COMPILER_DIR)
+cmake_path(GET COMPILER_DIR PARENT_PATH TOOLKIT_DIR)
+cmake_path(GET TOOLKIT_DIR PARENT_PATH EW_DIR)
+set(PROJ_DIR "${PROJECT_SOURCE_DIR}")
+set(PROJ_FNAME ${PROJECT_NAME})
 ```
 
-### Example 2 - `PROJ_DIR`
-* In CMake, `PROJECT_SOURCE_DIR` can be used to emulate `PROJ_DIR`:
+>[!NOTE]
+>Referencing CMake Variables differs syntactically from referencing IAR Argument Variables:
+>| __IAR Argument Variable__ | __CMake Variable__ |
+>| ------------------------- | ------------------ |
+>| `$VARIABLE_NAME$`         | `${VARIABLE_NAME}` |
+
+### Example
+
+* Now you can use these variables to reference those paths and resources in your CMake project. For example:
 ```cmake
-set(PROJ_DIR ${PROJECT_SOURCE_DIR})
+project(MyProject C ASM)
+# ...
+# Get the IAR IDE Argument Variables in CMake
+# ...
+target_link_options(MyTarget1 PRIVATE --semihosting --config ${TOOLKIT_DIR}/config/generic.icf)
+# ...
+target_link_options(MyTarget2 PRIVATE --semihosting --config ${PROJ_DIR}/${PROJ_FNAME}.icf)
 ```
 
-* Then you can simply use the `${PROJ_DIR}` variable to reference that directory in your CMake project. For example:
-```cmake
-target_link_options(MyTarget PRIVATE --semihosting --config ${PROJ_DIR}/MyCustomLinkerConfiguration.icf)
-```
+## Summary
+It is possible to render almost any desired IAR Argument Variables in a CMake project so that its environment becomes more familiar. 
