@@ -57,7 +57,7 @@ These can be consumed directly by target-oriented commands such as [`target_comp
 >add_custom_target(genex-tgt-dir COMMAND ${CMAKE_COMMAND} -E echo "${TARGET_DIR}")
 >add_custom_target(genex-tgt-path COMMAND ${CMAKE_COMMAND} -E echo "${TARGET_PATH}")
 >```
->Then, build them with `cmake --build ... --target genex-tgt-dir` and `cmake --build ... --target genex-tgt-path`.
+>Then, build with `cmake --build ... --target genex-tgt-dir` and `cmake --build ... --target genex-tgt-path` to print the result.
 
 ## Summary
 It is possible to render almost any desired IAR Argument Variables in a CMake project so that its environment becomes more familiar. 
