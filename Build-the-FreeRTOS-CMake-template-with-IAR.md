@@ -87,7 +87,7 @@ In the IAR Compiler, the C_STANDARD is computed automatically by the language st
 <details><summary><b>TODO 2: Update configMAX_SYSCALL_INTERRUPT_PRIORITY.</b></summary>
 
 ```c
-#define configMAX_SYSCALL_INTERRUPT_PRIORITY     0
+#define configMAX_SYSCALL_INTERRUPT_PRIORITY     5
 ```
 
 > __NOTES__
