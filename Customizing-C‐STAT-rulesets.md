@@ -30,7 +30,7 @@ CERT-ERR30-C_b
 
 Then, in the `CMakeLists.txt` project, we can refer to that location using `${CMAKE_SOURCE_DIR}` when enabling C-STAT for the project:
 ```cmake
-set(CMAKE_C_ICSTAT "${CMAKE_IAR_CSTAT}" --checks ${CMAKE_SOURCE_DIR}/my-cert.rules)
+set(CMAKE_C_ICSTAT "${CMAKE_IAR_CSTAT}" --checks=${CMAKE_SOURCE_DIR}/my-cert.rules)
 ```
 
 Test your changes in your project and, once you are satisfied with the results, commit "my-cert.rules" to the project's version control.

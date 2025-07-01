@@ -66,7 +66,7 @@ target_link_options(${PROJECT_NAME} PRIVATE
 
 <details><summary><b>TODO 6: Set C_STANDARD to a compatible value.</b></summary>
 
-In the IAR Compiler, the C_STANDARD is computed automatically by the language standard provided by the compiler.
+In CMake, the C_STANDARD is computed automatically for the language standard provided by the IAR Compiler.
 
 ```cmake
 # set_property(TARGET freertos_kernel PROPERTY C_STANDARD 90)
