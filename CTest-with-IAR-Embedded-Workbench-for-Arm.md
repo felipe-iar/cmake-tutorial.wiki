@@ -38,7 +38,7 @@ The output ELF file is referred by [`$<TARGET_FILE:tgt>`](https://cmake.org/cmak
 >```
 
 ### Adding a simulated test using the C-SPY Simulator
-For adding a test for the Tutorial example with parameters adjusted for simulating a generic Arm Cortex-M4 target environment:
+For adding a test for the Tutorial example with parameters adjusted for simulating a generic Arm Cortex-M4 target environment you can use:
 ```cmake
 add_test(NAME tutorialTest
          COMMAND C:/iar/ewarm-9.70.1/common/bin/CSpyBat
@@ -123,16 +123,6 @@ add_test(NAME tutorialTest
            --drv_interface=SWD
 )
 ```
-
->[!CAUTION]
->To use real hardware, the executable must be linked with the appropriate memory layout. For the STM32F407VG example, rebuild the project after updating the linker configuration to match the target specifications:
->```cmake
->target_link_options(tutorial PRIVATE
->  --config C:/iar/ewarm-9.70.1/arm/config/linker/ST/stm32f407xG.icf
->  --cpu=cortex-m4
->  --semihosting
->)
->```
 
 
 ## Known issues
