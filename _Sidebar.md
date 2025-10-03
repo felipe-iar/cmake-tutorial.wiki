@@ -10,7 +10,8 @@
 ### Analyzing
 * [Customizing C-STAT rulesets](https://github.com/iarsystems/cmake-tutorial/wiki/Customizing-C%E2%80%90STAT-rulesets)
 ### Building
-* [Setting language-specific target options](Setting-language%E2%80%90specific-target-options)
+* [IAR Compiler options in a CMake project](IAR-Compiler-options-in-a-CMake-project)
+* [Language-specific target options](Setting-language%E2%80%90specific-target-options)
 * [Selecting build types](Selecting-build-types)
 * [Using Ninja Multi-Config](Using-Ninja-Multi‐Config)
 * [Filing a build log](Filing-a-build-log)
