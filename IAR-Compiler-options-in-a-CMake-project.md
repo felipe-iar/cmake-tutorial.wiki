@@ -57,4 +57,4 @@ target_compile_options(tgt PRIVATE
 ```
 
 ## Related resources
-- [IAR ILINK options in CMake]()
+- [IAR ILINK options in a CMake project](IAR-ILINK-linker-options-in-a-CMake-Project)
