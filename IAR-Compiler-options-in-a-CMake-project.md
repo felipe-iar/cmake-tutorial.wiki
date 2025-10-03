@@ -32,16 +32,27 @@ target_compile_options(tgt PRIVATE
 ### IAR C/C++ Compiler for Arm (`iccarm`)
 Below you will find details about `iccarm`'s options available specifically for Arm targets.
 
-- `--cpu=<core>` selects the target MCU (Microcontroller) for which the IAR compiler should generate code. The command `iccarm --cpu=list` reveals a list of accepted `<core>` parameters. The default `<core>` is `cortex-m3`. In CMake, this option can be specified in [`target_compile_options()`](https://cmake.org/cmake/help/latest/command/target_compile_options.html). Example:
+- `--cpu=<core>` selects the target CPU (Central Processing Unit) core for which the IAR compiler should generate code. The command `iccarm --cpu=list` reveals a list of accepted `<core>` parameters. The default `<core>` is `cortex-m3`. In CMake, this option can be specified in [`target_compile_options()`](https://cmake.org/cmake/help/latest/command/target_compile_options.html). Example:
 ```cmake
 target_compile_options(tgt PRIVATE 
   --cpu=cortex-m7 
   # other options... )
 ```
+
 - `--fpu=<type>` is used to select the target FPU (Floating Point Unit) for which the IAR compiler should generate code. The command `iccarm --fpu=list` reveals a list of accepted `<type>` parameters. The default `<type>` is `none`. In CMake, this option can be specified in [`target_compile_options()`](https://cmake.org/cmake/help/latest/command/target_compile_options.html). Example:
 ```cmake
 target_compile_options(tgt PRIVATE 
   --fpu=VFPv5_SP # Single-precision variant 5 FPU
+  # other options... )
+```
+
+### IAR C/C++ Compiler for RISC-V (`iccriscv`)
+Below you will find details about `iccriscv`'s options available specifically for RISC-V targets.
+
+- `--core=<core_spec>` selects the target CPU core specification, including its standard and vendor extensions (e.g. RV32IMFDCN), for which the IAR compiler should generate code. The default `<core_spec>` is `RV32IM`. In CMake, this option can be specified in [`target_compile_options()`](https://cmake.org/cmake/help/latest/command/target_compile_options.html). Example:
+```cmake
+target_compile_options(tgt PRIVATE 
+  --core=RV32IMAC
   # other options... )
 ```
 
