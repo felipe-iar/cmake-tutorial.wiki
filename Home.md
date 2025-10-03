@@ -15,6 +15,7 @@ The cmake-tutorial wiki covers additional topics not available in the [README](h
 ### Analyzing
 * [Customizing C-STAT rulesets](https://github.com/iarsystems/cmake-tutorial/wiki/Customizing-C%E2%80%90STAT-rulesets)
 ### Building
+* [Setting IAR Compiler options in a CMake project](IAR-Compiler-options-in-a-CMake-project)
 * [Setting language-specific target options](Setting-language%E2%80%90specific-target-options)
 * [Selecting build types](Selecting-build-types)
 * [Using Ninja Multi-Config](Using-Ninja-Multi‐Config)
