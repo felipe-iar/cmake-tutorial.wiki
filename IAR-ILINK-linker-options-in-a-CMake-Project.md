@@ -36,7 +36,7 @@ target_link_options(tgt PRIVATE
 ```
 
 ## Architecture-specific options
-### IAR C/C++ Linker for Arm (`ilinkarm`)
+### IAR ILINK Linker for Arm (`ilinkarm`)
 Below you will find details about `ilinkarm`'s options available specifically for Arm targets.
 
 - `--semihosting[=iarbreakpoint]` links the target with Arm's [semihosting](https://developer.arm.com/documentation/dui0203/j/semihosting/about-semihosting/what-is-semihosting-) debugging interface. Example:

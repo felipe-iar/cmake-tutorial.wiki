@@ -28,6 +28,8 @@ target_compile_options(tgt PRIVATE
   # other options... )
 ```
 
+- `--mfc` enables multi-file compilation for compiling multiple files at once. For using it with CMake, refer to [Multi-file compilation](Multi‐file-compilation).
+
 ## Architecture-specific options
 ### IAR C/C++ Compiler for Arm (`iccarm`)
 Below you will find details about `iccarm`'s options available specifically for Arm targets.
@@ -55,6 +57,16 @@ target_compile_options(tgt PRIVATE
   --core=RV32IMAC
   # other options... )
 ```
+
+### IAR C/C++ Compiler for Renesas RL78 (`iccrl78`)
+Below you will find details about `iccrl78`'s options available specifically for Renesas RL78 targets.
+
+- `--core=[s1|s2|s3*]` selects the target RL78 CPU core for which the IAR compiler should generate code. In CMake, this option can be specified in [`target_compile_options()`](https://cmake.org/cmake/help/latest/command/target_compile_options.html).
+
+### IAR C/C++ Compiler for Renesas RX (`iccrx`)
+Below you will find details about `iccrx`'s options available specifically for Renesas RX targets.
+
+- `--core=[rxv1*|rxv2|rxv3]` selects the target RX CPU core for which the IAR compiler should generate code. In CMake, this option can be specified in [`target_compile_options()`](https://cmake.org/cmake/help/latest/command/target_compile_options.html).
 
 ## Related resources
 - [IAR ILINK options in a CMake project](IAR-ILINK-linker-options-in-a-CMake-Project)
