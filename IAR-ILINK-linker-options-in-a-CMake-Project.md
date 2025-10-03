@@ -4,6 +4,11 @@ The IAR ILINK Linker comes with a vast amount of options that are described in d
 Some linker options are available regardless of the chosen target architecture. Below you will find relevant information. In CMake, all linker options can be specified in [`target_link_options()`](https://cmake.org/cmake/help/latest/command/target_link_options.html).
 
 - `--config <file>.icf` reads the linker configuration from `<file>.icf`.
+```cmake
+target_link_options(tgt PRIVATE
+  --config /opt/iar/bxarm/arm/config/linker/ST/stm32f407xG.icf
+  # other linker options... )
+```
 
 - `--map <file>|<dir>` produces a linker map file in the chosen location. Example:
 ```cmake
