@@ -15,7 +15,7 @@ Some compiler options are available regardless of the chosen target architecture
 
 - `--endian={little*|big}` specifies the [endianess](https://en.wikipedia.org/wiki/Endianness) in the byte order. In CMake, this option can be specified in [`target_compile_options()`](https://cmake.org/cmake/help/latest/command/target_compile_options.html).
 
-- `--no_wrap_diagnostics` will prevent line breaks in diagnostic messages and it is recommended for environments where these messages will be logged. In CMake, this option can be specified in [`target_compile_options()`](https://cmake.org/cmake/help/latest/command/target_compile_options.html).
+- `--no_wrap_diagnostics` will prevent line breaks in compiler diagnostic messages. In CMake, it is a recommended option for environments where these messages will be logged. It can be specified in [`target_compile_options()`](https://cmake.org/cmake/help/latest/command/target_compile_options.html).
 
 - `--c++` enables C++ source code compilation. In CMake, this option is automatically handled when `<LANG>` is `CXX`.
 
