@@ -11,7 +11,7 @@ Some compiler options are available regardless of the chosen target architecture
 
 - `-O[n|l*|m|h|hs|hz]` controls the optimization level when compiling the code, from "none" to "high", where `-Ol` (low) is the default and the same as "none" except for the lifespan of all non-static variables reduced to their scope. In CMake, this option is generally handled by [build configurations](https://cmake.org/cmake/help/latest/manual/cmake-buildsystem.7.html#build-configurations) and information specific to the IAR C/C++ Compiler is available [here](Selecting-build-types).
 
-- `-f <filename>.xcl` extends the command line with the contents of `<filename>.xcl`. In CMake, this option is automatically used whenever the resulting command line would otherwise fail for exceeding the operating system's maximum command line length (e.g. when there are way too many long paths).
+- `-f <filename>.xcl` e**x**tends the **c**ommand **l**ine with the contents of `<filename>.xcl`. In CMake, this option is automatically used whenever the resulting command line would otherwise fail for exceeding the operating system's maximum command line length (e.g. when there are way too many long paths).
 
 - `--endian={little*|big}` specifies the [endianess](https://en.wikipedia.org/wiki/Endianness) in the byte order. In CMake, this option can be specified in [`target_compile_options()`](https://cmake.org/cmake/help/latest/command/target_compile_options.html).
 
