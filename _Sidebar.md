@@ -9,8 +9,10 @@
 ## Cookbook
 ### Analyzing
 * [Customizing C-STAT rulesets](https://github.com/iarsystems/cmake-tutorial/wiki/Customizing-C%E2%80%90STAT-rulesets)
+
 ### Building
 * [IAR Compiler options in a CMake project](IAR-Compiler-options-in-a-CMake-project)
+* [IAR ILINK options in a CMake project](IAR-ILINK-linker-options-in-a-CMake-Project)
 * [Language-specific target options](Setting-language%E2%80%90specific-target-options)
 * [Selecting build types](Selecting-build-types)
 * [Using Ninja Multi-Config](Using-Ninja-Multi‐Config)
