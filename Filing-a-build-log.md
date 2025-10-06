@@ -1,4 +1,3 @@
-## Introduction
 The build verbosity in CMake can be adjusted to retrieve the full build log.
 
 ## Helpful Resources
