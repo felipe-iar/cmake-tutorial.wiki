@@ -85,7 +85,7 @@ ctest --test-dir build -C maxspeed --verbose
 ```
 
 > __NOTES__
-> - You can, instead build with `--verbose` in case you want to see details about the command lines CMake generated for each build configuration.
+> - The C-SPY simulator provides sampled rough estimates and should not replace actual hardware for cycle-accurate measurements.
 
 </details>
 
