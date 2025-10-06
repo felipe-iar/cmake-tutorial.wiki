@@ -1,4 +1,3 @@
-## Introduction
 CMake brings a number of standard build configurations ([`Debug`](Selecting-build-types), [`Release`](Selecting-build-types), [`RelWithDebInfo`](Selecting-build-types) and [`MinSizeRel`](Selecting-build-types)). However there are cases in which the optimization objective is towards the maximum possible speed. In that case, it is necessary to create a custom build configuration. While this interactive example was tailored to work with the IAR C/C++ Compiler for Arm, it can easily ported to other architectures.
 
 ## Helpful Resources
