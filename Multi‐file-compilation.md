@@ -1,4 +1,3 @@
-## Introduction
 The IAR C/C++ Compiler offers the possibility for compiling multiple files as a single compilation unit. Doing so will typically improve both size and speed performance as the compiler will oversee the application's code further down, unleashing its full potential for interprocedural optimizations. Ultimately, compiling the entire application from a single compilation unit should give the compiler complete visibility.
 
 From the compiler's command line perspective, the file set must be passed as additional parameters from a single invocation, with the [`--mfc`](https://netstorage.iar.com/FileStore/STANDARD/001/002/979/arm/doc/EWARM_DevelopmentGuide.ENU.pdf#page=306) option:
