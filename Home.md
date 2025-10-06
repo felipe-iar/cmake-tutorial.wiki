@@ -10,7 +10,6 @@ The cmake-tutorial wiki covers additional topics not available in the [README](h
 * [trustzone](Arm-TrustZone-project) - Arm TrustZone project
 * [version](Adding-a-Version-Number-from-a-Configured-Header-File) - Adding a version number from a configured header file
 
-
 ## Cookbook
 ### Analyzing
 * [Customizing C-STAT rulesets](https://github.com/iarsystems/cmake-tutorial/wiki/Customizing-C%E2%80%90STAT-rulesets)
@@ -39,6 +38,9 @@ The cmake-tutorial wiki covers additional topics not available in the [README](h
 ### Toolchain file
 * [Displaying the IAR Linker summary](Displaying-the-IAR-Linker-summary)
 * [Working with multiple toolchain versions](Working-with-multiple-toolchain-versions)
+
+### Technical Advisories and Highlights
+* [Technical Advisories and Highlights](Technical-Advisories-and-Highlights)
 
 ## External Resources
 * [Official CMake tutorial](https://cmake.org/cmake/help/latest/guide/tutorial/index.html)
