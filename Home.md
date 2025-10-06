@@ -4,6 +4,7 @@ The cmake-tutorial wiki covers additional topics not available in the [README](h
 
 ## Interactive examples
 * [cstat](IAR-C‐STAT-Static-Analysis) - IAR C-STAT Static Analysis
+* [custom](Creating-custom-build-configurations) - Creating custom build configurations
 * [freertos](Build-the-FreeRTOS-CMake-template-with-IAR) - Build the FreeRTOS CMake template with IAR
 * [libs](Creating-and-using-static-libraries) - Creating and using static libraries
 * [mix](Mixing-C-and-Assembly-source-code) - Mixing C and Assembly source code
