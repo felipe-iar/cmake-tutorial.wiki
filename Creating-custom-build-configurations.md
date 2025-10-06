@@ -90,7 +90,7 @@ ctest --test-dir build -C maxspeed --verbose
 </details>
 
 ## Summary
-This interactive example covered the basics on how to create custom build configurations in CMake.
+This interactive example covered the basics on how to create custom build configurations in CMake. Now you can make use of the `*.cmake` modules on your projects whenever they require custom configurations, not covered by CMake's defaults.
 
 ## Related Articles
 * [Selecting build types](Selecting-build-types)
