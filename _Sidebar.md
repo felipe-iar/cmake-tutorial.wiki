@@ -35,6 +35,9 @@
 * [Displaying the IAR Linker summary](Displaying-the-IAR-Linker-summary)
 * [Working with multiple toolchain versions](Working-with-multiple-toolchain-versions)
 
+### Technical Advisories
+* [Technical Advisories and Highlights](Technical-Advisories-and-Highlights)
+
 ## External Resources
 * [Official CMake tutorial](https://cmake.org/cmake/help/latest/guide/tutorial/index.html)
 * [An Introduction to Modern CMake](https://cliutils.gitlab.io/modern-cmake/)
