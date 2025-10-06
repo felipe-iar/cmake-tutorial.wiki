@@ -1,5 +1,4 @@
 The IAR C/C++ Compiler comes with a vast amount of options that are described in detail in its accompanying Development Guide. Below you will find a non-exhaustive compendium of frequently used options, alongside their respective meanings, where and how you can use them in your CMake projects.
-
 ## Architecture-agnostic options
 Some compiler options are available regardless of the chosen target architecture. Below you will find relevant information.
 

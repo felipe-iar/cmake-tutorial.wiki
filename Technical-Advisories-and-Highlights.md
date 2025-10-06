@@ -1,5 +1,4 @@
 Below you will find a table with notes and relevant information about changes to CMake that affects its use with the IAR tools.
-
 | CMake Affected Versions | Issue | Comments
 | - | - | -
 | [`4.1.2`](https://github.com/Kitware/CMake/releases/tag/v4.1.2) __(*Recommended)__ | [11160](https://gitlab.kitware.com/cmake/cmake/-/merge_requests/11160) | A fix for the persistence of ASM settings was released.

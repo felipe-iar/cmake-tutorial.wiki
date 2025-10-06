@@ -1,4 +1,3 @@
-## Introduction
 Setting up `ctest` with IAR Embedded Workbench for Arm faces minor differences in the filenames for drivers and support libraries when compared to the IAR Build Tools for Arm. These differences relate to the operating system in which the tools are used. This article illustrates these differences.
 
 This article expands the [Run](https://github.com/iarsystems/cmake-tutorial#run) section found in the tutorial.

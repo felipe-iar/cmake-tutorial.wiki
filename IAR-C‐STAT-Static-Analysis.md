@@ -1,4 +1,3 @@
-## Introduction
 Seamless integration of [IAR C-STAT](https://iar.com/cstat), our static analysis tool, was introduced in CMake 4.1. This enhancement allows static code analysis to be performed effortlessly, directly from the project specification in the CMakeLists.txt file.
 
 ## Helpful Resources

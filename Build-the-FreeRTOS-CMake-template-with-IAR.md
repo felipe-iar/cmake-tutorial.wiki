@@ -1,4 +1,3 @@
-## Introduction
 This interactive example describes how to build the FreeRTOS template example with IAR.
 
 ## Helpful Resources

@@ -1,4 +1,3 @@
-## Introduction
 This interactive example describes the configuration details for when, in a CMake project, an executable target make use of an user library.
 
 ## Helpful Resources

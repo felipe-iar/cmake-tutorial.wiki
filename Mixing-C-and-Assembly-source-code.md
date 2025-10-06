@@ -1,4 +1,3 @@
-## Introduction
 This interactive example describes the configuration details for when, in a CMake project, a target is comprised of C sources (`*.c`) and Assembly sources (`*.s`).
 
 ## Helpful Resources

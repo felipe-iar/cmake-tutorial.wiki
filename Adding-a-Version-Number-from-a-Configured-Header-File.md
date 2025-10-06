@@ -1,4 +1,3 @@
-## Introduction
 This interactive example describes how to consume the `project()`'s version in your source code. This example will print out the project version.
 
 ## Helpful Resources

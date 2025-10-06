@@ -1,4 +1,3 @@
-## Introduction
 A CMake function can be used to convert executable target (`*.elf` or `*.out`) to binary formats such as Motorola S-Record (`*.srec`, `*.mot`), Intel Hexadecimal format (`*.hex`) and Raw Binary (`*.bin`).
 
 ### Applies to

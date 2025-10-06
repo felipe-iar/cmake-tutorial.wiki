@@ -1,6 +1,5 @@
-## Introduction 
+ 
 When using the native [IAR C-STAT](https://iar.com/cstat) integration in CMake, the standard checks are selected by default. There are situations in which a specific set of rules needs to be selected in order to comply with project requirements. In this article, it is assumed that such a project lives within a version-controlled environment.
-
 ## Description
 For using a customized selection of rules you can follow these simple steps:
 1. Use the IAR C-STAT Manifest File Handler (`ichecks`) to create the manifest file.

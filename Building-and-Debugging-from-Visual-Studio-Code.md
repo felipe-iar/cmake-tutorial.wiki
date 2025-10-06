@@ -1,4 +1,3 @@
-## Introduction
 This article will demonstrate the steps required for setting up a CMake project for an Arm Cortex-M4 device, built with the IAR C/C++ Compiler, from Visual Studio Code on Windows.
 
 ## Required software

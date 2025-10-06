@@ -1,4 +1,3 @@
-## Introduction
 The IAR Embedded Workbench IDE classic project format (`*.ewp`) provides internal environment variables such as for "Project directory" (`$PROJ_DIR$`) or for "Product directory" (`$TOOLKIT_DIR$`). These are called "Argument Variables" and they are not automatically propagated to CMake projects.
 
 ## Helpful Resources

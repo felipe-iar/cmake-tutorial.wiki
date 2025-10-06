@@ -1,4 +1,3 @@
-## Introduction
 When multiple toolchain versions are used with the same CMake project, the following method can be used.
 
 ### Applies to

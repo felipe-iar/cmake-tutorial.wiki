@@ -1,5 +1,4 @@
 The build verbosity in CMake can be adjusted to retrieve the full build log.
-
 ## Helpful Resources
 * [Ninja](https://cmake.org/cmake/help/latest/generator/Ninja.html)
 

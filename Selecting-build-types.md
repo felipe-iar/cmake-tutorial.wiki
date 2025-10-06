@@ -1,4 +1,3 @@
-## Introduction
 The IAR driver built into CMake provides different compiler optimization flags depending on the selected build type.
 
 ## Helpful Resources

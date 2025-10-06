@@ -6,7 +6,6 @@
 * [mix](Mixing-C-and-Assembly-source-code)
 * [trustzone](Arm-TrustZone-project)
 * [version](Adding-a-Version-Number-from-a-Configured-Header-File)
-
 ## Cookbook
 ### Analyzing
 * [Customizing C-STAT rulesets](https://github.com/iarsystems/cmake-tutorial/wiki/Customizing-C%E2%80%90STAT-rulesets)

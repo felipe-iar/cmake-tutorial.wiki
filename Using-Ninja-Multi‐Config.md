@@ -1,4 +1,3 @@
-## Introduction
 CMake offers a special build system generator for ninja named `Ninja Multi-Config` capable of generating build scripts for all its default build types.
 
 ## Helpful Resources

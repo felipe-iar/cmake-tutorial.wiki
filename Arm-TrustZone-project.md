@@ -1,4 +1,3 @@
-## Introduction
 The Arm TrustZone :registered: technology is a system-wide approach to security for Arm Cortex-A CPUs. Similar capabilities or, namely, the Cortex-M Security Extensions (CMSE), also became available as an optional feature for microcontrollers based on the ARMv8-M (or later) architecture. 
 
 Such extensions add memory protection, instructions 

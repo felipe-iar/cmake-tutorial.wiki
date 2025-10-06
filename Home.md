@@ -1,5 +1,4 @@
 # Welcome to the cmake-tutorial wiki!
-
 The cmake-tutorial wiki covers additional topics not available in the [README](https://github.com/IARSystems/cmake-tutorial/blob/master/README.md)
 
 ## Interactive examples

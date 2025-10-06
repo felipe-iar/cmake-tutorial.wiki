@@ -1,4 +1,3 @@
-## Introduction
 CMake projects can be built and debugged directly from the IAR Embedded Workbench IDE according to the table below.
 
 | Product | Product Version | Shared Components<br>Version | Release Date | Comment |

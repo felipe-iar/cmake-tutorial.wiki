@@ -1,4 +1,3 @@
-## Introduction
 CMake can automatically detect the IAR Build Tools and provide internal variables for them, allowing you to invoke their accompanying binary utilities directly from a CMake project.
 
 ## Description

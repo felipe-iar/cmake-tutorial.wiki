@@ -1,4 +1,3 @@
-## Introduction
 This article provides an outline for building a project originally created with the IAR Embedded Workbench IDE, when migrating to the CMake meta build system, in order to achieve the same output.
 
 The IAR Embedded Workbench project used as an example is "Mixing C and Assembler Modules", which is available under the Product Explorer tutorials in the IDE's Information Center for Arm version 9.60.4.

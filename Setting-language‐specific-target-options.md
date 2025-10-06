@@ -1,4 +1,3 @@
-## Introduction
 When a CMake target uses multiple programming languages, the Assembler and the Compiler might require different options.
 
 ### Applies to
