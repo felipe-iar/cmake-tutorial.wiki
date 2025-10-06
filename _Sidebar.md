@@ -1,5 +1,6 @@
 ## Interactive examples
 * [cstat](IAR-C‐STAT-Static-Analysis)
+* [custom](Creating-custom-build-configurations)
 * [freertos](Build-the-FreeRTOS-CMake-template-with-IAR)
 * [libs](Creating-and-using-static-libraries)
 * [mix](Mixing-C-and-Assembly-source-code)
