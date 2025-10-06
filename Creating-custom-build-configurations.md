@@ -93,3 +93,4 @@ This interactive example covered the basics on how to create custom build config
 ## Related Articles
 * [Selecting build types](Selecting-build-types)
 * [IAR Compiler options in a CMake project](IAR-Compiler-options-in-a-CMake-project)
+* [Using Ninja Multi-Config](Using-Ninja-Multi‐Config)
