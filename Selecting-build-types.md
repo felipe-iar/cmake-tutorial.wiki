@@ -14,7 +14,7 @@ The CMake variable `CMAKE_CONFIGURATION_TYPES` provides a list with four default
 | `RelWithDebInfo`    | `-Oh -DNDEBUG -r`        |
 | `MinSizeRel`        | `-Ohz -DNDEBUG`          | Disabled by default in "Ninja Multi-Config". See [#22266](https://gitlab.kitware.com/cmake/cmake/-/issues/22266).
 
-This list can be expanded with user-defined custom build configurations.
+This list can be expanded with [user-defined custom build configurations](Creating-custom-build-configurations).
 
 ## Examples
 The examples below illustrate some relevant differences between configuring a project for the `Ninja Multi-Config` and for the `Ninja` generators. Note that the generator names are case-sensitive and must be defined at configure-time.
