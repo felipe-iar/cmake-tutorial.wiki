@@ -51,7 +51,7 @@ For switching from one build configuration to another there are essentially two 
 >- Build with `--verbose` for inspecting the command-line details.
 
 ## Summary
-Which generator should one to use? While we tend to recommend "Ninja Multi-Config" for its simplicity when switching from one build configuration to another, both generators are capable and ultimately selectable at configure-time, without even touching the CMakeLists.txt project file.
+Which generator should one use? While we tend to recommend "Ninja Multi-Config" for its simplicity when switching from one build configuration to another, both generators are capable and ultimately selectable at configure-time, without even touching the CMakeLists.txt project file.
 
 ## Related Articles
 * [Creating custom build configurations](Creating-custom-build-configurations)
