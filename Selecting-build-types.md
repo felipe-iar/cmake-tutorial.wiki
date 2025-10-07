@@ -41,9 +41,9 @@ The `Ninja` generator can be selected at configure-time with `-GNinja`. For this
 ```
 cmake -Bbuild -GNinja -DCMAKE_BUILD_TYPE=Debug [--toolchain /path/to/your-iar-toolchain-file.cmake]
 ```
-This command will configure the build system for the "Debug" configuration to reside inside the `build` directory which will contain all the outputs (objects, libraries and executable files). When building the project:
+The command above will configure the build system for the "Debug" configuration to reside inside the `build` directory which will contain all the outputs (objects, libraries and executable files). When building the project:
 ```
-cmake --build build --verbose
+cmake --build build
 ```
 For switching from one build configuration to another there are essentially two options: __a)__ erase `build` and reconfigure the build system with a different `CMAKE_BUILD_TYPE`, or, __b)__ use a different `-B<build-directory>`.
 
