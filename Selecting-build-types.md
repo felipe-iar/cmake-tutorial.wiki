@@ -12,7 +12,7 @@ The CMake variable `CMAKE_CONFIGURATION_TYPES` provides a list with four default
 | `Debug`             | `-r`                     |
 | `Release`           | `-Oh -DNDEBUG`           |
 | `RelWithDebInfo`    | `-Oh -DNDEBUG -r`        |
-| `MinSizeRel`        | `-Ohz -DNDEBUG`          | Disabled by default in "Ninja Multi-Config".
+| `MinSizeRel`        | `-Ohz -DNDEBUG`          | Disabled by default in "Ninja Multi-Config". See [#22266](https://gitlab.kitware.com/cmake/cmake/-/issues/22266).
 
 This list can be expanded with user-defined custom build configurations.
 
