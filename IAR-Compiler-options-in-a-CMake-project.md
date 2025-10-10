@@ -60,7 +60,7 @@ target_compile_options(tgt PRIVATE
 ### IAR C/C++ Compiler for Renesas RL78 (`iccrl78`)
 Below you will find details about `iccrl78`'s options available specifically for Renesas RL78 targets.
 
-- `--core=[s1|s2|s3*]` selects the target RL78 CPU core for which the IAR compiler should generate code. In CMake, this option can be specified in [`target_compile_options()`](https://cmake.org/cmake/help/latest/command/target_compile_options.html).
+- `--core=[s1|s2|s3*|s2s3]` selects the target RL78 CPU core for which the IAR compiler should generate code. In CMake, this option can be specified in [`target_compile_options()`](https://cmake.org/cmake/help/latest/command/target_compile_options.html).
 
 ### IAR C/C++ Compiler for Renesas RX (`iccrx`)
 Below you will find details about `iccrx`'s options available specifically for Renesas RX targets.
