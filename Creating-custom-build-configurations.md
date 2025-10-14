@@ -46,8 +46,11 @@ include(iar-custom)
 - Configure the project for using the "Ninja Multi-Config" generator:
 
 ```bash
-cmake -Bbuild -G"Ninja Multi-Config"
+cmake -Bbuild -G"Ninja Multi-Config" [--toolchain /path/to/iar-toolchain-file.cmake]
 ```
+
+> __NOTES__
+> - CMake uses the host platform's default compiler. When [cross-compiling](https://cmake.org/cmake/help/latest/manual/cmake-toolchains.7.html#cross-compiling) embedded applications, the compiler must be specified (e.g., through environment variables or a toolchain file). See [Enabling the IAR Compiler](https://github.com/iarsystems/cmake-tutorial#enabling-the-iar-compiler) in the [cmake-tutorial](https://github.com/iarsystems/cmake-tutorial) for other alternatives.
 
 </details>
 
