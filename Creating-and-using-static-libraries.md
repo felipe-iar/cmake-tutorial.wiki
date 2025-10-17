@@ -29,6 +29,9 @@ The `main()` function uses the library's `crc32()` function.
 add_library(lib)
 ```
 
+>__Note__
+>When creating targeted libraries using `add_library()`, CMake will automatically detect the corresponding IAR Archive Tool (`<target>/bin/iarchive`) during the configuration phase.
+
 </details>
 
 <details><summary><b>TODO 2: Configure the <code>lib</code> library sources</b></summary>
