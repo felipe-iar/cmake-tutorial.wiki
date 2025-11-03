@@ -115,7 +115,7 @@ mkdir %APPDATA%/Code/IAR
 ### `%APPDATA%/Code/IAR/iccarm_keywords.h`
 Create this header file with the following contents:
 ```c
-#define __fp16 float,
+#define __fp16 float
 #define __constrange(...)
 #define __c99_generic(...)
 #define __spec_string
