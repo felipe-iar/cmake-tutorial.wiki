@@ -5,21 +5,21 @@ Below you will find the software and their versions used in this article. Newer 
 
 | Software | Version | Link |
 | - | - | - |
-| Ubuntu Desktop | 22.04.3 | [link](https://ubuntu.com/download/desktop/thank-you?version=22.04.3&architecture=amd64)
-| IAR Build Tools for Arm | 9.50.1 | [link](https://iar.com/bxarm)
-| Microsoft Visual Studio Code | 1.86.0 | [link](https://code.visualstudio.com)
-| Microsoft CMake Tools Extension | 1.17.15 | [link](https://marketplace.visualstudio.com/items?itemName=ms-vscode.cmake-tools)
-| Microsoft C/C++ Extension Pack | 1.3.0 | [link](https://marketplace.visualstudio.com/items?itemName=ms-vscode.cpptools-extension-pack)
-| [IAR Debug Extension](https://github.com/IARSystems/iar-vsc-debug) | 1.30.4 | [link](https://marketplace.visualstudio.com/items?itemName=iarsystems.iar-debug)
-| CMake | 3.22.1 | [link](https://cmake.org)
+| Ubuntu Desktop | 24.04 | [link](https://ubuntu.com/download/desktop/thank-you?version=24.04.3&architecture=amd64)
+| IAR Build Tools for Arm | 9.70.1 | [link](https://iar.com/bxarm)
+| Microsoft Visual Studio Code (VS Code) | 1.105.1 | [link](https://code.visualstudio.com)
+| Microsoft C/C++ Extension Pack | 1.3.1 | [link](https://marketplace.visualstudio.com/items?itemName=ms-vscode.cpptools-extension-pack)
+| [IAR Debug Extension](https://github.com/IARSystems/iar-vsc-debug) | 1.42.1 | [link](https://marketplace.visualstudio.com/items?itemName=iarsystems.iar-debug)
+| CMake | 4.1.2 | [link](https://github.com/kitware/cmake/releases)
 
 ### Installing the software
 Install the required software:
 - Install the IAR Build Tools: `sudo apt install /path/to/bxarm-*.deb` (setup the [license](https://iar.com/siteassets/knowledge/support/tech-notes/ug_lms2_cli.pdf))
 - Install CMake: `sudo apt install cmake`
-- Install VSCode: `sudo apt install /path/to/vscode-*.deb` and launch it `code`
-- Install the VSCode extensions (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>X</kbd>):
-   - [CMake Tools extension](https://marketplace.visualstudio.com/items?itemName=ms-vscode.cmake-tools)
+- Install VS Code: `sudo apt install /path/to/vscode-*.deb`
+- Launch VS Code: `code`
+- Install the VS Code extensions (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>X</kbd>):
+   - [Microsoft C/C++ Extension Pack](https://marketplace.visualstudio.com/items?itemName=ms-vscode.cpptools-extension-pack)
    - [IAR C-SPY Debug](https://marketplace.visualstudio.com/items?itemName=iarsystems.iar-debug)
 
 
@@ -27,7 +27,7 @@ Install the required software:
 This demonstration assumes all the required software installed with their defaults and ready to use.
 
 - In Visual Studio Code, select: `File` → `Open Folder...` (<kbd>Ctrl</kbd>+<kbd>K</kbd>, <kbd>Ctrl</kbd>+<kbd>O</kbd>).
-> __Note__ VSCode will ask you if you _trust the authors_ of the files in the opened folder.
+> __Note__ VS Code will ask you if you _trust the authors_ of the files in the opened folder.
 
 - Create a new empty folder. (e.g., "`hello`"). This folder will be referred to as `<proj-dir>` from now on.
   
@@ -53,7 +53,7 @@ void main() {
 ### Creating the CMakeLists
 - Create a `<proj-dir>/CMakeLists.txt` file with the following content:
 ```cmake
-cmake_minimum_required(VERSION 3.22)
+cmake_minimum_required(VERSION 4.1.2)
 
 # Set the project name and its required languages (ASM, C and/or CXX)
 project(example LANGUAGES C)
@@ -72,9 +72,9 @@ target_compile_options(hello PRIVATE
 
 # Set the linker options for "hello"
 target_link_options(hello PRIVATE
+  --config "${TOOLKIT_DIR}/config/linker/ST/stm32f407xG.icf"
   --semihosting
   --map .
-  --config "${TOOLKIT_DIR}/config/linker/ST/stm32f407xG.icf"
 )
 ```
 
@@ -83,9 +83,11 @@ target_link_options(hello PRIVATE
 ```json
 [
   {
-    "name": "IAR",
+    "name": "IAR BXARM",
     "compilers": {
-      "C": "/opt/iarsystems/bxarm/arm/bin/iccarm"
+      "C": "/opt/iarsystems/bxarm/arm/bin/iccarm",
+      "CXX": "/opt/iarsystems/bxarm/arm/bin/iccarm",
+      "ASM": "/opt/iarsystems/bxarm/arm/bin/iasmarm"
     },
     "cmakeSettings": {
       "TOOLKIT_DIR": "/opt/iarsystems/bxarm/arm",
@@ -101,7 +103,7 @@ target_link_options(hello PRIVATE
 ### Building the project
 - Invoke the palette (<kbd>CTRL</kbd>+<kbd>SHIFT</kbd>+<kbd>P</kbd>).
    - Perform __CMake: Configure__.
-   - Select __IAR__ from the drop-down list.
+   - Select __IAR BXARM__ from the drop-down list.
 - Invoke the palette 
    - Perform __CMake: Build__.
 
@@ -122,17 +124,31 @@ In order to get accurate results, Intellisense needs:
 - the compiler's internal macros
 - the compiler's keywords
 
-For consistency, we will create two header files containing such information.
-### `~/.config/Code/IAR/iccarm_predef.h`
-This header file can be generated with the following command:
-```
+For consistency, we will create two header files containing such information. Open a new terminal and use the following commands:
+```bash
+##### ~/.config/Code/IAR/iccarm_predef.h
 mkdir -p ~/.config/Code/IAR
-/opt/iarsystems/bxarm/arm/bin/iccarm . --c++ --predef_macros=n ~/.config/Code/IAR/iccarm_predef.h
-```
+## For pure C++ projects, invoke the commented command (with the `--c++` option)
+# /opt/iarsystems/bxarm/arm/bin/iccarm . --c++ --predef_macros=n ~/.config/Code/IAR/iccarm_predef.h   
+/opt/iarsystems/bxarm/arm/bin/iccarm . --predef_macros=n ~/.config/Code/IAR/iccarm_predef.h
 
-### `~/.config/Code/IAR/iccarm_keywords.h`
-Create this header file with the following contents:
-```cpp
+##### ~/.config/Code/IAR/iccarm_keywords.h:
+cat << EOF > ~/.config/Code/IAR/iccarm_keywords.h
+#define __fp16 float, 
+#define __constrange(...)
+#define __c99_generic(...)
+#define __spec_string
+#define __data
+#define __func__ ""
+#define __alignof__(a) 1
+#define __ALIGNOF__ __alignof__
+#define __section_begin(...) ((void*)0)
+#define __section_end(...) ((void*)0)
+#define __section_size(...) ((size_t)0)
+#define __segment_begin(...) ((void*)0)
+#define __segment_end(...) ((void*)0)
+#define __segment_size(...) ((size_t)0)
+#define __DATA_MEMORY_LIST1__()
 #define __absolute
 #define __arm
 #define __big_endian 
@@ -165,10 +181,11 @@ Create this header file with the following contents:
 #define __task
 #define __thumb
 #define __weak
+EOF
 ```
-> __Note__ Extended keywords available as per IAR C/C++ Compiler for Arm 9.50.1
+> __Note__ Extended keywords available as per IAR C/C++ Compiler for Arm 9.70.1
 
-### `~/.config/Code/User/settings.json`
+### `settings.json`
 The following JSON file configures Microsoft Intellisense to work with the IAR C/C++ Compiler for Arm:
 ```json
 {
@@ -191,6 +208,7 @@ The following JSON file configures Microsoft Intellisense to work with the IAR C
     "cmake.enabledOutputParsers": ["cmake", "iar"]
 }
 ```
+The file can be saved in the project folder as `.vscode/settings.json` or in the location for user-wide scope `~/.config/Code/User/settings.json`.
 
 
 ## Debugging the project
@@ -231,7 +249,7 @@ Once the `<proj-dir>/build/hello.elf` executable was built:
 - In `main.c`, click on the left curb of the line which increments the counter (`++counter;`) to set a breakpoint.
 - Go to __Run__ → __Start Debugging__ (<kbd>F5</kbd>) to start the debugging session.
 
-![VirtualBox_iar-vscode-cmake-ubuntu_16_02_2024_14_33_37](https://github.com/IARSystems/cmake-tutorial/assets/54443595/d9e8774e-cd96-4042-b056-3e4f7e853381)
+![vscode-on-linux](https://github.com/user-attachments/assets/9dc0bcc8-9e21-4942-b45e-9bfc3c3a5446)
 
 ## Summary
 This article described the steps to prepare a CMake project in Visual Studio Code on Linux, build it with the IAR Build Tools and debug it with the IAR C-SPY Debugger.
