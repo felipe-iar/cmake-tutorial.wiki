@@ -134,7 +134,7 @@ mkdir -p ~/.config/Code/IAR
 
 ##### ~/.config/Code/IAR/iccarm_keywords.h:
 cat << EOF > ~/.config/Code/IAR/iccarm_keywords.h
-#define __fp16 float, 
+#define __fp16 float
 #define __constrange(...)
 #define __c99_generic(...)
 #define __spec_string
