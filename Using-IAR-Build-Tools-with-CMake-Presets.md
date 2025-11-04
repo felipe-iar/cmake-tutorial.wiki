@@ -29,7 +29,7 @@ CMake Presets contain information how to configure, build and test a project. Be
 ## Template
 Before entering CMake Presets, make sure your compiler is working properly as in the example below (for arm):
 ```bash
-echo "int main(){}" | /path/to/iccarm --output /tmp/test.o -
+echo "main(){}" | /path/to/iccarm --output /tmp/test.o -
 ```
 
 The template below comes pre-configured to work with cxarm-9.70.1 on Linux or Windows:
