@@ -6,28 +6,27 @@ This article brings a configuration approach that enables developers to integrat
 ## Description
 `CMakePresets.json`, introduced in CMake 3.19, is an optional file that should be located at the top-level of your project and allows for reproducible and shareable build configurations without relying on environment variables or command-line arguments. This integration is particularly useful for cross-compilation to architectures like ARM Cortex-M, RISC-V, RL78, and RX, leveraging IAR's high-performance compilers while maintaining CMake's flexibility.
 
-### The Presets definition file outline
-CMake Presets contain information how to configure, buil and test a project. Below you can see an outline of how it looks like:
+CMake Presets contain information how to configure, build and test a project. Below you can see an outline of how it looks like:
 ```json
 {
-  "configurePresets": [
-    {
-      // ...
-    }
-  ],
-  "buildPresets": [
-    {
-      // ...
-    }
-  ],
-  "testPresets": [
-    {
-      // ...
-    }
-  ]
+    "configurePresets": [
+        {
+            // ...
+        }
+    ],
+    "buildPresets": [
+        {
+            // ...
+        }
+    ],
+    "testPresets": [
+        {
+            // ...
+        }
+    ]
 }
 ```
-### Template
+## Template
 Before entering CMake Presets, make sure your compiler is working properly as in the example below (for arm):
 ```bash
 echo "int main(){}" | /path/to/iccarm --output /tmp/test.o -
@@ -39,10 +38,30 @@ The template below comes pre-configured to work with cxarm-9.70.1 on Linux:
     "version": 10,
     "configurePresets": [
         {
-            "name": "default",
+            "name": "common",
             "hidden": true,
             "cacheVariables": {
-                "CMAKE_EXPORT_COMPILE_COMMANDS":true
+                "CMAKE_EXPORT_COMPILE_COMMANDS": true,
+                "CMAKE_CONFIGURATION_TYPES": {
+                    "type": "STRING",
+                    "value": "Debug;Release;RelWithDebInfo;MinSizeRel;HighSpeed;MaxSpeed"
+                },
+                "CMAKE_C_FLAGS_HIGHSPEED": {
+                    "type": "STRING",
+                    "value": "-Ohs"
+                },
+                "CMAKE_CXX_FLAGS_HIGHSPEED": {
+                    "type": "STRING",
+                    "value": "-Ohs"
+                },
+                "CMAKE_C_FLAGS_MAXSPEED": {
+                    "type": "STRING",
+                    "value": "-Ohs --no_size_constraints"
+                },
+                "CMAKE_CXX_FLAGS_MAXSPEED": {
+                    "type": "STRING",
+                    "value": "-Ohs --no_size_constraints"
+                }
             },
             "generator": "Ninja Multi-Config",
             "binaryDir": "${sourceDir}/build"
@@ -51,7 +70,7 @@ The template below comes pre-configured to work with cxarm-9.70.1 on Linux:
             "name": "cxarm-linux",
             "displayName": "CXARM",
             "description": "Configure project for CXARM",
-            "inherits": "default",
+            "inherits": "common",
             "condition": {
                 "type": "equals",
                 "lhs": "${hostSystemName}",
@@ -92,22 +111,43 @@ The template below comes pre-configured to work with cxarm-9.70.1 on Linux:
             "description": "Optimize for smallest binary size - exclude debug information.",
             "configurePreset": "cxarm-linux",
             "configuration": "MinSizeRel"
+        },
+        {
+            "name": "highspeed",
+            "displayName": "HighSpeed",
+            "description": "Optimize for high execution speed - exclude debug information.",
+            "configurePreset": "cxarm-linux",
+            "configuration": "HighSpeed"
+        },
+        {
+            "name": "maxspeed",
+            "displayName": "MaxSpeed",
+            "description": "Optimize for maximum execution speed - exclude debug information.",
+            "configurePreset": "cxarm-linux",
+            "configuration": "MaxSpeed"
         }
     ]
 }
 ```
+This template adds two custom build configuration for "High-Speed" and "Max Speed" which are of great use with the IAR C/C++ Compiler.
+
+In addition, the `CMakePresets.json` file is also consumed by the CMake Tools VS Code Extension and integrates well with the lightweight IDE. A complete example can be seen in [modern-workflow](https://github.com/iarsystems/modern-workflow).
 
 ## Building a Project with CMake Presets
-Amongst the many ways of building a CMake project with IAR, it is possible to use CMake Presets. The project comes with a preset for `cxarm` which generates its default build scripts. Below you will find some simple sequence of commands:
+Below you will find some simple sequence of commands on how to configure and build a project using CMake presets:
 ```bash
-# Configure the project (Debug, Release, RelWithDebInfo, MinSizeRel)
-$ cmake --preset cxarm
+# Configure the project (Debug, Release, RelWithDebInfo, MinSizeRel, HighSpeed and MaxSpeed)
+$ cmake --preset cxarm-linux
 
-# Build the Debug configuration
+# Build all configurations
 $ cmake --build --preset debug
+$ cmake --build --preset release
+$ cmake --build --preset relwithdebinfo
+$ cmake --build --preset minsizerel
+$ cmake --build --preset highspeed
+$ cmake --build --preset maxspeed
 ```
-In addition, the `CMakePresets.json` file is also consumed by the CMake Tools VS Code Extension and integrates well with the lightweight IDE and a more complete example can be seen in [modern-workflow](https://github.com/iarsystems/modern-workflow).
-
+For inspecting the generated command lines for your project use `cmake --build --preset <preset-name> --verbose`.
 
 ## Summary
 CMake presets are a great way to programmatically setup the underlying host environment for use within cross-platform scenarios, even if it is not mandatory for any CMake project per se (e.g., using a toolchain file). The proposed template can be used as an starting point, checked into version control, and extended as needed. 
