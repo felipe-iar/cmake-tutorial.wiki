@@ -1,26 +1,30 @@
-This article will demonstrate the steps required for setting up a CMake project for an Arm Cortex-M4 device, built with the IAR C/C++ Compiler, from Visual Studio Code on Windows.
+This article outlines the steps to configure a CMake project, compiled with the IAR C/C++ Compiler, directly from Visual Studio Code on Windows.
 
-## Required software
-Below you will find the software and their versions used in this guide. Newer versions might work with little or no modification(s).
+## Prerequisites and Required Software
+Before starting, ensure you have administrative access to install software and that your system meets the hardware requirements for Arm development (e.g., Windows 10/11 with sufficient RAM).
+The following software versions were used in this updated guide. Newer versions should work with minimal changes. Always check the official documentation for compatibility:
 
-| Software | Version | Link |
+| Software | Version | Download Link |
 | - | - | - |
-| [IAR Embedded Workbench for Arm](https://iar.com/ewarm) | 9.70.1 | [link](https://www.iar.com/embedded-development-tools/free-trials/)
-| Microsoft Visual Studio Code | 1.105.1 | [link](https://code.visualstudio.com)
-| [IAR Debug Extension](https://github.com/IARSystems/iar-vsc-debug) | 1.42.1 | [link](https://marketplace.visualstudio.com/items?itemName=iarsystems.iar-debug)
-| Microsoft C/C++ Extension Pack | 1.3.1 | [link](https://marketplace.visualstudio.com/items?itemName=ms-vscode.cpptools-extension-pack)
-| CMake | 4.1.2 | [link](https://github.com/Kitware/CMake/releases)
+| [IAR Embedded Workbench for Arm](https://iar.com/ewarm) | 9.70.1 or later | [Free Trial](https://www.iar.com/embedded-development-tools/free-trials/)
+| Microsoft Visual Studio Code | 1.105.1 or later | [Download](https://code.visualstudio.com)
+| [IAR Debug Extension for VS Code](https://github.com/IARSystems/iar-vsc-debug) | 1.42.1 or later | [VS Code Marketpace](https://marketplace.visualstudio.com/items?itemName=iarsystems.iar-debug)
+| Microsoft C/C++ Extension Pack | 1.3.1 or later | [VS Code Marketpace](https://marketplace.visualstudio.com/items?itemName=ms-vscode.cpptools-extension-pack)
+| CMake | 4.1.2 or later | [Download](https://github.com/Kitware/CMake/releases)
 
-## Procedure
-This demonstration assumes all the required software installed with their defaults and ready to use.
+- Install VS Code extensions via the Extensions view (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>X</kbd>) in VS Code.
+- Ensure CMake is added to your system's `PATH` environment variable for easy access.
+- If using IAR Build Tools instead of the full IAR Embedded Workbench, adjust paths accordingly (e.g., replace `ewarm-9.70.1` with your build tools directory).
 
-- In Visual Studio Code, select: `File` → `Open Folder...` (<kbd>Ctrl</kbd>+<kbd>K</kbd>, <kbd>Ctrl</kbd>+<kbd>O</kbd>).
-> __Note__
-> VSCode will ask you if you _trust the authors_ of the files in the opened folder.
+## Step-by-step Procedure
+This assumes a fresh setup. We'll create a simple "Hello World" project for an Arm Cortex-M4 device, compile it with the IAR C/C++ Compiler, and debug it using the IAR C-SPY Debugger.
 
-- Create a new empty folder. (e.g., "`hello`"). This folder will be referred to as `<proj-dir>` from now on.
-  
-- Create a `<proj-dir>/main.c` source file with the following content:
+### 1. Set Up Your Project Folder
+1. Open Visual Studio Code.
+2. Select: `File` → `Open Folder...` (<kbd>Ctrl</kbd>+<kbd>K</kbd>, <kbd>Ctrl</kbd>+<kbd>O</kbd>).
+3. Create and select a new empty folder (e.g., `C:\Projects\hello`). This will be your project directory, referred to as `<proj-dir>`.
+> __Note:__ VS Code may prompt you to "trust" the folder's authors. Select "Yes" to enable full features.
+4. In the folder, create a file named main.c with the following content:
 ```c
 #include <intrinsics.h>
 #include <stdio.h>
@@ -38,37 +42,40 @@ void main() {
    }
 }
 ```
+This is a basic loop that prints "Hello world!" 10 times and then spins infinitely, allowing us to test debugging.
 
-### Creating the CMakeLists
-- Create a `<proj-dir>/CMakeLists.txt` file with the following content:
+### 2. Create the CMakeLists.txt File
+Create <proj-dir>/CMakeLists.txt with the following content:
 ```cmake
-cmake_minimum_required(VERSION 4.1.2)
+cmake_minimum_required(VERSION 4.1.2) # Updated to a more standard minimum; adjust if using older CMake
 
-# Set the project name and its required languages (ASM, C and/or CXX)
+# Set the project name and languages (add CXX for C++ if needed)
 project(example LANGUAGES C)
 
-# Add an executable named "hello"
+# Add the executable
 add_executable(hello)
 
-# Add "hello" source file(s)
+# Add source files
 target_sources(hello PRIVATE main.c)
 
-# Set the compiler options for "hello"
+# Compiler options (tailor to your target device)
 target_compile_options(hello PRIVATE
-  --cpu Cortex-M4
-  -e
+  --cpu=Cortex-M4
+  --fpu=VFPv4_SP
+  -e  # Enable IAR Language Extensions
 )
 
-# Set the linker options for "hello"
+# Linker options
 target_link_options(hello PRIVATE
   --config "${TOOLKIT_DIR}/config/linker/ST/stm32f407xG.icf"
-  --semihosting
-  --map .
+  --semihosting  # Enable semihosting for printf output
+  --map . # Generate a map file for debugging
 )
 ```
+This file defines the project, sources, and IAR-specific options. The `${TOOLKIT_DIR}` variable will be set later via CMake kits.
 
-### Configuring the CMake Tools extension
-* Create a `<proj-dir>/.vscode/cmake-kits.json` file with the following content (adjusting the paths as needed):
+### 3. Configure CMake Tools Extension
+Create `<proj-dir>/.vscode/cmake-kits.json` (adjust paths to your IAR installation):
 ```json
 [
   {
@@ -86,34 +93,37 @@ target_link_options(hello PRIVATE
   }
 ]
 ```
-> __Note__
+The `cmake-kits.json` file is used by the CMake Tools VS Code extension to define one or more kits (toolchain configurations). You can extend this file by adding new kits or custom settings as needed.
+> __Tips__
 > * CMake Tools will prefer [Ninja](https://ninja-build.org/) if it is present, unless configured otherwise.
 > * If you change the active kit while a project is configured, the project configuration will be re-generated with the chosen kit.
 
-### Building the project
-- Invoke the palette (<kbd>CTRL</kbd>+<kbd>SHIFT</kbd>+<kbd>P</kbd>).
-   - Perform __CMake: Configure__.
-   - Select __IAR EWARM__ from the drop-down list.
-- Invoke the palette 
-   - Perform __CMake: Build__.
+#### Configure the project
+1. Press <kbd>CTRL</kbd>+<kbd>SHIFT</kbd>+<kbd>P</kbd> to open the Command Palette.
+2. Type and select __CMake: Select Kit__.
+3. Choose "IAR EWARM".
+4. Then, select __CMake: Configure__ from the palette.
+These steps will generate build files in a `build` folder.
+
+### 4. Build the Project
+1. Open the Command Palette (<kbd>CTRL</kbd>+<kbd>SHIFT</kbd>+<kbd>P</kbd>).
+2. Select __CMake: Build__.
+3. Watch the terminal for build progress. The executable will be in `<proj-dir>\build\hello.elf`
 
 
-## Enabling Intellisense for the IAR C/C++ Compiler for Arm in Visual Studio Code 
-In order to get accurate results, Intellisense needs: 
-- the compiler's internal macros
-- the compiler's keywords
+## Enable Accurate Intellisense for the IAR Compiler
+Intellisense provides code completion and error checking. The Microsoft C/C++ extension needs IAR-specific macros and keywords.
 
-For consistency, we will create two header files containing such information.
-### `%APPDATA%/Code/IAR/iccarm_predef.h`
-This header file can be generated with the following command:
+### Generate Predefined Macros Header
+Run these commands in a terminal (adjust IAR path):
 ```
 mkdir %APPDATA%/Code/IAR
 "C:/iar/ewarm-9.70.1/arm/bin/iccarm.exe" . --predef_macros=n %APPDATA%/Code/IAR/iccarm_predef.h
 ```
-> __Note__ use the `--c++` option in the previous command for pure C++ projects.
+For C++ Projects, add `--c++`.
 
-### `%APPDATA%/Code/IAR/iccarm_keywords.h`
-Create this header file with the following contents:
+### Create Keywords Header
+Create `%APPDATA%/Code/IAR/iccarm_keywords.h` with:
 ```c
 #define __fp16 float
 #define __constrange(...)
@@ -163,10 +173,10 @@ Create this header file with the following contents:
 #define __thumb
 #define __weak
 ```
-> __Note__ Keywords available as per IAR C/C++ Compiler for Arm 9.70.1
+> __Note__ This list is based on IAR C/C++ Compiler for Arm 9.70.1; check the docs for updates.
 
-### `%APPDATA%/Code/User/settings.json`
-The following JSON file configures Microsoft Intellisense to work with the IAR C/C++ Compiler for Arm:
+### Configure VS Code Settings
+Add `%APPDATA%/Code/User/settings.json` (or use VS Code's Settings editor):
 ```json
 {
     // Intellisense settings
@@ -183,44 +193,66 @@ The following JSON file configures Microsoft Intellisense to work with the IAR C
     "C_Cpp.default.forcedInclude": [
         "${env:APPDATA}/Code/IAR/iccarm_predef.h",
         "${env:APPDATA}/Code/IAR/iccarm_keywords.h"
-    ],
-    // CMake settings
-    "cmake.enabledOutputParsers": [
-        "iar",
-        "cmake"
     ]
 }
 ```
+Restart VS Code for changes to take effect. Intellisense should now highlight IAR-specific syntax correctly.
 
-## Debugging the project
-Now we need to setup the launch configuration for the IAR C-SPY Debugger at `<proj-dir>/.vscode/launch.json`:
+## Debug the Project
+Create `<proj-dir>/.vscode/launch.json`:
 ```json
 {
-    "version": "0.2.0",
-    "configurations": [
-      {
-        "type": "cspy",
-        "name": "C-SPY: Simulator",
-        "request": "launch",
-        "program": "${command:cmake.launchTargetPath}",
-        "stopOnEntry": true,
-        "workbenchPath": "C:/iar/ewarm-9.70.1",
-        "target": "arm",
-        "driver": "Simulator",
-        "driverOptions": [
-          "--cpu=Cortex-M4",
-          "--semihosting"
-        ]
-      }
-    ]
-  }
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "cspy",
+      "name": "C-SPY: Simulator",
+      "request": "launch",
+      "program": "${command:cmake.launchTargetPath}",
+      "stopOnEntry": true,
+      "workbenchPath": "C:/iar/ewarm-9.70.1",
+      "target": "arm",
+      "driver": "Simulator",
+      "driverOptions": [
+        "--cpu=Cortex-M4",
+        "--semihosting"
+      ]
+    }
+  ]
+}
 ```
-
-Once the executable was built:
-- In `main.c`, click on the left curb of the line which increments the counter (`++counter;`) to set a breakpoint.
-- Go to __Run__ → __Start Debugging__ (<kbd>F5</kbd>) to start the debugging session.
+To debug:
+1. In main.c, click the gutter next to `++counter`; to set a breakpoint.
+2. Press <kbd>F5</kbd> or go to __Run__ → __Start Debugging__.
+3. Use the debug toolbar to step through code, inspect variables, and view console output.
 
 ![vscode-on-windows](https://github.com/user-attachments/assets/9dc0bcc8-9e21-4942-b45e-9bfc3c3a5446)
 
+### Hardware Debugging
+For real hardware (e.g., STM32 board with J-Link probe), add a new configuration to `launch.json`:
+```json
+    }, // previous configuration ends here
+    {
+      "type": "cspy",
+      "name": "C-SPY: J-Link",
+      "request": "launch",
+      "program": "${command:cmake.launchTargetPath}",
+      "stopOnEntry": true,
+      "workbenchPath": "C:/iar/ewarm-9.70.1",
+      "target": "arm",
+      "driver": "J-Link",
+      "driverOptions": [ // Match your CPU and probe
+        "--device=STM32F407VG", 
+        "--cpu=Cortex-M4",
+        "-p C:/iar/ewarm-9.70.1/arm/config/debugger/ST/STM32F407VG.ddf",
+        "--semihosting",
+        "--drv_communication=USB0",
+        "--drv_interface=SWD"
+      ]
+    }
+  ]
+}
+```
+
 ## Summary
-This article described the steps to prepare a CMake project in Visual Studio Code, build it with the IAR Embedded Workbench or the IAR Build Tools and debug it with the IAR C-SPY Debugger.
+This article described the steps to prepare a CMake project in Visual Studio Code, build it with the IAR C/C++ Compiler and debug it with the IAR C-SPY Debugger on Windows.
