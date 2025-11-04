@@ -235,12 +235,13 @@ For real hardware (e.g., STM32 board with J-Link probe), add a new configuration
     {
       "type": "cspy",
       "name": "C-SPY: J-Link",
-      "request": "launch",
+      "request": "launch", // "attach" also supported
       "program": "${command:cmake.launchTargetPath}",
       "stopOnEntry": true,
       "workbenchPath": "C:/iar/ewarm-9.70.1",
       "target": "arm",
       "driver": "J-Link",
+      "leaveTargetRunning": false,
       "driverOptions": [ // Match your CPU and probe
         "--device=STM32F407VG", 
         "--cpu=Cortex-M4",
@@ -257,11 +258,7 @@ For details on each supported attribute, refer to the autocompletion suggestions
 
 The `driverOptions` attribute accepts C-SPY command-line parameters. For complete reference, see __"The C-SPY command line utility—cspybat"__ in the _IAR Embedded Workbench C-SPY® Debugging Guide_ (PDF).
 
-The IAR C-SPY Debug extension can also:
-- Leave the target running after the debug session ends: `"leaveTargetRunning": true`
-- Attach to a running application without resetting the target: `"request": "attach"`
-
-These enable flexible workflows, such as one configuration to flash and launch the application in C-SPY, and another to reattach to the running target as needed.
+With the IAR C-SPY Debug extension you can enable flexible workflows, such as one to flash and launch the application in C-SPY, and another to reattach to the running target as needed (`"leaveTargetRunning": true` and `"request": "attach"`).
 
 ## Summary
 This article described the steps to prepare a CMake project in Visual Studio Code, build it with the IAR C/C++ Compiler and debug it with the IAR C-SPY Debugger on Windows.
