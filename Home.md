@@ -24,6 +24,7 @@ The cmake-tutorial wiki covers additional topics not available in the [README](h
 * [Multi-file compilation](Multi‐file-compilation)
 * [Invoking IAR binary utilities](Invoking-IAR-binary-utilities)
 * [Use the IAR ELF Tool to convert executable targets to their binary formats](Use-the-IAR-ELF-Tool-to-convert-executable-targets-to-their-binary-formats)
+* [Using IAR Build Tools with CMake Presets](Using-IAR-Build-Tools-with-CMake-Presets)
 
 ### CTest
 * [CTest with IAR Embedded Workbench for Arm](CTest-with-IAR-Embedded-Workbench-for-Arm)
