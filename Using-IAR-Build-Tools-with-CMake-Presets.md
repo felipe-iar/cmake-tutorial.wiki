@@ -38,8 +38,40 @@ The template below comes pre-configured to work with cxarm-9.70.1 on Linux:
     "version": 10,
     "configurePresets": [
         {
-            "name": "common",
+            "name": "default",
             "hidden": true,
+            "condition": {
+                "type": "equals",
+                "lhs": "${hostSystemName}",
+                "rhs": "Linux"
+            },
+            "environment": {
+                "CC":  "/opt/iar/cxarm/arm/bin/iccarm",
+                "CXX": "/opt/iar/cxarm/arm/bin/iccarm",
+                "ASM": "/opt/iar/cxarm/arm/bin/iasmarm"
+            }
+        },
+        {
+            "name": "default",
+            "hidden": true,
+            "condition": {
+                "type": "equals",
+                "lhs": "${hostSystemName}",
+                "rhs": "Windows"
+            },
+            "environment": {
+                "CC":  "C:/iar/cxarm-9.70.1/arm/bin/iccarm.exe",
+                "CXX": "C:/iar/cxarm-9.70.1/arm/bin/iccarm.exe",
+                "ASM": "C:/iar/cxarm-9.70.1/arm/bin/iasmarm.exe"
+            }
+        },
+        {
+            "name": "cxarm",
+            "inherits": "default",
+            "displayName": "CXARM",
+            "description": "Configure project for CXARM",
+            "generator": "Ninja Multi-Config",
+            "binaryDir": "${sourceDir}/build",
             "cacheVariables": {
                 "CMAKE_EXPORT_COMPILE_COMMANDS": true,
                 "CMAKE_CONFIGURATION_TYPES": {
@@ -62,24 +94,6 @@ The template below comes pre-configured to work with cxarm-9.70.1 on Linux:
                     "type": "STRING",
                     "value": "-Ohs --no_size_constraints"
                 }
-            },
-            "generator": "Ninja Multi-Config",
-            "binaryDir": "${sourceDir}/build"
-        },
-        {
-            "name": "cxarm-linux",
-            "displayName": "CXARM",
-            "description": "Configure project for CXARM",
-            "inherits": "common",
-            "condition": {
-                "type": "equals",
-                "lhs": "${hostSystemName}",
-                "rhs": "Linux"
-            },
-            "environment": {
-                "CC":  "/opt/iar/cxarm/arm/bin/iccarm",
-                "CXX": "/opt/iar/cxarm/arm/bin/iccarm",
-                "ASM": "/opt/iar/cxarm/arm/bin/iasmarm"
             }
         }
     ],
@@ -88,42 +102,42 @@ The template below comes pre-configured to work with cxarm-9.70.1 on Linux:
             "name": "debug",
             "displayName": "Debug",
             "description": "Disable optimizations - include debug information.",
-            "configurePreset": "cxarm-linux",
+            "configurePreset": "cxarm",
             "configuration": "Debug"
         },
         {
             "name": "release",
             "displayName": "Release",
             "description": "Optimize for speed - exclude debug information.",
-            "configurePreset": "cxarm-linux",
+            "configurePreset": "cxarm",
             "configuration": "Release"
         },
         {
             "name": "relwithdebinfo",
             "displayName": "RelWithDebInfo",
             "description": "Optimize for speed - include debug information.",
-            "configurePreset": "cxarm-linux",
+            "configurePreset": "cxarm",
             "configuration": "RelWithDebInfo"
         },
         {
             "name": "minsizerel",
             "displayName": "MinSizeRel",
             "description": "Optimize for smallest binary size - exclude debug information.",
-            "configurePreset": "cxarm-linux",
+            "configurePreset": "cxarm",
             "configuration": "MinSizeRel"
         },
-        {
+                {
             "name": "highspeed",
             "displayName": "HighSpeed",
             "description": "Optimize for high execution speed - exclude debug information.",
-            "configurePreset": "cxarm-linux",
+            "configurePreset": "cxarm",
             "configuration": "HighSpeed"
         },
         {
             "name": "maxspeed",
             "displayName": "MaxSpeed",
             "description": "Optimize for maximum execution speed - exclude debug information.",
-            "configurePreset": "cxarm-linux",
+            "configurePreset": "cxarm",
             "configuration": "MaxSpeed"
         }
     ]
