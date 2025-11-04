@@ -6,6 +6,7 @@
 * [mix](Mixing-C-and-Assembly-source-code)
 * [trustzone](Arm-TrustZone-project)
 * [version](Adding-a-Version-Number-from-a-Configured-Header-File)
+
 ## Cookbook
 ### Analyzing
 * [Customizing C-STAT rulesets](https://github.com/iarsystems/cmake-tutorial/wiki/Customizing-C%E2%80%90STAT-rulesets)
@@ -20,6 +21,7 @@
 * [Multi-file compilation](Multi‐file-compilation)
 * [Invoking IAR binary utilities](Invoking-IAR-binary-utilities)
 * [Use the IAR ELF Tool to convert executable targets to their binary formats](Use-the-IAR-ELF-Tool-to-convert-executable-targets-to-their-binary-formats)
+* [Using IAR Build Tools with CMake Presets](Using-IAR-Build-Tools-with-CMake-Presets)
 
 ### CTest
 * [CTest with IAR Embedded Workbench for Arm](CTest-with-IAR-Embedded-Workbench-for-Arm)
