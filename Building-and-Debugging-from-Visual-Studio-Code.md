@@ -142,7 +142,7 @@ Create `%APPDATA%/Code/IAR/iccarm_keywords.h` with:
 #define __DATA_MEMORY_LIST1__()
 #define __absolute
 #define __arm
-#define __big_endian 
+#define __big_endian
 #define __cmse_nonsecure_call
 #define __cmse_nonsecure_entry
 #define __exception
