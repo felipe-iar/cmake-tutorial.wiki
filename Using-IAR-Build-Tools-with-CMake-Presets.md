@@ -151,7 +151,7 @@ In addition, the `CMakePresets.json` file is also consumed by the CMake Tools VS
 Below you will find some simple sequence of commands on how to configure and build a project using CMake presets:
 ```bash
 # Configure the project (Debug, Release, RelWithDebInfo, MinSizeRel, HighSpeed and MaxSpeed)
-$ cmake --preset cxarm-linux
+$ cmake --preset cxarm
 
 # Build all configurations
 $ cmake --build --preset debug
