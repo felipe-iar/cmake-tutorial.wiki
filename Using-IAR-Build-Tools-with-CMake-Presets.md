@@ -1,8 +1,5 @@
 This article brings a configuration approach that enables developers to integrate the IAR C/C++ Compiler toolchain with CMake's preset system.
 
-### Helpful Resources
-* [`cmake-presets`](https://cmake.org/cmake/help/latest/manual/cmake-presets.7.html)
-
 ## Description
 `CMakePresets.json`, introduced in CMake 3.19, is an optional file that should be located at the top-level of your project and allows for reproducible and shareable build configurations without relying on environment variables or command-line arguments. This integration is particularly useful for cross-compilation to architectures like ARM Cortex-M, RISC-V, RL78, and RX, leveraging IAR's high-performance compilers while maintaining CMake's flexibility.
 
@@ -164,4 +161,7 @@ $ cmake --build --preset maxspeed
 For inspecting the generated command lines for your project use `cmake --build --preset <preset-name> --verbose`.
 
 ## Summary
-CMake presets are a great way to programmatically setup the underlying host environment for use within cross-compiling scenarios, even if it is not mandatory for any CMake project per se (e.g., using a toolchain file). The proposed template can be used as an starting point, checked into version control, and extended as needed. 
+CMake presets are a great way to programmatically setup the underlying host environment for use within cross-compiling scenarios, even if it is not mandatory for any CMake project per se (e.g., using a toolchain file). The proposed template can be used as an starting point, checked into version control, and extended as needed.
+
+### Helpful Resources
+* [`cmake-presets`](https://cmake.org/cmake/help/latest/manual/cmake-presets.7.html)
