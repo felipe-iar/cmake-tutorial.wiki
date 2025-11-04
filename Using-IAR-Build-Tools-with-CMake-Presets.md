@@ -32,7 +32,7 @@ Before entering CMake Presets, make sure your compiler is working properly as in
 echo "int main(){}" | /path/to/iccarm --output /tmp/test.o -
 ```
 
-The template below comes pre-configured to work with cxarm-9.70.1 on Linux:
+The template below comes pre-configured to work with cxarm-9.70.1 on Linux or Windows:
 ```json
 {
     "version": 10,
