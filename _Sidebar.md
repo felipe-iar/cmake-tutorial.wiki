@@ -35,8 +35,9 @@
 
 ### Toolchain file
 * [Toolchain File Template](Toolchain-file-template)
-* [Displaying the IAR Linker summary](Displaying-the-IAR-Linker-summary)
 * [Working with multiple toolchain versions](Working-with-multiple-toolchain-versions)
+* [Displaying the IAR Linker summary](Displaying-the-IAR-Linker-summary)
+
 
 ### Technical Advisories
 * [Technical Advisories and Highlights](Technical-Advisories-and-Highlights)
