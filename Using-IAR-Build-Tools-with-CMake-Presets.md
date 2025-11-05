@@ -1,7 +1,7 @@
 This article brings a configuration approach that enables developers to integrate the IAR C/C++ Compiler toolchain with CMake's preset system.
 
 ## Description
-`CMakePresets.json`, introduced in CMake 3.19, is an optional file that should be located at the top-level of your project and allows for reproducible and shareable build configurations without relying on environment variables or command-line arguments. This integration is particularly useful for cross-compilation to architectures like ARM Cortex-M, RISC-V, RL78, and RX, leveraging IAR's high-performance compilers while maintaining CMake's flexibility.
+`CMakePresets.json`, introduced in CMake 3.19, is an optional file that should be located at the top-level of your project and allows for reproducible and shareable build configurations without relying on environment variables or command-line arguments. This integration is particularly useful for cross-compilation to architectures like ARM Cortex-M, RISC-V, Renesas RL78, and Renesas RX, leveraging IAR's high-performance compilers while maintaining CMake's flexibility.
 
 CMake Presets contain information how to configure, build and test a project. Below you can see an outline of how it looks like:
 ```json
