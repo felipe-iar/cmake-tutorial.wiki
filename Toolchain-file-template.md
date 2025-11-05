@@ -1,7 +1,7 @@
 This article explains how to use CMake Toolchain Files with the IAR tools.
 
 ## Description
-`<toolchain-file>.cmake` is an optional file that allows setting up CMake for cross-compiling scenarios. It will tell CMake which compilers to invoke. Its main purpose is to isolate these settings from the project, making it easy to switch between toolchains.
+`<toolchain-file>.cmake` is an optional file that allows setting up CMake for cross-compiling scenarios. It will tell CMake which compilers to invoke. Its main purpose is to isolate these settings from the project, making it easy to switch between toolchains. The [tutorial](https://github.com/iarsystems/cmake-tutorial) itself brings some ready made [toolchain files](https://github.com/iarsystems/cmake-tutorial/tree/master/tutorial).
 
 ## Template
 Before entering CMake, make sure your compiler is working properly as in the example below (for arm):
