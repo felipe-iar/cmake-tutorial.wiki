@@ -34,6 +34,7 @@
 * [Reproducible builds for CMake projects migrated from the IDE](Reproducible-builds-for-CMake-projects-migrated-from-the-IDE)
 
 ### Toolchain file
+* [Toolchain File Template](Toolchain-file-template)
 * [Displaying the IAR Linker summary](Displaying-the-IAR-Linker-summary)
 * [Working with multiple toolchain versions](Working-with-multiple-toolchain-versions)
 
