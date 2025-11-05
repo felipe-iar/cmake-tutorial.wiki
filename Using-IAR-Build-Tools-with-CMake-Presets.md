@@ -142,7 +142,7 @@ The template below comes pre-configured to work with cxarm-9.70.1 on Linux or Wi
 ```
 This template adds two custom build configuration for "High-Speed" and "Max Speed" which are of great use with the IAR C/C++ Compiler.
 
-As an alternative to specifying the `CC`, `CXX`, and `ASM` environment variables within an `"environment": { ... }` block under `"configurePresets"`, you can instead use a `"toolchainFile": "/path/to/iar-toolchain.cmake"` entry. In the toolchain file, you can directly set variables for `CMAKE_<lang>_COMPILER` (e.g., `CMAKE_C_COMPILER`, `CMAKE_CXX_COMPILER`).
+As an alternative to specifying the `CC`, `CXX`, and `ASM` environment variables within an `"environment": { ... }` block under `"configurePresets"`, you can instead use a `"toolchainFile": "${sourceDir}/path/to/iar-toolchain.cmake"` entry. In the toolchain file, you can directly set variables for `CMAKE_<lang>_COMPILER` (e.g., `CMAKE_C_COMPILER`, `CMAKE_CXX_COMPILER`).
 
 In addition, the `CMakePresets.json` file is also consumed by the CMake Tools VS Code Extension and integrates well with the lightweight IDE. A complete example can be seen in [modern-workflow](https://github.com/iarsystems/modern-workflow).
 
