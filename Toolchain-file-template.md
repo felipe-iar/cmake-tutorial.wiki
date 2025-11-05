@@ -1,4 +1,4 @@
-This article brings a configuration approach that enables developers to integrate the IAR C/C++ Compiler toolchain with CMake's preset system.
+This article explains how to use CMake Toolchain Files with the IAR tools.
 
 ## Description
 `<toolchain-file>.cmake` is an optional file that allows setting up CMake for cross-compiling scenarios.
