@@ -14,7 +14,7 @@ The template below comes pre-configured to work with `cxarm-9.70.1` on Linux or 
 ```cmake
 # Toolchain file for the IAR C/C++ Compiler for Arm
 # Filename: cxarm.cmake
-if (LINUX)
+if (UNIX)
     set(CMAKE_C_COMPILER   "/opt/iar/cxarm/arm/bin/iccarm")
     set(CMAKE_CXX_COMPILER "/opt/iar/cxarm/arm/bin/iccarm")
     set(CMAKE_ASM_COMPILER "/opt/iar/cxarm/arm/bin/iasmarm")
@@ -30,7 +30,7 @@ The template below comes pre-configured to work with `bxarm-9.70.1` on Linux or 
 ```cmake
 # Toolchain file for the IAR C/C++ Compiler for Arm
 # Filename: bxarm.cmake
-if (LINUX)
+if (UNIX)
     set(CMAKE_C_COMPILER   "/opt/iarsystems/bxarm/arm/bin/iccarm")
     set(CMAKE_CXX_COMPILER "/opt/iarsystems/bxarm/arm/bin/iccarm")
     set(CMAKE_ASM_COMPILER "/opt/iarsystems/bxarm/arm/bin/iasmarm")
