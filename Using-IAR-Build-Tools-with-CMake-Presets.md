@@ -1,7 +1,7 @@
 This article brings a configuration approach that enables developers to integrate the IAR C/C++ Compiler toolchain with CMake's preset system.
 
 ## Description
-`CMakePresets.json`, introduced in CMake 3.19, is an optional file that should be located at the top-level of your project and allows for reproducible and shareable build configurations without relying on environment variables or command-line arguments. This integration is particularly useful for cross-compilation to architectures like ARM Cortex-M, RISC-V, Renesas RL78, and Renesas RX, leveraging IAR's high-performance compilers while maintaining CMake's flexibility.
+`CMakePresets.json`, introduced in CMake 3.19, is an optional file that should be located at the top-level of your project and allows for reproducible and shareable build configurations without relying on environment variables or command-line arguments. This integration is particularly useful for cross-compilation to architectures like Arm, RISC-V, Renesas RL78, and Renesas RX, leveraging IAR's high-performance compilers while maintaining CMake's flexibility.
 
 CMake Presets contain information how to configure, build and test a project. Below you can see an outline of how it looks like:
 ```json
@@ -140,7 +140,7 @@ The template below comes pre-configured to work with cxarm-9.70.1 on Linux or Wi
     ]
 }
 ```
-This template adds two custom build configuration for "High-Speed" and "Max Speed" which are of great use with the IAR C/C++ Compiler.
+This template adds two custom build configuration for "High Speed" and "Max Speed" which are of great use with the IAR C/C++ Compiler.
 
 As an alternative to specifying the `CC`, `CXX`, and `ASM` environment variables within an `"environment": { ... }` block under `"configurePresets"`, you can instead use a `"toolchainFile": "${sourceDir}/path/to/iar-toolchain.cmake"` entry. In the toolchain file, you can directly set variables for `CMAKE_<lang>_COMPILER` (e.g., `CMAKE_C_COMPILER`, `CMAKE_CXX_COMPILER`).
 
