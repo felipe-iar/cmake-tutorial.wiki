@@ -5,8 +5,8 @@ This article expands the [Run](https://github.com/iarsystems/cmake-tutorial#run)
 
 ## Applies to
 The filenames used in this article apply to the following products and versions
-- IAR Build Tools for Arm V9.70.1
-- IAR Embedded Workbench for Arm V9.70.1
+- IAR Build Tools for Arm V9.70.2
+- IAR Embedded Workbench for Arm V9.70.2
 
 >[!NOTE]
 >This guide should be applicable to other product versions with minor or no modifications required.
@@ -19,10 +19,11 @@ The non-interactive C-SPY Command Line interface (`CSpyBat`) offers drivers and 
 | Simulator driver   | `libarmsim2.so`                    | `armsim2.dll`                          |
 | I-jet driver       | `libarmjet.so`                     | `armjet.dll`                           |
 | J-Link driver      | `libarmjlink.so`                   | `armjlink.dll`                         |
-| Support plugin     | `libarmLibsupportUniversal.so`     | `armLibsupportUniversal.dll`           |
+| ST-Link driver     | `libarmstlink.so`                  | `armstlink.dll`                        |
+| **Support plugin** | `libarmLibsupportUniversal.so`     | `armLibsupportUniversal.dll`           |
 
 ## Examples
-The examples below use the default install location for IAR Embedded Workbench for Arm V9.70.1 (`C:/iar/ewarm-9.70.1`). 
+The examples below use the default install location for IAR Embedded Workbench for Arm V9.70.2 (`C:/iar/ewarm-9.70.2`). 
 
 The output ELF file is referred by [`$<TARGET_FILE:tgt>`](https://cmake.org/cmake/help/latest/manual/cmake-generator-expressions.7.html#genex:TARGET_FILE) where `tgt` will be `tutorial` for following examples.
 
@@ -30,7 +31,7 @@ The output ELF file is referred by [`$<TARGET_FILE:tgt>`](https://cmake.org/cmak
 >When using real hardware, the executable must be linked with an appropriate memory layout (`--config <path-to>/<ilink-configuration-file>`). For example, when using the STM32F407VG device with the tutorial project, rebuild the project using its stock linker configuration:
 >```cmake
 >target_link_options(tutorial PRIVATE
->  --config C:/iar/ewarm-9.70.1/arm/config/linker/ST/stm32f407xG.icf
+>  --config C:/iar/ewarm-9.70.2/arm/config/linker/ST/stm32f407xG.icf
 >  --cpu=cortex-m4
 >  --semihosting
 >)
@@ -40,11 +41,11 @@ The output ELF file is referred by [`$<TARGET_FILE:tgt>`](https://cmake.org/cmak
 For adding a test for the Tutorial example with parameters adjusted for simulating a generic Arm Cortex-M4 target environment you can use:
 ```cmake
 add_test(NAME tutorialTest
-         COMMAND C:/iar/ewarm-9.70.1/common/bin/CSpyBat
+         COMMAND C:/iar/ewarm-9.70.2/common/bin/CSpyBat
          # C-SPY drivers for the Arm simulator via command line interface
-         C:/iar/ewarm-9.70.1/arm/bin/armproc.dll
-         C:/iar/ewarm-9.70.1/arm/bin/armsim2.dll
-         --plugin=C:/iar/ewarm-9.70.1/arm/bin/armLibsupportUniversal.dll
+         C:/iar/ewarm-9.70.2/arm/bin/armproc.dll
+         C:/iar/ewarm-9.70.2/arm/bin/armsim2.dll
+         --plugin=C:/iar/ewarm-9.70.2/arm/bin/armLibsupportUniversal.dll
          # The target executable (built with debug information)
          --debug_file=$<TARGET_FILE:tutorial>
          # C-SPY driver options
@@ -60,13 +61,13 @@ add_test(NAME tutorialTest
 Adding a test that will be performed directly on hardware requires additional parameters for driving the used probe correctly. The example below uses the IAR [I-jet](https://iar.com/ijet) probe for attaching to a [STM32F407VG](https://www.st.com/en/microcontrollers-microprocessors/stm32f407vg.html) target:
 ```cmake
 add_test(NAME tutorialTest
-         COMMAND C:/iar/ewarm-9.70.1/common/bin/CSpyBat
+         COMMAND C:/iar/ewarm-9.70.2/common/bin/CSpyBat
          # C-SPY drivers for the Arm target via command line interface
-         C:/iar/ewarm-9.70.1/arm/bin/armproc.dll
-         C:/iar/ewarm-9.70.1/arm/bin/armjet.dll
-         --plugin=C:/iar/ewarm-9.70.1/arm/bin/armLibsupportUniversal.dll
+         C:/iar/ewarm-9.70.2/arm/bin/armproc.dll
+         C:/iar/ewarm-9.70.2/arm/bin/armjet.dll
+         --plugin=C:/iar/ewarm-9.70.2/arm/bin/armLibsupportUniversal.dll
          # I-jet flash loader
-         --flash_loader=C:/iar/ewarm-9.70.1/arm/config/flashloader/ST/FlashSTM32F4xxx.board
+         --flash_loader=C:/iar/ewarm-9.70.2/arm/config/flashloader/ST/FlashSTM32F4xxx.board
          # The target executable (built with debug information)
          --debug_file=$<TARGET_FILE:tutorial>
          # Limit the maximum execution time (milliseconds)
@@ -82,7 +83,7 @@ add_test(NAME tutorialTest
            # Target device
            --device=STM32F407VG
            # Device Description File
-           -p C:/iar/ewarm-9.70.1/arm/config/debugger/ST/STM32F407VG.ddf
+           -p C:/iar/ewarm-9.70.2/arm/config/debugger/ST/STM32F407VG.ddf
            # I-jet: Power the target (up to 420 mA)
            --jet_power_from_probe=switch_off
            # I-jet: driver interface
@@ -95,11 +96,11 @@ Adding a test that will be performed directly on hardware requires additional pa
 
 ```cmake
 add_test(NAME tutorialTest
-         COMMAND C:/iar/ewarm-9.70.1/common/bin/CSpyBat
+         COMMAND C:/iar/ewarm-9.70.2/common/bin/CSpyBat
          # C-SPY drivers for the Arm target via command line interface
-         C:/iar/ewarm-9.70.1/arm/bin/armproc.dll
-         C:/iar/ewarm-9.70.1/arm/bin/armjlink.dll
-         --plugin=C:/iar/ewarm-9.70.1/arm/bin/armLibsupportUniversal.dll
+         C:/iar/ewarm-9.70.2/arm/bin/armproc.dll
+         C:/iar/ewarm-9.70.2/arm/bin/armjlink.dll
+         --plugin=C:/iar/ewarm-9.70.2/arm/bin/armLibsupportUniversal.dll
          # The target executable (built with debug information)
          --debug_file=$<TARGET_FILE:tutorial>
          # Limit the maximum execution time (milliseconds)
@@ -115,7 +116,7 @@ add_test(NAME tutorialTest
            # Target device
            --device=STM32F407VG
            # Device Description File
-           -p C:/iar/ewarm-9.70.1/arm/config/debugger/ST/STM32F407VG.ddf
+           -p C:/iar/ewarm-9.70.2/arm/config/debugger/ST/STM32F407VG.ddf
            # J-Link: communication port
            --drv_communication=USB0
            # J-Link: driver interface
@@ -126,14 +127,14 @@ add_test(NAME tutorialTest
 
 ## Known issues
 ### Path names containing blank spaces
-Install locations containing blank spaces require escaping them with a backslash before each blank space as in the example below, for a custom install location (`"C:/IAR Systems/EW/ARM/9.70.1"`):
+Install locations containing blank spaces require escaping them with a backslash before each blank space as in the example below, for a custom install location (`"C:/IAR Systems/EW/ARM/9.70.2"`):
 ```cmake
 add_test(NAME tutorialTest
-         COMMAND C:/IAR\ Systems/EW/ARM/9.70.1/common/bin/CSpyBat
+         COMMAND C:/IAR\ Systems/EW/ARM/9.70.2/common/bin/CSpyBat
          # C-SPY drivers for the Arm simulator via command line interface
-         C:/IAR\ Systems/EW/ARM/9.70.1/arm/bin/armproc.dll
-         C:/IAR\ Systems/EW/ARM/9.70.1/arm/bin/armsim2.dll
-         --plugin=C:/IAR\ Systems/EW/ARM/9.70.1/arm/bin/armLibsupportUniversal.dll
+         C:/IAR\ Systems/EW/ARM/9.70.2/arm/bin/armproc.dll
+         C:/IAR\ Systems/EW/ARM/9.70.2/arm/bin/armsim2.dll
+         --plugin=C:/IAR\ Systems/EW/ARM/9.70.2/arm/bin/armLibsupportUniversal.dll
          # The target executable (built with debug information)
          --debug_file=$<TARGET_FILE:tutorial>
          # C-SPY driver options
