@@ -120,7 +120,9 @@ Run these commands in a terminal (adjust IAR path):
 mkdir %APPDATA%/Code/IAR
 "C:/iar/ewarm-9.70.1/arm/bin/iccarm.exe" . --predef_macros=n %APPDATA%/Code/IAR/iccarm_predef.h
 ```
-For C++ Projects, add `--c++`.
+For C++ Projects...
+- using DLIB: add `--c++` to the previous command line.
+- using libc++: add `--c++ --libc++` to the previous command line.
 
 ### Create Keywords Header
 Create `%APPDATA%/Code/IAR/iccarm_keywords.h` with:
@@ -182,11 +184,13 @@ Add `%APPDATA%/Code/User/settings.json` (or use VS Code's Settings editor):
     // Intellisense settings
     "C_Cpp.default.compilerPath": "",
     "C_Cpp.default.cStandard": "c17",
-    "C_Cpp.default.cppStandard": "c++17",
+    "C_Cpp.default.cppStandard": "c++17", // use c++20 for libc++
     "C_Cpp.default.intelliSenseMode": "clang-arm",
     "C_Cpp.default.configurationProvider": "ms-vscode.cmake-tools",
     "C_Cpp.default.mergeConfigurations": true,
     "C_Cpp.default.systemIncludePath": [
+        //"C:/iar/ewarm-9.70.1/arm/inc/libcpp", // for C++ with libc++
+        //"C:/iar/ewarm-9.70.1/arm/inc/cpp",    // for C++ with DLIB
         "C:/iar/ewarm-9.70.1/arm/inc/c",
         "C:/iar/ewarm-9.70.1/arm/inc/c/aarch32"
     ],
