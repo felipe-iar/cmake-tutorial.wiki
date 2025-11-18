@@ -132,6 +132,11 @@ Run these commands in a terminal (adjust the IAR tools path):
 ##### ~/.config/Code/IAR/iccarm_predef.h
 mkdir -p ~/.config/Code/IAR
 /opt/iarsystems/bxarm/arm/bin/iccarm . --predef_macros=n ~/.config/Code/IAR/iccarm_predef.h
+##### C++ with DLIB
+/opt/iarsystems/bxarm/arm/bin/iccarm . --c++ --predef_macros=n ~/.config/Code/IAR/iccarm_predef.h
+##### C++ with libc++
+/opt/iarsystems/bxarm/arm/bin/iccarm . --c++ --libc++ --predef_macros=n ~/.config/Code/IAR/iccarm_predef.h
+
 
 ##### ~/.config/Code/IAR/iccarm_keywords.h:
 cat << EOF > ~/.config/Code/IAR/iccarm_keywords.h
@@ -193,11 +198,13 @@ The following JSON file configures Microsoft Intellisense to work with the IAR C
     // Intellisense settings
     "C_Cpp.default.compilerPath": "/opt/iarsystems/bxarm/arm/bin/iccarm",
     "C_Cpp.default.cStandard": "c17",
-    "C_Cpp.default.cppStandard": "c++17",
+    "C_Cpp.default.cppStandard": "c++17",          // use c++20 with libc++
     "C_Cpp.default.intelliSenseMode": "clang-arm",
     "C_Cpp.default.configurationProvider": "ms-vscode.cmake-tools",
     "C_Cpp.default.mergeConfigurations": true,
     "C_Cpp.default.includePath": [
+        // "/opt/iarsystems/bxarm/arm/inc/libcpp", // for C++ with libc++
+        // "/opt/iarsystems/bxarm/arm/inc/cpp",    // for C++ with DLIB
         "/opt/iarsystems/bxarm/arm/inc/c",
         "/opt/iarsystems/bxarm/arm/inc/c/aarch32"
     ],
