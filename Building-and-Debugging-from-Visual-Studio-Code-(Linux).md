@@ -133,9 +133,9 @@ Run these commands in a terminal (adjust the IAR tools path):
 mkdir -p ~/.config/Code/IAR
 /opt/iarsystems/bxarm/arm/bin/iccarm . --predef_macros=n ~/.config/Code/IAR/iccarm_predef.h
 ##### C++ with DLIB
-/opt/iarsystems/bxarm/arm/bin/iccarm . --c++ --predef_macros=n ~/.config/Code/IAR/iccarm_predef.h
+# /opt/iarsystems/bxarm/arm/bin/iccarm . --c++ --predef_macros=n ~/.config/Code/IAR/iccarm_predef.h
 ##### C++ with libc++
-/opt/iarsystems/bxarm/arm/bin/iccarm . --c++ --libc++ --predef_macros=n ~/.config/Code/IAR/iccarm_predef.h
+# /opt/iarsystems/bxarm/arm/bin/iccarm . --c++ --libc++ --predef_macros=n ~/.config/Code/IAR/iccarm_predef.h
 
 
 ##### ~/.config/Code/IAR/iccarm_keywords.h:
