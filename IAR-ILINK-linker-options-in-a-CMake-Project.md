@@ -40,7 +40,7 @@ Below you will find details about ILINK's options available for specific archite
 ### Semihosting
 The semihosting interface is available for both Arm and RISC-V targets.
 
-- `--semihosting[=iarbreakpoint]` links the target with[semihosting](https://developer.arm.com/documentation/dui0203/j/semihosting/about-semihosting/what-is-semihosting-) debugging interface. Example:
+- `--semihosting[=iarbreakpoint]` links the target with [semihosting](https://developer.arm.com/documentation/dui0203/j/semihosting/about-semihosting/what-is-semihosting-) debugging interface. Example:
 ```cmake
 target_link_options(tgt PRIVATE 
   --semihosting
