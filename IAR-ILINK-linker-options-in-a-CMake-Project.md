@@ -9,7 +9,7 @@ target_link_options(tgt PRIVATE
   # other linker options... )
 ```
 
-- `--map <file>|<dir>` produces a linker map file in the chosen location. Example:
+- `--map <file|dir>` produces a linker map file in the chosen location. Example:
 ```cmake
 target_link_options(tgt PRIVATE
   --map . # will generate a map file inside ${CMAKE_CURRENT_BUILD_DIR}
