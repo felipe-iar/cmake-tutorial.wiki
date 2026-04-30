@@ -37,10 +37,11 @@ There are two functions in the __`secure`__ executable, callable from the __`non
 ## Tasks
 * Perform the following task in `CMakeLists.txt` (click to show/hide answers):
 
-<details><summary><b>TODO 1: Add <code>secure</code> as a dependency for <code>non-secure</code></summary>
+<details><summary><b>TODO 1: Add <code>secure-import-lib</code> as a dependency for <code>non-secure</code></summary>
 
 ```cmake
-add_dependencies(non-secure secure)
+add_custom_target(secure-import-lib DEPENDS $<TARGET_FILE_DIR:secure>/secure_import_lib.o)
+add_dependencies(non-secure secure-import-lib)
 ```
 
 </details>
@@ -107,7 +108,7 @@ target_link_options(non-secure PRIVATE
   --cpu=$<TARGET_PROPERTY:secure,CPU>
   --config ${CMAKE_CURRENT_SOURCE_DIR}/v2m-mps2_ns.icf
   --semihosting
-  $<TARGET_FILE_DIR:secure>/hello_s_import_lib.o
+  $<TARGET_FILE_DIR:secure>/secure_import_lib.o
   --no_entry
 )
 ```
