@@ -67,7 +67,7 @@ target_link_options(secure PRIVATE
   --semihosting
   --cpu=$<TARGET_PROPERTY:CPU>
   --config ${CMAKE_CURRENT_SOURCE_DIR}/v2m-mps2_s.icf
-  --import_cmse_lib_out ${CMAKE_BINARY_DIR}/hello_s_import_lib.o
+  --import_cmse_lib_out $<TARGET_FILE_DIR:secure>
 )  
 ```
 
@@ -94,7 +94,7 @@ target_link_options(non-secure PRIVATE
   --cpu=$<TARGET_PROPERTY:secure,CPU>
   --config ${CMAKE_CURRENT_SOURCE_DIR}/v2m-mps2_ns.icf
   --semihosting
-   ${CMAKE_BINARY_DIR}/hello_s_import_lib.o
+  $<TARGET_FILE_DIR:secure>/secure_import_lib.o
 )
 ```
 
@@ -107,7 +107,7 @@ target_link_options(non-secure PRIVATE
   --cpu=$<TARGET_PROPERTY:secure,CPU>
   --config ${CMAKE_CURRENT_SOURCE_DIR}/v2m-mps2_ns.icf
   --semihosting
-  ${CMAKE_BINARY_DIR}/hello_s_import_lib.o
+  $<TARGET_FILE_DIR:secure>/hello_s_import_lib.o
   --no_entry
 )
 ```
