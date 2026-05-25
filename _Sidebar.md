@@ -25,7 +25,7 @@
 * [Using IAR Build Tools with CMake Presets](Using-IAR-Build-Tools-with-CMake-Presets)
 
 ### CTest
-* [CTest with IAR Embedded Workbench for Arm](CTest-with-IAR-Embedded-Workbench-for-Arm)
+* [CTest with IAR C‐SPY Debugger for Arm](CTest-with-IAR-C‐SPY-Debugger-for-Arm)
 
 ### IDE
 * [Building and Debugging from the Embedded Workbench IDE](Building-and-Debugging-from-the-Embedded-Workbench)
