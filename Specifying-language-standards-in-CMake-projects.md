@@ -7,14 +7,14 @@ This interactive example describes how to specify language standards in a CMake 
 * [`set_target_properties()`](https://cmake.org/cmake/help/latest/command/set_target_properties.html)
 
 ## Setting Language Standards in CMake
-In CMake, it is possible to select in which language standard each target will be produced. This can be performed globally or per-target. 
-* As for example, setting the project's C++ Standard to C++20, globally
+In CMake, it is possible to select in which language standard each target will be produced. This can be performed globally or per-target. As for example:
+* Specifying the project's C++ Standard to C++20, globally
 ```cmake
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED OFF)
 set(CMAKE_CXX_EXTENSIONS ON)
 ```
-* And specifying the same standard but for a single target
+* Specifying the same standard, but for a single target
 ```cmake
 set_target_properties(app-cpp20 PROPERTIES
   CXX_STANDARD 20
@@ -34,7 +34,7 @@ Availability, naturally, depends on the product version. As an example, let's ou
 | ------: | ----------: | ------------: | ----------------
 | 10.10.1 | C90/C17     | C++20         | DLIB/Libc++
 |  9.70.1 | C90/C17     | C++17         | DLIB/Libc++
-|  9.32.1 | C90/C11     | C++14         | DLIB
+|  8.32.1 | C90/C11     | C++14         | DLIB
 
 The C++ library choice should be made based on the runtime library features in use. Say you want to `#include <concepts>` in your C++20 source file:
 - It will work with `--c++ --libc++` in iccarm-10.10.1 or later because it brings `arm/inc/libcpp/concepts`.
