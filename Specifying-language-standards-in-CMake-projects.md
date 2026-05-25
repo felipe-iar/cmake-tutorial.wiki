@@ -26,7 +26,7 @@ set_target_properties(app-cpp20 PROPERTIES
 As a rule of thumb, each IAR Compiler conforms to IAR's latest language standard available at the time of their release. However, given the constrained nature of embedded systems development, there are exceptions:
 
 - In C, there is typically C90 (a.k.a. C89) as a backward compatibility option.
-- For C++, a dual runtime library stack might be offered as a user choice between IAR DLIB (up to C++14) or IAR Libc++ (for C++17 or later). This design choice provides flexibility between legacy code using DLIB and new applications being designed using the latest standard available.
+- For C++, a dual runtime library stack might be offered as a user choice between **IAR DLIB (up to C++14)** or **IAR Libc++ (for C++17 or later)**. This design choice provides flexibility between legacy code using DLIB and new applications being designed using the latest standard available.
 
 Availability, naturally, depends on the product version. As an example, let's outline it for Arm:
 
@@ -34,16 +34,22 @@ Availability, naturally, depends on the product version. As an example, let's ou
 | ------: | ----------: | ------------: | ----------------
 | 10.10.1 | C90/C17     | C++20         | DLIB/Libc++
 |  9.30.1 | C90/C17     | C++17         | DLIB/Libc++
-|  8.40.1 | C90/C17     | C++17         | DLIB
-|  8.32.1 | C90/C11     | C++14         | DLIB
+|  8.40.1 | C90/C17     | C++17         | DLIB only
+|  8.32.1 | C90/C11     | C++14         | DLIB only
 
 The C++ library choice should be made based on the runtime library features in use. Say you want to `#include <concepts>` in your C++20 source file:
 - It will work with `--c++ --libc++` in iccarm-10.10.1 or later because it brings `arm/inc/libcpp/concepts`.
 - It will not compile with `--c++ --dlib_config ...` since there is no concepts header implemented under `arm/inc/cpp/`.
 
+CMake will automatically add the `--c++` option for all C++ files in the project. 
+
+For strict conformance on C++20, CMake will automatically add the `--libc++` option.
+
+For C++17, the option `--libc++` needs to be manually added to `target_compile_options()` whenever available or required.
+
 
 ## Interactive Example
-A CMake project example for Arm is provided at [examples/standards](https://github.com/iarsystems/cmake-tutorial/tree/master/examples/standards):
+A CMake project example is provided at [examples/standards](https://github.com/iarsystems/cmake-tutorial/tree/master/examples/standards):
 
 | __Project files__
 | -
@@ -75,7 +81,7 @@ CMake Error in CMakeLists.txt:
 ```
 
 This means the compiler version used for building `app-cpp20` did not offer C++20 support. Looking forward, the two options from here would be to:
-- a) upgrade the compiler to version supporting C++20 or
+- a) upgrade the compiler to a version supporting C++20 or
 - b) use strict conformance only when making use of the language features provided by the compiler currently in use.
 
 </details>
