@@ -33,7 +33,8 @@ Availability, naturally, depends on the product version. As an example, let's ou
 | Version | C Standards | C++ Standards | C++ Runtime Libs
 | ------: | ----------: | ------------: | ----------------
 | 10.10.1 | C90/C17     | C++20         | DLIB/Libc++
-|  9.70.1 | C90/C17     | C++17         | DLIB/Libc++
+|  9.30.1 | C90/C17     | C++17         | DLIB/Libc++
+|  8.40.1 | C90/C17     | C++17         | DLIB
 |  8.32.1 | C90/C11     | C++14         | DLIB
 
 The C++ library choice should be made based on the runtime library features in use. Say you want to `#include <concepts>` in your C++20 source file:
