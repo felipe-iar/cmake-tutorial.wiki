@@ -7,6 +7,7 @@ The cmake-tutorial wiki covers additional topics not available in the [README](h
 * [freertos](Build-the-FreeRTOS-CMake-template-with-IAR) - Build the FreeRTOS CMake template with IAR
 * [libs](Creating-and-using-static-libraries) - Creating and using static libraries
 * [mix](Mixing-C-and-Assembly-source-code) - Mixing C and Assembly source code
+* [standards](Specifying-language-standards-in-CMake-projects) - Specifying language standards
 * [trustzone](Arm-TrustZone-project) - Arm TrustZone project
 * [version](Adding-a-Version-Number-from-a-Configured-Header-File) - Adding a version number from a configured header file
 
