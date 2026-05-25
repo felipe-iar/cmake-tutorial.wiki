@@ -48,9 +48,10 @@ A CMake project example for Arm is provided at [examples/standards](https://gith
 | __Project files__
 | -
 | `CMakeLists.txt`
+| `main.cpp`
 | `main.c`
 
-This interactive example project shows how you can select a language standard for its specific targets. It was created to demonstrate the behavior of enforcing strict language standard conformance in a CMake project when using the IAR Compilers.
+This interactive project example shows how you can select a language standard for its specific targets. It was created to demonstrate the behavior of enforcing strict language standard conformance in a CMake project when using the IAR Compilers.
 
 ## Tasks
 - Build the project with the IAR Compiler a first time.
@@ -73,7 +74,9 @@ CMake Error in CMakeLists.txt:
   CMake does not know the flags to enable it.
 ```
 
-This means the compiler version used for building `app-cpp20` did not offer C++20 support. Looking forward, the two options from here would be to a) upgrade the compiler to version which supports C++20 or b) use strict conformance with the features provided by the compiler currently in use.
+This means the compiler version used for building `app-cpp20` did not offer C++20 support. Looking forward, the two options from here would be to:
+- a) upgrade the compiler to version supporting C++20 or
+- b) use strict conformance only when making use of the language features provided by the compiler currently in use.
 
 </details>
 
