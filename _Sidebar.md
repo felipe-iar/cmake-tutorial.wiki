@@ -4,6 +4,7 @@
 * [freertos](Build-the-FreeRTOS-CMake-template-with-IAR)
 * [libs](Creating-and-using-static-libraries)
 * [mix](Mixing-C-and-Assembly-source-code)
+* [standards](Specifying-language-standards-in-CMake-projects)
 * [trustzone](Arm-TrustZone-project)
 * [version](Adding-a-Version-Number-from-a-Configured-Header-File)
 
