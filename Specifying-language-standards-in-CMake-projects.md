@@ -64,7 +64,7 @@ set_target_properties(app-cpp20 PROPERTIES
   CXX_EXTENSIONS ON)
 ```
 
-Using a legacy compiler with no C++20 capabilities after enforcing the standard will result in a CMake fatal error when configuring the project:
+Now rebuild the project. Using a legacy compiler with no C++20 capabilities after enforcing the standard will result in a CMake fatal error when configuring the project:
 ```
 CMake Error in CMakeLists.txt:
   Target "app-cpp20" requires the language dialect "CXX20" (with compiler
