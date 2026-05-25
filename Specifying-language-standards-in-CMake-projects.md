@@ -25,7 +25,7 @@ set_target_properties(app-cpp20 PROPERTIES
 ## The IAR Compilers and Language Standards
 As a rule of thumb, each IAR Compiler conforms to IAR's latest language standard available at the time of their release. However, given the constrained nature of embedded systems development, there are exceptions:
 
-- In C, there is always C90 (a.k.a. C89) as a backward compatibility option.
+- In C, there is typically C90 (a.k.a. C89) as a backward compatibility option.
 - For C++, a dual runtime library stack might be offered as a user choice between IAR DLIB (up to C++14) or IAR Libc++ (for C++17 or later). This design choice provides flexibility between legacy code using DLIB and new applications being designed using the latest standard available.
 
 Availability, naturally, depends on the product version. As an example, let's outline it for Arm:
