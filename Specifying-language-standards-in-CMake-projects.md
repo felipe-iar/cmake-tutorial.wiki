@@ -82,7 +82,7 @@ CMake Error in CMakeLists.txt:
 
 This means the compiler version used for building `app-cpp20` did not offer C++20 support. Looking forward, the two options from here would be to:
 - a) upgrade the compiler to a version supporting C++20 or
-- b) use strict conformance only when making use of the language features provided by the compiler currently in use.
+- b) use strict conformance **only when** making use of the language features provided by the compiler currently in use.
 
 </details>
 
