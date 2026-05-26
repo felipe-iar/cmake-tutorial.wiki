@@ -43,7 +43,7 @@ The C++ library choice should be made based on the runtime library features in u
 
 CMake will automatically add the `--c++` option for all C++ files in the project. 
 
-For strict conformance on C++20, CMake will automatically add the `--libc++` option.
+For strict conformance on C++20, CMake v4.4.0 or later will automatically add the `--libc++` option.
 
 For C++17, the option `--libc++` needs to be manually added to `target_compile_options()` whenever available or required.
 
@@ -86,4 +86,19 @@ This means the compiler version used for building `app-cpp20` did not offer C++2
 
 </details>
 
+<details><summary><b>TODO 2: Enable strict conformance for the app-c90 application </code></b></summary>
+
+```cmake
+set_target_properties(app-c90 PROPERTIES
+  C_STANDARD 90
+  C_STANDARD_REQUIRED ON
+  C_EXTENSIONS ON)
+```
+
+Now rebuild the project with `--verbose`. Whenever required by the compiler, CMake will automatically add the `--c89` option:
+```
+[3/16] [...]/arm/bin/iccarm  --silent [...]/main.c --c89 -e --dependencies=ns [...] -o [...]/main.o
+```
+
+</details>
 
