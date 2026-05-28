@@ -72,7 +72,7 @@ The project template brings selectable build configuration presets for all the c
 
 
 ## Importing an existing CMakeLists.txt
-* Clone or download the [cmake-tutorial](https://github.com/iarsystems/cmake-tutorial/archive/refs/heads/master.zip).
+* Clone or download the [cmake-tutorial](https://github.com/iarsystems/cmake-tutorial). [[.zip](https://github.com/iarsystems/cmake-tutorial/archive/refs/heads/master.zip)].
 * If you downloaded the zip archive, extract it.
 * In the IDE main menu, choose __Project__ → __Add or Create__ → __Create New Project...__.
 
