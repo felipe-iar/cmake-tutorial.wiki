@@ -50,7 +50,7 @@ The __C-STAT Messages__ window will show up with a list of detected violations t
 
 ![image](https://github.com/user-attachments/assets/011377dc-7d03-4679-897e-f5280d080210)
 
-The IDE Options offers the possibility of using the Language Server Protocol (LSP) for C-STAT. It can be enabled via __Tools__ -> __Options__ → __Project__ → __Language Servers__:
+The IDE Options offers the possibility of using the Language Server Protocol (LSP) for C-STAT. It can be enabled via __Tools__ → __Options__ → __Project__ → __Language Servers__:
 
 ![image](https://github.com/user-attachments/assets/8ca62565-6858-4bad-a970-4f0673458300)
 
@@ -71,7 +71,7 @@ The project template brings selectable build configuration presets for all the c
 ![image](https://github.com/user-attachments/assets/85ae3365-cf57-4f3d-9e36-625313cf362e)
 
 
-## Importing an existing CMakelists.txt
+## Importing an existing CMakeLists.txt
 * Clone or download the [cmake-tutorial](https://github.com/iarsystems/cmake-tutorial/archive/refs/heads/master.zip).
 * If you downloaded the zip archive, extract it.
 * In the IDE main menu, choose __Project__ → __Add or Create__ → __Create New Project...__.
