@@ -2,6 +2,8 @@ Experimental CMake support was introduced in the IDE v9.3.2, shipped with IAR Em
 
 At the time of this writing IDE v9.5.3, shipped with IAR Embedded Workbench for Arm 10.10.1, offers the best GUI-based experience for development, with full support for building and debugging CMake projects, hence this will be the version used in this article.
 
+This article expands the [IAR CMake tutorial](https://github.com/iarsystems/cmake-tutorial).
+
 
 ## Helpful Resources
 * [Cross Compiling](https://cmake.org/cmake/help/latest/manual/cmake-toolchains.7.html#cross-compiling)
