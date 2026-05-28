@@ -42,7 +42,7 @@ This is one of the most appealing aspects of using CMake for modular projects th
 
 Note that "C-STAT specific checks" comes pre-selected. Those checks are unique to C-STAT and tailored to Embedded. It is what IAR believes to be the bare-minimal ruleset to consider when engaging in Embedded Software Development. 
 
-* Enable "Checks based on the MISRAC:2012/2023".
+* Enable "Checks based on the MISRA C:2012/2023".
 * Click `OK` to close the Options window.
 * Right-click on the project name and choose __C-STAT Static Analysis__ → __Analyze project__.
 
