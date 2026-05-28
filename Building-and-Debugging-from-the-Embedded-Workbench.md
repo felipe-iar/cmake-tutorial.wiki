@@ -54,7 +54,7 @@ The IDE Options offers the possibility of using the Language Server Protocol (LS
 
 ![image](https://github.com/user-attachments/assets/8ca62565-6858-4bad-a970-4f0673458300)
 
-When enabled, the feature will provide dynamic feedback, as you type your code, directly in the code editor, delivering higher efficiency with its continuous feedback.
+Once enabled, this feature delivers dynamic feedback as you type, offering continuous assistance directly within the editor to improve efficiency.
 
 
 ## Debugging a project
