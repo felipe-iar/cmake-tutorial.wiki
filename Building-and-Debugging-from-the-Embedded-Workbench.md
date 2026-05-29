@@ -92,7 +92,7 @@ The project template brings selectable build configuration presets for all the c
 
 * Save the workspace (__File__ → __Save all__).
  
-Now you will see that the tutorial project was added to the current workspace, became active, and its executable target is pre-selected as the Debug target.
+Now you will see that the tutorial project was added to the current workspace, became active, and its executable target is pre-selected as `[Debug Target]`.
 
 ![image](https://github.com/user-attachments/assets/d86300c7-5ca6-435d-9e42-dcce96c360c9)
 
