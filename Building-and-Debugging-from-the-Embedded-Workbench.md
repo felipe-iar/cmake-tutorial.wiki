@@ -52,7 +52,7 @@ The __C-STAT Messages__ window will show up with a list of detected violations t
 
 ![image](https://github.com/user-attachments/assets/011377dc-7d03-4679-897e-f5280d080210)
 
-The IDE Options offers the possibility of using the Language Server Protocol (LSP) for C-STAT. It can be enabled via __Tools__ → __Options__ → __Project__ → __Language Servers__:
+The IDE offers an optional Language Server Protocol (LSP) for C-STAT. It can be enabled via __Tools__ → __Options__ → __Project__ → __Language Servers__:
 
 ![image](https://github.com/user-attachments/assets/8ca62565-6858-4bad-a970-4f0673458300)
 
@@ -110,6 +110,6 @@ For controlling the CMake environment from the project's scope, access __Project
 
 ![image](https://github.com/user-attachments/assets/03734001-5c07-49da-a5df-50c025df6333)
 
-This page allows overriding the `CC`, `CXX` and `ASM` environment variables, for cross-compiling with the IAR C/C++ Compiler and the IAR Assembler using CMake.
+This page allows overriding the `CC`, `CXX` and `ASM` environment variables, for cross-compiling with the IAR C/C++ Compiler and the IAR Assembler using CMake. This is useful in scenarios where a new IDE feature is desired when working with legacy compiler version.
 
 Associated tools, such as Linker and Librarian, are automatically detected by CMake.
