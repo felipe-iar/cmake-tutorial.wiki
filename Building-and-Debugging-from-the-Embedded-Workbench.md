@@ -1,6 +1,6 @@
-Experimental CMake support was introduced in the IDE v9.3.2, shipped with IAR Embedded Workbench for Arm 9.50.1.
+Experimental CMake support was introduced in the IDE v9.3.2, shipped with IAR Embedded Workbench for Arm v9.50.1.
 
-At the time of this writing IDE v9.5.3, shipped with IAR Embedded Workbench for Arm 10.10.1, offers the best GUI-based experience for development, with full support for building and debugging CMake projects, hence this will be the version used in this article.
+At the time of this writing IDE v9.5.3, shipped with IAR Embedded Workbench for Arm v10.10.1, offers the best GUI-based experience for development, with full support for building and debugging CMake projects, hence this will be the version used in this article.
 
 This article expands the [IAR CMake tutorial](https://github.com/iarsystems/cmake-tutorial).
 
