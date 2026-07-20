@@ -35,7 +35,7 @@ add_custom_command(TARGET myTarget
   POST_BUILD COMMAND ${CMAKE_IAR_ELFTOOL} 
     --verbose
     --fill="0xFF\;0x0800'0000-0x0800'FFFF"
-    --checksum="__checksum:4,crc32:Li,0xFFFFFFFF\;0x08000000-0x0800FFFF"
+    --checksum="__checksum:4,crc32:Li,0xFFFFFFFF\;0x0800'0000-0x0800'FFFF"
     $<TARGET_FILE:myTarget>
     $<TARGET_FILE:myTarget>
 )
