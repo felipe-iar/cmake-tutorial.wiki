@@ -5,6 +5,7 @@ The following table describes CMake internal variables that are specific to IAR 
 
 | [`cmake_minimum_required()`](https://cmake.org/cmake/help/latest/command/cmake_minimum_required.html) | Tool | CMake internal variable
 | - | - | -
+| 3.28 | IAR Archive Tool                   | `CMAKE_AR`
 | 3.31 | IAR ELF Dumper                     | `CMAKE_IAR_ELFDUMP`
 | 3.31 | IAR ELF Tool                       | `CMAKE_IAR_ELFTOOL`
 | 3.31 | IAR ELF Exe to Object Tool         | `CMAKE_IAR_EXE2OBJ`
