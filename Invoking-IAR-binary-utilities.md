@@ -17,13 +17,29 @@ The following table describes CMake internal variables that are specific to IAR 
 >[!IMPORTANT]
 >Please note that these references expect their respective tools to be available in the installed toolchain.
 
-## Example
+## Examples
 In the example below, the IAR ELF Tool is used at the post-build stage for converting the executable output from `myTarget` to its binary form, in the Intel Extended format (`*.hex`):
 ```cmake
-add_custom_command(TARGET myTarget
-  POST_BUILD 
-  COMMAND ${CMAKE_IAR_ELFTOOL} --silent --ihex $<TARGET_FILE:myTarget> myTarget.hex)
+add_custom_command(TARGET myTarget 
+  POST_BUILD COMMAND ${CMAKE_IAR_ELFTOOL} 
+    --silent 
+    --ihex 
+    $<TARGET_FILE:myTarget> 
+    $<TARGET_FILE_DIR:myTarget>/myTarget.hex
+)
 ```
 
+In the example below, the IAR ELF Tool is used at the post-build stage for checksumming an application within an explicit range. Please note that the `--fill` and `--checksum` options require semicolon within its parameters which clash with certain shell rules. A portable solution is to pass those parameters as quoted strings while escaping the semicolon:
+```cmake
+add_custom_command(TARGET myTarget 
+  POST_BUILD COMMAND ${CMAKE_IAR_ELFTOOL} 
+    --verbose
+    --fill="0xFF\;0x0800'0000-0x0800'FFFF"
+    --checksum="__checksum:4,crc32:Li,0xFFFFFFFF\;0x08000000-0x0800FFFF"
+    $<TARGET_FILE:myTarget>
+    $<TARGET_FILE:myTarget>
+)
+```
+---
 ## Related resources
 * [Use the IAR ELF Tool to convert executable targets to their binary formats](https://github.com/iarsystems/cmake-tutorial/wiki/Use-the-IAR-ELF-Tool-to-convert-executable-targets-to-their-binary-formats)
