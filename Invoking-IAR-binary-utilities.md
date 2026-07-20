@@ -19,6 +19,8 @@ The following table describes CMake internal variables that are specific to IAR 
 >Please note that these references expect their respective tools to be available in the installed toolchain.
 
 ## Examples
+
+### Converting the ELF executable to binary
 In the example below, the IAR ELF Tool is used at the post-build stage for converting the executable output from `myTarget` to its binary form, in the Intel Extended format (`*.hex`):
 ```cmake
 add_custom_command(TARGET myTarget 
@@ -30,7 +32,8 @@ add_custom_command(TARGET myTarget
 )
 ```
 
-In the example below, the IAR ELF Tool is used at the post-build stage for [checksumming an application within an explicit range](https://docs.iar.com/ewarm/10.1x/en/iar-c-c---development/application-related-considerations/checksum-calculation-for-verifying-image-integrity/checksums-of-address-translated-ranges.html). Please note that the `--fill` and `--checksum` options require semicolon within its parameters which clash with certain shell rules. A portable solution is to pass those parameters as quoted strings while escaping the semicolon:
+### Checksumming a firmware image
+In the example below, the IAR ELF Tool is used at the post-build stage for [checksumming an application within an explicit range](https://docs.iar.com/ewarm/10.1x/en/iar-c-c---development/application-related-considerations/checksum-calculation-for-verifying-image-integrity/checksums-of-address-translated-ranges.html). Please note that the `--fill` and `--checksum` options require semicolon within its parameters which clash with certain shell rules. In CMake, passing these parameters as quoted strings while escaping the semicolon becomes a portable solution:
 ```cmake
 add_custom_command(TARGET myTarget 
   POST_BUILD COMMAND ${CMAKE_IAR_ELFTOOL} 
