@@ -18,11 +18,19 @@ target_link_options(tgt PRIVATE
 
 - `--no_wrap_diagnostics` prevents line breaks for linker-related diagnostic messages. In CMake, it is a recommended option for environments where these messages will be logged.
 
-- `--redirect=<foo>=<alt_foo>` redirects all symbolic reference pointing to `<foo>` towards `<alt_foo>`. This option can be specified multiple times although CMake requires the `SHELL:` prefix for repeated parameters. Example:
+- `--redirect=<foo>=<alt_foo>` redirects all symbolic reference pointing to `<foo>` towards `<alt_foo>`. This option can be specified multiple times, although CMake requires the `SHELL:` prefix for repeated parameters. Example:
 ```cmake
 target_link_options(tgt PRIVATE
   SHELL:--redirect=__write=__write_buffered
   SHELL:--redirect=_Printf=_PrintfFullNoMb
+  # other options... )
+```
+
+- `--define_symbol=<symbol>=<value>` defines a linker symbol. This option can be specified multiple times, although CMake requires the `SHELL:` prefix for repeated parameters. Example:
+```cmake
+target_link_options(tgt PRIVATE
+  SHELL:--define_symbol=__checksum_begin=0x08000000
+  SHELL:--define_symbol=__checksum_end=0x08002FFF
   # other options... )
 ```
 
