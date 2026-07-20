@@ -40,6 +40,7 @@ add_custom_command(TARGET myTarget
     $<TARGET_FILE:myTarget>
 )
 ```
+>Note that the ticks (`'`) used for separating nibbles in addresses are supported by `ielftool` and entirely optional.
 ---
 ## Related resources
 * [Use the IAR ELF Tool to convert executable targets to their binary formats](https://github.com/iarsystems/cmake-tutorial/wiki/Use-the-IAR-ELF-Tool-to-convert-executable-targets-to-their-binary-formats)
