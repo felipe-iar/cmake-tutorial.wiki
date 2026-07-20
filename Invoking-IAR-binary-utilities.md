@@ -29,7 +29,7 @@ add_custom_command(TARGET myTarget
 )
 ```
 
-In the example below, the IAR ELF Tool is used at the post-build stage for checksumming an application within an explicit range. Please note that the `--fill` and `--checksum` options require semicolon within its parameters which clash with certain shell rules. A portable solution is to pass those parameters as quoted strings while escaping the semicolon:
+In the example below, the IAR ELF Tool is used at the post-build stage for [checksumming an application within an explicit range](https://docs.iar.com/ewarm/10.1x/en/iar-c-c---development/application-related-considerations/checksum-calculation-for-verifying-image-integrity/checksums-of-address-translated-ranges.html). Please note that the `--fill` and `--checksum` options require semicolon within its parameters which clash with certain shell rules. A portable solution is to pass those parameters as quoted strings while escaping the semicolon:
 ```cmake
 add_custom_command(TARGET myTarget 
   POST_BUILD COMMAND ${CMAKE_IAR_ELFTOOL} 
