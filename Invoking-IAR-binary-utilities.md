@@ -35,8 +35,9 @@ add_custom_command(TARGET myTarget
 ### Checksumming a firmware image
 In the example below, the IAR ELF Tool is used at the post-build stage for [checksumming an application within an explicit range](https://docs.iar.com/ewarm/10.1x/en/iar-c-c---development/application-related-considerations/checksum-calculation-for-verifying-image-integrity/checksums-of-address-translated-ranges.html). Please note that the `--fill` and `--checksum` options require semicolon within its parameters which clash with certain shell rules. In CMake, passing these parameters as quoted strings while escaping the semicolon becomes a portable solution:
 ```cmake
-add_custom_command(TARGET myTarget 
-  POST_BUILD COMMAND ${CMAKE_IAR_ELFTOOL} 
+add_custom_target(checksummed ALL
+  DEPENDS myTarget 
+  COMMAND ${CMAKE_IAR_ELFTOOL} 
     --verbose
     --fill="0xFF\;0x0800'0000-0x0800'FFFF"
     --checksum="__checksum:4,crc32:Li,0xFFFFFFFF\;0x0800'0000-0x0800'FFFB"
@@ -48,3 +49,5 @@ add_custom_command(TARGET myTarget
 ---
 ## Related resources
 * [Use the IAR ELF Tool to convert executable targets to their binary formats](https://github.com/iarsystems/cmake-tutorial/wiki/Use-the-IAR-ELF-Tool-to-convert-executable-targets-to-their-binary-formats)
+* [`add_custom_command()`](https://cmake.org/cmake/help/latest/command/add_custom_command.html)
+* [`add_custom_target()`](https://cmake.org/cmake/help/latest/command/add_custom_target.html)
