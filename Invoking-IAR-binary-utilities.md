@@ -38,7 +38,7 @@ In the example below, the IAR ELF Tool is used at the post-build stage for [chec
 add_custom_target(checksummed ALL
   DEPENDS myTarget 
   COMMAND ${CMAKE_IAR_ELFTOOL} 
-    --verbose
+    --silent
     --fill="0xFF\;0x0800'0000-0x0800'FFFF"
     --checksum="__checksum:4,crc32:Li,0xFFFFFFFF\;0x0800'0000-0x0800'FFFB"
     $<TARGET_FILE:myTarget>
