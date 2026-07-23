@@ -2,11 +2,14 @@ This interactive example describes how to append a self-checking checksum to the
 
 ## Helpful Resources
 * [`add_custom_target()`](https://cmake.org/cmake/help/latest/command/add_custom_target.html)
-* [Checksum calculation for verifying image integrity (Arm)](https://docs.iar.com/ewarm/10.1x/en/iar-c-c---development/application-related-considerations/checksum-calculation-for-verifying-image-integrity.html)
-* [Checksum calculation for verifying image integrity (RH850)](https://docs.iar.com/ewrh850/3.2x/en/iar-c-c---development/application-related-considerations/checksum-calculation-for-verifying-image-integrity.html)
-* [Checksum calculation for verifying image integrity (RISC-V)](https://docs.iar.com/ewriscv/3.4x/en/iar-c-c---development/application-related-considerations/checksum-calculation-for-verifying-image-integrity.html)
-* [Checksum calculation for verifying image integrity (RL78)](https://docs.iar.com/ewrl78/5.2x/en/iar-c-c---development/application-related-considerations/checksum-calculation-for-verifying-image-integrity.html)
-* [Checksum calculation for verifying image integrity (RX)](https://docs.iar.com/ewrx/5.2x/en/iar-c-c---development/application-related-considerations/checksum-calculation-for-verifying-image-integrity.html)
+* Checksum calculation for verifying image integrity [Arm][docs_checksum_arm] | [RH850][docs_checksum_rh850] | [RISC-V][docs_checksum_riscv] | [RL78][docs_checksum_rl78] | [RX][docs_checksum_rx]
+
+<!-- links -->
+[docs_checksum_arm]: https://docs.iar.com/ewarm/10.1x/en/iar-c-c---development/application-related-considerations/checksum-calculation-for-verifying-image-integrity.html
+[docs_checksum_rh850]: https://docs.iar.com/ewrh850/3.2x/en/iar-c-c---development/application-related-considerations/checksum-calculation-for-verifying-image-integrity.html
+[docs_checksum_riscv]: https://docs.iar.com/ewriscv/3.4x/en/iar-c-c---development/application-related-considerations/checksum-calculation-for-verifying-image-integrity.html
+[docs_checksum_rl78]: https://docs.iar.com/ewrl78/5.2x/en/iar-c-c---development/application-related-considerations/checksum-calculation-for-verifying-image-integrity.html
+[docs_checksum_rx]: https://docs.iar.com/ewrx/5.2x/en/iar-c-c---development/application-related-considerations/checksum-calculation-for-verifying-image-integrity.html
 
 ## Interactive Example
 A CMake project example is provided at [examples/checksum](https://github.com/iarsystems/cmake-tutorial/tree/master/examples/checksum):
