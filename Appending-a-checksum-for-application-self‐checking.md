@@ -56,7 +56,7 @@ The `.checksum` placeholder should then be filled at build-time by the IAR ELF T
 add_custom_target(checksummed ALL
   DEPENDS checksum
   COMMAND ${CMAKE_IAR_ELFTOOL} 
-    --silent
+    --silent #--verbose
     --fill="0xFF\;0x0000'0000-0x0007'FFFF"
     --checksum="__checksum:4,crc32:Li,0xFFFFFFFF\;0x0000'0000-__checksum"
     $<TARGET_FILE:checksum>
