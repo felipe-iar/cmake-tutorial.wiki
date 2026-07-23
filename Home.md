@@ -2,6 +2,7 @@
 The cmake-tutorial wiki covers additional topics not available in the [README](https://github.com/IARSystems/cmake-tutorial/blob/master/README.md)
 
 ## Interactive examples
+* [checksum](Appending-a-self‐checking-checksum-to-the-application) - Appending a self‐checking checksum to the application
 * [cstat](IAR-C‐STAT-Static-Analysis) - IAR C-STAT Static Analysis
 * [custom](Creating-custom-build-configurations) - Creating custom build configurations
 * [freertos](Build-the-FreeRTOS-CMake-template-with-IAR) - Build the FreeRTOS CMake template with IAR
