@@ -81,4 +81,4 @@ __root const uint8_t data[16384] = { 0, 1 };
 - Rebuild and test the project. Changing the data vector contents modified the application, hence a new checksum should be calculated, and yet, the consistency should be kept between the checksum etched to the application image at build time and the value yielded at runtime.
 
 >[!NOTE]
->This application was designed for the IAR C/C++ Toolchain for Arm on a simulated Arm Cortex-M4 device. It can be retargeted to a specific device by changing the linker configuration 
+>This application was designed for the IAR C/C++ Toolchain for Arm on a simulated Arm Cortex-M4 device. It can be re-targeted to a specific device by changing the linker configuration, and updating the CMakeLists.txt accordingly.
