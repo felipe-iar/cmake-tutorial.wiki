@@ -4,7 +4,7 @@ This interactive example describes how to append a self-checking checksum to the
 * [`add_custom_target()`](https://cmake.org/cmake/help/latest/command/add_custom_target.html)
 
 ## Interactive Example
-A CMake project example is provided at [examples/checksum](https://github.com/iarsystems/cmake-tutorial/tree/master/checksum):
+A CMake project example is provided at [examples/checksum](https://github.com/iarsystems/cmake-tutorial/tree/master/examples/checksum):
 
 | __Project files__
 | -
@@ -35,7 +35,7 @@ if (!isempty(ROM_region))
 
 So that the checksum symbol will be placed right after the application ends. 
 
-The application uses the `crc32()` function from [crc32.c]() to perform self-checking at initialization. 
+The application uses the `crc32()` function from [crc32.c](https://github.com/iarsystems/cmake-tutorial/blob/master/examples/checksum/crc32.c) to perform self-checking at initialization. 
 
 The `.checksum` placeholder should then be filled at build-time by the IAR ELF Tool (`${CMAKE_IAR_ELFTOOL}`) so that it can be downloaded into the target alongside the application. The interactive exercise will be to insert the IAR ELF Tool command to generate the checksum at build-time so that the application can perform self-check during the runtime.
 
