@@ -30,7 +30,7 @@ target_link_options(tgt PRIVATE
 ```cmake
 target_link_options(tgt PRIVATE
   SHELL:--define_symbol=__checksum_begin=0x08000000
-  SHELL:--define_symbol=__checksum_end=0x08002FFF
+  SHELL:--define_symbol=__checksum_end=0x0800FFFB
   # other options... )
 ```
 
