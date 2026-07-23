@@ -1,5 +1,5 @@
 ## Interactive examples
-* [checksum](Appending-a-self‐checking-checksum-to-the-application)
+* [checksum](Appending-a-checksum-for-application-self‐checking)
 * [cstat](IAR-C‐STAT-Static-Analysis)
 * [custom](Creating-custom-build-configurations)
 * [freertos](Build-the-FreeRTOS-CMake-template-with-IAR)
