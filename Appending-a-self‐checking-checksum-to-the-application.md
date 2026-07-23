@@ -20,7 +20,7 @@ A CMake project example is provided at [examples/checksum](https://github.com/ia
 | `main.c`
 
 ### Linker configuration
-The executable target links using the linker configuration from `generic_cortex.icf` for a Generic Arm Cortex device.
+The project links the executable target using the linker configuration from `generic_cortex.icf` for a Generic Arm Cortex device.
 In the linker configuration, a block is defined to hold all the read-only data followed by a a section named `.checksum`:
 
 <!-- The IAR ILINK Configuration is not actually C but the C syntax highlight will be helpful and enough in here -->
