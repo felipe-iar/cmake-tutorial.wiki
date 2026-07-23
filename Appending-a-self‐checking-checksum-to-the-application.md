@@ -1,8 +1,7 @@
 This interactive example describes how to append a self-checking checksum to the application.
 
 ## Helpful Resources
-* [`project()`](https://cmake.org/cmake/help/latest/command/project.html#command:project)
-* [`target_sources()`](https://cmake.org/cmake/help/latest/command/target_sources.html#command:target_sources)
+* [`add_custom_target()`](https://cmake.org/cmake/help/latest/command/add_custom_target.html)
 
 ## Interactive Example
 A CMake project example is provided at [examples/checksum](https://github.com/iarsystems/cmake-tutorial/tree/master/checksum):
