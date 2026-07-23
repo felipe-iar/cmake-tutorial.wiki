@@ -1,4 +1,4 @@
-This interactive example describes how to append a self-checking checksum to the application.
+This interactive example describes how to append a checksum for application self-checking.
 
 ## Helpful Resources
 * [`add_custom_target()`](https://cmake.org/cmake/help/latest/command/add_custom_target.html)
