@@ -65,7 +65,7 @@ add_custom_target(checksummed ALL
 <details><summary><b>TODO 2: Change the data vector size or its contents</b></summary>
 
 ```c
-__root const uint8_t data[16384] = { 0 }; 
+__root const uint8_t data[16384] = { 0, 1 }; 
 ```
 
 </details>
