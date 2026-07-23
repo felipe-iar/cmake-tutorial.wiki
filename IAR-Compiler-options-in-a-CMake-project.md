@@ -20,7 +20,7 @@ Some compiler options are available regardless of the chosen target architecture
 
 - `--libc++` enables C++ Runtime Library support for C++17. In CMake, this option can be used in [`target_compile_options()`](https://cmake.org/cmake/help/latest/command/target_compile_options.html).
 
-- `--dlib_config[=gnu|extended|full]` is used to select the DLIB C/C++ Runtime Library configuration that the compiler should use. In CMake, this option can be specified in [`target_compile_options()`](https://cmake.org/cmake/help/latest/command/target_compile_options.html) and apply to C and/or C++ sources. The [`$<COMPILE_LANGUAGE>`](https://cmake.org/cmake/help/latest/manual/cmake-generator-expressions.7.html#genex:COMPILE_LANGUAGE) generator expression can be used to limit this option to C and C++. Example:
+- `--dlib_config[=none|normal|full]` is used to select the DLIB C/C++ Runtime Library configuration that the compiler should use. In CMake, this option can be specified in [`target_compile_options()`](https://cmake.org/cmake/help/latest/command/target_compile_options.html) and apply to C and/or C++ sources. The [`$<COMPILE_LANGUAGE>`](https://cmake.org/cmake/help/latest/manual/cmake-generator-expressions.7.html#genex:COMPILE_LANGUAGE) generator expression can be used to limit this option to C and C++. Example:
 ```cmake
 target_compile_options(tgt PRIVATE 
   $<$<COMPILE_LANGUAGE:C,CXX>:--dlib_config=full> # DLIB cannot be used with --libc++
