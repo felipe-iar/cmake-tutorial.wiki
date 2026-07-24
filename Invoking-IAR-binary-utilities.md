@@ -1,5 +1,9 @@
 CMake can automatically detect the IAR Build Tools and provide internal variables for them, allowing you to invoke their accompanying binary utilities directly from a CMake project.
 
+## Helpful resources
+* [`add_custom_command()`](https://cmake.org/cmake/help/latest/command/add_custom_command.html)
+* [`add_custom_target()`](https://cmake.org/cmake/help/latest/command/add_custom_target.html)
+
 ## Description
 The following table describes CMake internal variables that are specific to IAR and return the full path to the executables for the toolchain in use:
 
@@ -48,6 +52,6 @@ add_custom_target(checksummed ALL
 >Note that the ticks (`'`) used for separating nibbles in addresses are supported by `ielftool` and entirely optional.
 ---
 ## Related resources
+* [Appending a checksum for application self-checking](Appending-a-checksum-for-application-self‐checking)
 * [Use the IAR ELF Tool to convert executable targets to their binary formats](https://github.com/iarsystems/cmake-tutorial/wiki/Use-the-IAR-ELF-Tool-to-convert-executable-targets-to-their-binary-formats)
-* [`add_custom_command()`](https://cmake.org/cmake/help/latest/command/add_custom_command.html)
-* [`add_custom_target()`](https://cmake.org/cmake/help/latest/command/add_custom_target.html)
+
