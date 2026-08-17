@@ -60,7 +60,7 @@ configure_file(
 <details><summary><b>TODO 4: Add `build/include` to the target's include directories</b></summary>
 
 ```cmake
-target_include_directories(version PUBLIC "${CMAKE_CURRENT_BINARY_DIR}/include")
+target_include_directories(target PUBLIC "${CMAKE_CURRENT_BINARY_DIR}/include")
 ```
 
 </details>
