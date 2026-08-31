@@ -1,7 +1,7 @@
 Below you will find a table with notes and relevant information about changes to CMake that affects its use with the IAR tools.
 | Affected CMake Versions | Issue | Comments
 | - | - | -
-| [`4.5.0`](https://github.com/Kitware/CMake/releases/tag/v4.5.0) __(TBD)__ | [12030](https://gitlab.kitware.com/cmake/cmake/-/merge_requests/12441) | Fix C-STAT handler.
+| [`4.5.0`](https://github.com/Kitware/CMake/releases/tag/v4.5.0) __(TBD)__ | [12441](https://gitlab.kitware.com/cmake/cmake/-/merge_requests/12441) | Fix C-STAT handler.
 | [`4.4.0`](https://github.com/Kitware/CMake/releases/tag/v4.4.0) __(*Recommended)__ | [12030](https://gitlab.kitware.com/cmake/cmake/-/merge_requests/12030) | Added C++20 support for iccarm-10.10.1.
 | `4.1.2` | [11160](https://gitlab.kitware.com/cmake/cmake/-/merge_requests/11160) | Fix for the persistence of ASM settings.
 | `4.1.0`  | [26844](https://gitlab.kitware.com/cmake/cmake/-/issues/26844) | Native CMake for IAR C-STAT Static Analysis was introduced.
