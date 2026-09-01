@@ -1,101 +1,115 @@
-CMake projects can be built and debugged directly from the IAR Embedded Workbench IDE according to the table below.
+Experimental CMake support was introduced in the IDE v9.3.2, shipped with IAR Embedded Workbench for Arm v9.50.1.
 
-| Product | Product Version | Shared Components<br>Version | Release Date | Comment |
-| - | - | - | - | -
-| IAR Embedded Workbench for Arm | [v9.60.2](https://updates.iar.com/?product=EWARM&version=9.60) | v9.3.5.864 | September 3, 2024 | CMake oficially supported for importing, building, analyzing, and debugging projects directly from within the IAR Embedded Workbench IDE.
-| IAR Embedded Workbench for Arm | [v9.50.1](https://updates.iar.com/?product=EWARM&version=9.50) | v9.3.2.391 | December 7, 2023 | Initial experimental CMake support in the IAR Embedded Workbench IDE. 
+At the time of this writing IDE v9.5.3, shipped with IAR Embedded Workbench for Arm v10.10.1, offers the best GUI-based experience for development, with full support for building and debugging CMake projects, hence this will be the version used in this article.
 
- 
+This article expands the [IAR CMake tutorial](https://github.com/iarsystems/cmake-tutorial).
+
+
 ## Helpful Resources
 * [Cross Compiling](https://cmake.org/cmake/help/latest/manual/cmake-toolchains.7.html#cross-compiling)
 
-## Description
-For using CMake projects with the IDE you will need CMake version 3.26 or later. It has to be installed separately, before launching the IDE.
 
-The IDE does not require a toolchain file. This is automatically handled by the IDE.
+## Pre-requisites
+IAR Embedded Workbench does not ship with CMake itself, requiring manual installation separately. 
 
-## Procedure
-### Creating a new CMake project from the IDE
-* Choose __Project__ → __Create New Project__ in the main menu.
-* Choose the __CMake for Arm__ "Tool chain".
-* Finally choose the desired "Project template" (e.g., `CMake`).
+Before launching the IDE, install CMake for your platform: https://github.com/kitware/cmake/releases/latest.
 
-![image](https://github.com/IARSystems/cmake-tutorial/assets/54443595/55011f10-0b6c-41cb-989d-5eb7a769b3fb)
+
+## Creating a new CMake project from the IDE templates
+From its main menu choose:
+* __Project__ → __Add or Create__ → __Create New Project...__.
+* The desired project template under "CMake for Arm". For this example, the "Multi-target C project template" will be selected.
+
+<img width="400" height="595" alt="image" src="https://github.com/user-attachments/assets/ef6587d8-ede6-431f-8bf6-387fc983be59" />
 
 * Save the project file as `<project-name>.ewp`.
 * Save the workspace as `<workspace-name>.eww`.
 
-Notice that the CMake template project comes with a `main.c` source and a `CMakeLists.txt` project:
+This project template brings a couple of CMake targets: one executable and one library.
 
-![image](https://github.com/IARSystems/cmake-tutorial/assets/54443595/ebfc22b4-c017-4f0c-be1c-5404f7fd4f1e)
+<img width="408" height="433" alt="image" src="https://github.com/user-attachments/assets/5f3591a0-2071-4682-a5c2-ec95431d94f4" />
 
-* Choose a build configuration containing debug information:
+This is one of the most appealing aspects of using CMake for modular projects that envision scaling: it is possible to have as many libraries and executables as needed, all managed from a single CMake project.
 
-![image](https://github.com/IARSystems/cmake-tutorial/assets/54443595/09a6478b-2f0e-471c-8601-465ec0e97467)
 
-* Build and Debug the project with the IAR C-SPY Simulator (__Project__ → __Download and Debug__ (`CTRL` + `D`)).
-
-![image](https://github.com/IARSystems/cmake-tutorial/assets/54443595/3bcd111c-aaea-4878-a27a-62041a684788)
-
-### Opening an existing CMake project from the IDE
-The `Tutorial` project from the cmake-tutorial repository will be used:
-* Choose __Project__ → __Create New Project__ in the main menu.
-* Choose the __CMake for Arm__ "Tool chain".
-* Choose __Import CMakeLists.txt__.
-
-![image](https://github.com/IARSystems/cmake-tutorial/assets/54443595/421a5d11-d964-4d92-9f00-ebddea89f701)
-
-* Nagivate to an existing project's top-level CMakeLists.txt (e.g., `/path/to/cmake-tutorial/tutorial/CMakeLists.txt`) and __Open__ it.
-
-![image](https://github.com/IARSystems/cmake-tutorial/assets/54443595/5cea2bba-f3c2-4949-b643-4ca104e7b2a8)
-
-* Save the project file as `tutorial.ewp`.
-
-* Make sure a build configuration containing debug information is selected:
-
-![image](https://github.com/IARSystems/cmake-tutorial/assets/54443595/f6a3bb20-4222-448b-9047-cb309e4cc2ae)
-
-* Build and Debug the project with the IAR C-SPY Simulator (__Project__ → __Download and Debug__ (`CTRL` + `D`)).
-* Save the workspace as `tutorial.eww`.
-
-![image](https://github.com/IARSystems/cmake-tutorial/assets/54443595/211f1b38-3af5-4f10-9f12-2eeec27bc347)
-
-### Analyzing the project with the IAR C-STAT
-[IAR C-STAT](https://iar.com/cstat) is a code quality analysis add-on that can be enabled for the __IAR Embedded Workbench__ or for the __IAR Build Tools__.
-* Terminate the debugging session (__Debug__ → __Stop Debugging__ (`CTRL` + `SHIFT` + `D`)).
+## Performing Static Analysis
+[IAR C-STAT](https://iar.com/cstat) is a static analysis tool for code quality built into the IAR Embedded Workbench.
 * Right-click on the project name and choose __Options...__.
-* In the project options, under __Static Analysis__, choose __Select C-STAT Checks__.
 
-![image](https://github.com/IARSystems/cmake-tutorial/assets/54443595/4491021f-49d2-44b8-9fb6-21de52187e02)
+![image](https://github.com/user-attachments/assets/e4ae4dd3-9e01-44d3-a2cb-03c9de021865)
 
-* Enable __MISRAC2012__ and close the window by clicking `OK`.
-* Click `OK` once more to close the __Options for node "tutorial"__ window.
+* Under __Static Analysis__, choose __Select Checks__.
 
-![image](https://github.com/IARSystems/cmake-tutorial/assets/54443595/c43b6544-9a82-4f05-a212-4b7ac8eccfb3)
+![image](https://github.com/user-attachments/assets/2d9d9f7a-0195-4a88-9a3c-08977794f213)
 
+Note that "C-STAT specific checks" comes pre-selected. Those checks are unique to C-STAT and tailored to Embedded. It is what IAR believes to be the bare-minimal ruleset to consider when engaging in Embedded Software Development. 
+
+* Enable "Checks based on the MISRA C:2012/2023".
+* Click `OK` to close the Options window.
 * Right-click on the project name and choose __C-STAT Static Analysis__ → __Analyze project__.
 
-![image](https://github.com/IARSystems/cmake-tutorial/assets/54443595/f2d90e48-2f0c-4e8d-be85-bd11c8eefd77)
+The __C-STAT Messages__ window will show up with a list of detected violations this project contains. Double-clicking on messages will take the code editor to the referred offending line:
 
-The __C-STAT Messages__ window will show up with a list of detected MISRA C violations this project contains. Double clicking on each message will take the code editor to the offending line:
+![image](https://github.com/user-attachments/assets/011377dc-7d03-4679-897e-f5280d080210)
 
-![image](https://github.com/IARSystems/cmake-tutorial/assets/54443595/e90d2996-2b0e-4b17-856b-0d5564987aeb)
+The IDE offers an optional Language Server Protocol (LSP) for C-STAT. It can be enabled via __Tools__ → __Options__ → __Project__ → __Language Servers__:
 
-* Select any of the messages and hit `F1` for online help with the full description for the violation:
+![image](https://github.com/user-attachments/assets/8ca62565-6858-4bad-a970-4f0673458300)
 
-![image](https://github.com/IARSystems/cmake-tutorial/assets/54443595/101e66ac-1a58-4e69-b6cc-d02cca6a5170)
+Once enabled, this feature delivers dynamic feedback as you type, offering continuous assistance directly within the editor to improve efficiency:
 
-
-## Tweaking CMake tool configurations
-You can find a new options page dedicated to the CMake configuration details, under __Project__ → __Options__ → __CMake/CMSIS-Toolbox__ → __CMake__:
-
-![image](https://github.com/IARSystems/cmake-tutorial/assets/54443595/dcb61591-9364-45e5-bee3-1acbc791638e)
-
-The "Override tools in env" frame allows you to set `CC`, `CXX` and `ASM` to use earlier versions of the IAR C/C++ Compiler while still using the current IDE and its debugger.
-
->[!IMPORTANT]
->When overriding the tools using these environment variables, CMake automatically switches to the corresponding linker found in the same path as the selected compiler.
+![image](https://github.com/user-attachments/assets/9ebb9bd3-4224-4b0c-a1f6-5bb9c348707c)
 
 
-## Summary
-Starting from IAR Embedded Workbench for Arm version 9.50.1, it is possible to build, analyze and debug CMake projects directly from the IDE.
+## Debugging a project
+The project template brings selectable build configuration presets for all the compiler's optimization levels, applicable to all targets in the project:
+
+![image](https://github.com/user-attachments/assets/6047dec2-cc03-452d-bcf2-9fd9463dabf9)
+
+* From the Workspace window, select the "Debug" preset.
+
+* Make sure the "Executable" target is selected as `[Debug Target]`.
+
+* Build and debug the project (__Project__ → __Download and Debug__ (`CTRL` + `D`)).
+
+![image](https://github.com/user-attachments/assets/85ae3365-cf57-4f3d-9e36-625313cf362e)
+
+
+## Importing an existing CMakeLists.txt
+* Clone or download the [cmake-tutorial](https://github.com/iarsystems/cmake-tutorial). [[.zip](https://github.com/iarsystems/cmake-tutorial/archive/refs/heads/master.zip)].
+* If you downloaded the zip archive, extract it.
+* In the IDE main menu, choose __Project__ → __Add or Create__ → __Create New Project...__.
+
+![image](https://github.com/user-attachments/assets/e71f3cc2-f2c9-4746-a9e3-85958de85923)
+
+* Choose __Import CMakeLists.txt__.
+
+* Navigate to `/path/to/cmake-tutorial/tutorial/CMakeLists.txt`.
+
+* __Open__ it.
+
+* Save the project as `tutorial.ewp`.
+
+* Save the workspace (__File__ → __Save all__).
+ 
+Now you will see that the tutorial project was added to the current workspace, became active, and its executable target is pre-selected as `[Debug Target]`.
+
+![image](https://github.com/user-attachments/assets/d86300c7-5ca6-435d-9e42-dcce96c360c9)
+
+
+## Tweaking CMake
+Down the line, you might want to customize both the environment and launch aspects of CMake from the IDE. There are mainly two places you should visit when willing to tweak its default behavior:
+
+### Global scope
+From the main menu, access __Tools__ → __Options...__ → __CMake/CMSIS-Toolbox__
+
+![image](https://github.com/user-attachments/assets/a50a18e4-019f-4285-b648-6b49ac686803)
+
+### Project scope
+For controlling the CMake environment from the project's scope, access __Project__ → __Options__ → __CMake__ → __CMake__:
+
+![image](https://github.com/user-attachments/assets/03734001-5c07-49da-a5df-50c025df6333)
+
+This page allows overriding the `CC`, `CXX` and `ASM` environment variables, for cross-compiling with the IAR C/C++ Compiler and the IAR Assembler using CMake. This is useful in scenarios where a new IDE feature is desired when working with legacy compiler version.
+
+Associated tools, such as Linker and Librarian, are automatically detected by CMake.
