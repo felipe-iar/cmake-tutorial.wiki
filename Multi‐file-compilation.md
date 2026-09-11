@@ -1,5 +1,5 @@
 The IAR C/C++ Compiler offers the possibility for compiling multiple files as a single compilation unit. Doing so will typically improve both size and speed performance as the compiler will oversee the application's code further down, unleashing its full potential for interprocedural optimizations. Ultimately, compiling the entire application from a single compilation unit should give the compiler complete visibility.
-From the compiler's command line perspective, the file set must be passed as additional parameters from a single invocation, with the [`--mfc`](https://netstorage.iar.com/FileStore/STANDARD/001/002/979/arm/doc/EWARM_DevelopmentGuide.ENU.pdf#page=306) option:
+From the compiler's command line perspective, the file set must be passed as additional parameters from a single invocation, with the [`--mfc`](https://docs.iar.com/ewarm/10.1x/en/iar-c-c---development/compiler-options/descriptions-of-compiler-options/--mfc.html) option:
 ```
 iccarm file1.c file2.c file3.c --mfc ...
 ```
@@ -51,4 +51,4 @@ where the output from `cmake --build . --clean-first --verbose` would be:
 >```
 
 > [!TIP]
-> According to the User Guide, the option [`--discard_unused_publics`](https://netstorage.iar.com/FileStore/STANDARD/001/002/979/arm/doc/EWARM_DevelopmentGuide.ENU.pdf#page=296) might be helpful in scenarios where `--mfc` is used within a project-wide scope, where the compiler can have full visibility of the source code from a single compilation unit. 
+> According to the User Guide, the option [`--discard_unused_publics`](hhttps://docs.iar.com/ewarm/10.1x/en/iar-c-c---development/compiler-options/descriptions-of-compiler-options/--discard_unused_publics.html) might be helpful in scenarios where `--mfc` is used within a project-wide scope, where the compiler can have full visibility of the source code from a single compilation unit. 
