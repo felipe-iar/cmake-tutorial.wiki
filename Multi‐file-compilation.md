@@ -46,8 +46,8 @@ target_link_options(MyProject PRIVATE --semihosting)
 
 where the output from `cmake --build . --clean-first --verbose` would be:
 >```
->[1/2] /opt/iar/cxarm/arm/bin/iccarm --silent /myproject/file1.c /myproject/file2.c /myproject/file3.c --mfc --discard_unused_publics --dependencies=ns CMakeFiles/myproject.dir/file1.o.d -o CMakeFiles/myproject.dir/file1.o
->[2/2] : && /opt/iar/cxarm/arm/bin/ilinkarm CMakeFiles/myproject.dir/file1.o --silent --semihosting -o MyProject.elf && :
+>[1/2] iccarm --silent /myproject/file1.c /myproject/file2.c /myproject/file3.c --mfc --discard_unused_publics --dependencies=ns CMakeFiles/myproject.dir/file1.o.d -o CMakeFiles/myproject.dir/file1.o
+>[2/2] : && ilinkarm CMakeFiles/myproject.dir/file1.o --silent --semihosting -o MyProject.elf && :
 >```
 
 > [!TIP]
