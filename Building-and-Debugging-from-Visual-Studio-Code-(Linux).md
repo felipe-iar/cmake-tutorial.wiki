@@ -6,15 +6,15 @@ The following software versions were used in this updated guide. Newer versions 
 
 | Software | Version | Download Link |
 | - | - | - |
-| IAR Build Tools for Arm | 9.70.1 or later | [Contact us](https://iar.com/bxarm)
+| IAR Build Tools for Arm | 10.10.2 or later | [Contact us](https://iar.com/cxarm)
 | Microsoft Visual Studio Code | 1.105.1 or later | [Download](https://code.visualstudio.com)
-| [IAR Debug Extension for VS Code](https://github.com/IARSystems/iar-vsc-debug) | 1.42.1 or later | [VS Code Marketpace](https://marketplace.visualstudio.com/items?itemName=iarsystems.iar-debug)
-| Microsoft C/C++ Extension Pack | 1.3.1 or later | [VS Code Marketpace](https://marketplace.visualstudio.com/items?itemName=ms-vscode.cpptools-extension-pack)
-| CMake | 4.1.2 or later | [Download](https://github.com/Kitware/CMake/releases)
+| [IAR Debug Extension for VS Code](https://github.com/IARSystems/iar-vsc-debug) | 1.42.4 or later | [VS Code Marketpace](https://marketplace.visualstudio.com/items?itemName=iarsystems.iar-debug)
+| CMake Tools | 1.25.0 or later | [VS Code Marketpace](https://marketplace.visualstudio.com/items?itemName=ms-vscode.cmake-tools)
+| CMake | 4.4.0 or later | [Download](https://github.com/Kitware/CMake/releases)
 
 - Install VS Code extensions via the Extensions view (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>X</kbd>) in VS Code.
 - Ensure CMake is added to your system's `PATH` environment variable for easy access.
-- If using IAR Build Tools (CX generation), adjust paths accordingly (e.g., replace `/opt/iarsystems/bxarm` with `/opt/iar/cxarm`).
+- If using an earlier generation of the IAR Build Tools (BX), adjust paths accordingly, e.g., replace `/opt/iar/cxarm` with `/opt/iarsystems/bxarm`.
 
 ## Step-by-step Procedure
 This assumes a fresh setup. We'll create a simple "Hello World" project for an Arm Cortex-M4 device, compile it with the IAR C/C++ Compiler, and debug it using the IAR C-SPY Debugger.
