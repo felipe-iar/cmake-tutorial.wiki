@@ -49,7 +49,7 @@ if(ISPLAY_LINKER_SUMMARY)
   string(REGEX REPLACE "(^| )(--silent|-S)($| )" " " CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS}")
 endif()
 ```
-And then, build again:
+And then, rebuild:
 ```console
 $ cmake --build .
 [0/1] Re-running CMake...
