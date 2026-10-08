@@ -15,7 +15,7 @@ For example:
 cd tutorial
 mkdir build
 cd build
-cmake .. -G Ninja --toolchain ../bxarm.cmake
+cmake .. -G Ninja --toolchain ../cxarm.cmake
 ```
 
 And then:
@@ -49,17 +49,17 @@ CMake will regenerate the build system and, by default, give an output similar t
 >-- Build files have been written to: /path/to/cmake-tutorial/tutorial/build
 >[1/1] Linking C executable tutorial.elf
 >
->   IAR ELF Linker V9.40.1.364/LNX for ARM
->   Copyright 2007-2023 IAR Systems AB.
+>   IAR ELF Linker V10.10.2.628/LNX for ARM
+>   Copyright 2007-2026 IAR Systems AB.
 >
->     972 bytes of readonly  code memory
->      48 bytes of readonly  data memory
->  16'392 bytes of readwrite data memory
+>   1'086 bytes of readonly  code memory
+>      97 bytes of readonly  data memory
+>  16'548 bytes of readwrite data memory
 >
 >Errors: none
 >Warnings: none
 >
->Link time:   0.00 (CPU)   0.00 (elapsed)
+>Link time:   0.02 (CPU)   0.11 (elapsed)
 >```
 
 ### Hiding the linker summary
