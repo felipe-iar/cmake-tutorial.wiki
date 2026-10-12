@@ -16,6 +16,8 @@ The following software versions were used in this updated guide. Newer versions 
 - Ensure CMake is added to your system's `PATH` environment variable for easy access.
 - If using an earlier generation of the IAR Build Tools (BX), adjust paths accordingly, e.g., replace `/opt/iar/cxarm` with `/opt/iarsystems/bxarm`.
 
+A ready-to-use example can be found in here: https://github.com/iarsystems/modern-workflow.
+
 ## Step-by-step Procedure
 This assumes a fresh setup. We'll create a simple "Hello World" project for an Arm Cortex-M4 device, compile it with the IAR C/C++ Compiler, and debug it using the IAR C-SPY Debugger.
 
