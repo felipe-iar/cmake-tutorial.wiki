@@ -7,8 +7,8 @@ The following software versions were used in this updated guide. Newer versions 
 | Software | Version | Download Link |
 | - | - | - |
 | IAR Build Tools for Arm | 10.10.2 or later | [Contact us](https://iar.com/cxarm)
-| Microsoft Visual Studio Code | 1.105.1 or later | [Download](https://code.visualstudio.com)
-| [IAR Debug Extension for VS Code](https://github.com/IARSystems/iar-vsc-debug) | 1.42.4 or later | [VS Code Marketpace](https://marketplace.visualstudio.com/items?itemName=iarsystems.iar-debug)
+| Microsoft Visual Studio Code | 1.141.0 or later | [Download](https://code.visualstudio.com)
+| [IAR Debug Extension for VS Code](https://github.com/IARSystems/iar-vsc-debug) | 1.42.4 or later | [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=iarsystems.iar-debug)
 | CMake Tools | 1.25.0 or later | [VS Code Marketpace](https://marketplace.visualstudio.com/items?itemName=ms-vscode.cmake-tools)
 | CMake | 4.4.0 or later | [Download](https://github.com/Kitware/CMake/releases)
 
